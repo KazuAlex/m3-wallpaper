@@ -43,7 +43,7 @@ The code is in `app/src/main/kotlin/io/gitlab/kazualex/m3wallpaper`:
 - `system`: the live wallpaper, and the other links with Android
 - `ui`: the screens
 
-To add a language, translate `app/src/main/res/values/strings.xml` into a new `values-xx` folder.
+To add a language, translate `app/src/main/res/values/strings.xml` into a new `values-xx` folder, and `app/src/main/res/raw/changelog.md` into a new `raw-xx` folder.
 
 GitLab runs the tests, the format check and Android Lint on every push and merge request.
 
