@@ -7,7 +7,6 @@ import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import io.gitlab.kazualex.m3wallpaper.R
-import io.gitlab.kazualex.m3wallpaper.model.AppState
 import io.gitlab.kazualex.m3wallpaper.model.BatteryRules
 import io.gitlab.kazualex.m3wallpaper.model.Look
 import io.gitlab.kazualex.m3wallpaper.model.Rhythm
@@ -31,7 +30,8 @@ class SettingsScreenTest {
         app.scrollAndClick(app.string(R.string.theme_dark))
         app.scrollAndClick(app.string(R.string.color_amber))
 
-        assertEquals(AppState(look = Look.Dark, color = ThemeColor.Amber), app.state)
+        assertEquals(Look.Dark, app.state.look)
+        assertEquals(ThemeColor.Amber, app.state.color)
     }
 
     @Test

@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 package io.gitlab.kazualex.m3wallpaper.ui.settings
 
+import androidx.annotation.DrawableRes
 import androidx.annotation.RawRes
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -28,6 +29,7 @@ import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
 import io.gitlab.kazualex.m3wallpaper.R
 import io.gitlab.kazualex.m3wallpaper.ui.Page
+import io.gitlab.kazualex.m3wallpaper.ui.changelog.installedVersion
 import io.gitlab.kazualex.m3wallpaper.ui.components.GroupTitle
 import io.gitlab.kazualex.m3wallpaper.ui.components.Logo
 import io.gitlab.kazualex.m3wallpaper.ui.components.OptionRow
@@ -57,24 +59,33 @@ fun AboutScreen(onOpen: (Page) -> Unit, onBack: () -> Unit, modifier: Modifier =
     SubPage(stringResource(R.string.about), onBack, modifier) {
         AppCard()
         Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-            SourceCodeRow()
-            LicenseRow(
+            OpenRow(
+                icon = R.drawable.ic_history,
+                title = stringResource(R.string.whats_new),
+                subtitle = stringResource(R.string.whats_new_text),
+                shape = groupShape(0, 4),
+                onOpen = { onOpen(Page.Changelog) }
+            )
+            SourceCodeRow(groupShape(1, 4))
+            OpenRow(
+                icon = R.drawable.ic_description,
                 title = stringResource(R.string.license),
                 subtitle = stringResource(R.string.about_license),
-                shape = groupShape(1, 3),
+                shape = groupShape(2, 4),
                 onOpen = { onOpen(Page.LicenseText(License.Agpl)) }
             )
             OptionRow(
                 icon = R.drawable.ic_shield,
                 title = stringResource(R.string.privacy),
                 subtitle = stringResource(R.string.privacy_text),
-                shape = groupShape(2, 3)
+                shape = groupShape(3, 4)
             )
         }
         Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
             GroupTitle(stringResource(R.string.credits), Modifier.padding(bottom = 6.dp))
             CREDITS.forEachIndexed { index, (name, authors) ->
-                LicenseRow(
+                OpenRow(
+                    icon = R.drawable.ic_description,
                     title = name,
                     subtitle = "$authors, ${License.Apache.title}",
                     shape = groupShape(index, CREDITS.size),
@@ -88,7 +99,7 @@ fun AboutScreen(onOpen: (Page) -> Unit, onBack: () -> Unit, modifier: Modifier =
 @Composable
 private fun AppCard() {
     val context = LocalContext.current
-    val version = remember(context) { context.packageManager.getPackageInfo(context.packageName, 0).versionName }
+    val version = remember(context) { context.installedVersion }
     Surface(shape = RoundedCornerShape(28.dp), color = MaterialTheme.colorScheme.primaryContainer) {
         Row(
             modifier = Modifier.fillMaxWidth().padding(horizontal = 24.dp, vertical = 20.dp),
@@ -100,7 +111,7 @@ private fun AppCard() {
                 Text(stringResource(R.string.app_name), style = MaterialTheme.typography.headlineSmall)
                 Text(stringResource(R.string.app_tagline), style = MaterialTheme.typography.bodyMedium)
                 Text(
-                    text = stringResource(R.string.version, version.orEmpty()),
+                    text = stringResource(R.string.version, version),
                     style = MaterialTheme.typography.bodyMedium
                 )
             }
@@ -109,13 +120,13 @@ private fun AppCard() {
 }
 
 @Composable
-private fun SourceCodeRow() {
+private fun SourceCodeRow(shape: Shape) {
     val browser = LocalUriHandler.current
     OptionRow(
         icon = R.drawable.ic_code,
         title = stringResource(R.string.source_code),
         subtitle = REPOSITORY,
-        shape = groupShape(0, 3),
+        shape = shape,
         modifier = Modifier.clickable {
             try {
                 browser.openUri("https://$REPOSITORY")
@@ -134,9 +145,9 @@ private fun SourceCodeRow() {
 }
 
 @Composable
-private fun LicenseRow(title: String, subtitle: String, shape: Shape, onOpen: () -> Unit) {
+private fun OpenRow(@DrawableRes icon: Int, title: String, subtitle: String, shape: Shape, onOpen: () -> Unit) {
     OptionRow(
-        icon = R.drawable.ic_description,
+        icon = icon,
         title = title,
         subtitle = subtitle,
         shape = shape,

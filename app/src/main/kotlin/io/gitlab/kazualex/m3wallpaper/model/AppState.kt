@@ -20,7 +20,9 @@ data class AppState(
     val isSame: Boolean = false,
     val battery: BatteryRules = BatteryRules(),
     val optimization: Optimization = Optimization(),
-    val job: OptimizationJob? = null
+    val job: OptimizationJob? = null,
+    /** The last version of the app whose changes were shown. */
+    val seenVersion: String? = null
 ) {
     fun media(id: String) = library.find { it.id == id }
 

@@ -55,6 +55,10 @@ sealed interface Page {
     @Serializable
     data object About : Page
 
+    /** The changes of each version. */
+    @Serializable
+    data object Changelog : Page
+
     @Serializable
     data class LicenseText(val license: License) : Page
 }

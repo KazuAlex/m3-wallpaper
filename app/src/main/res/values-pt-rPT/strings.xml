@@ -40,6 +40,14 @@
     <!-- About -->
     <string name="about">Acerca de</string>
     <string name="about_text">Código-fonte, licenças e créditos</string>
+    <string name="whats_new">Novidades</string>
+    <string name="whats_new_text">As alterações de cada versão</string>
+    <string name="all_versions">Ver todas as versões</string>
+    <string name="unreleased">Ainda não publicado</string>
+    <string name="change_added">Novo</string>
+    <string name="change_changed">Alterado</string>
+    <string name="change_fixed">Corrigido</string>
+    <string name="updated_to">O M3 Wallpaper foi atualizado para a versão %1$s.</string>
     <string name="version">Versão %1$s</string>
     <string name="source_code">Código-fonte</string>
     <string name="opens_in_browser">Abre no navegador</string>

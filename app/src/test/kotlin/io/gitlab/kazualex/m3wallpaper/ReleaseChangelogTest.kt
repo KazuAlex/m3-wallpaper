@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 package io.gitlab.kazualex.m3wallpaper
 
+import io.gitlab.kazualex.m3wallpaper.model.parseChangelog
 import java.io.File
 import java.time.LocalDate
 import java.time.ZoneOffset
@@ -15,39 +16,48 @@ class ReleaseChangelogTest {
     @get:Rule
     val project = TemporaryFolder()
 
-    private val script by lazy { project.newFolder("scripts").resolve("release-changelog.sh") }
-    private val changelog by lazy { project.newFile("CHANGELOG.md") }
+    private val names =
+        listOf("CHANGELOG.md", "app/src/main/res/raw/changelog.md", "app/src/main/res/raw-fr/changelog.md")
     private val released = "## 0.1.0 - 2026-12-25\n\n### Added\n\n- First\n"
-    private val unreleased = "# Changelog\n\n## Unreleased\n\n### Fixed\n\n- Second\n\n$released"
+
+    private fun file(name: String) = File(project.root, name).apply { parentFile!!.mkdirs() }
 
     @Before
-    fun prepare() {
-        File("../scripts/release-changelog.sh").copyTo(script)
-        changelog.writeText(unreleased)
+    fun copyScript() {
+        File("../scripts/release-changelog.sh").copyTo(file("scripts/release-changelog.sh"))
     }
 
     private fun release(version: String) {
-        val process = ProcessBuilder("bash", script.path, version).redirectErrorStream(true).start()
+        val script = file("scripts/release-changelog.sh").path
+        val process = ProcessBuilder("bash", script, version).redirectErrorStream(true).start()
         val output = process.inputStream.bufferedReader().readText()
         assertEquals(output, 0, process.waitFor())
     }
 
     @Test
-    fun release_takesTheUnreleasedChanges() {
+    fun release_takesTheUnreleasedChangesInEveryLanguage() {
+        names.forEach { file(it).writeText("# Changelog\n\n## Unreleased\n\n### Fixed\n\n- Second\n\n$released") }
         release("0.2.0")
+
         val today = LocalDate.now(ZoneOffset.UTC)
-        val expected = "# Changelog\n\n## Unreleased\n\n## 0.2.0 - $today\n\n### Fixed\n\n- Second\n\n$released"
-        assertEquals(expected, changelog.readText())
+        names.forEach {
+            val expected = "# Changelog\n\n## Unreleased\n\n## 0.2.0 - $today\n\n### Fixed\n\n- Second\n\n$released"
+            assertEquals(it, expected, file(it).readText())
+        }
 
         // Started again after a failure, then a release without any change to tell.
+        val before = file(names[0]).readText()
         release("0.2.0")
         release("0.2.1")
-        assertEquals(expected, changelog.readText())
+        assertEquals(before, file(names[0]).readText())
+        assertEquals(listOf("0.2.0", "0.1.0"), parseChangelog(before).map { it.version })
     }
 
     @Test
     fun versionAlreadyReleased_isNotReleasedTwice() {
+        val text = "# Changelog\n\n## Unreleased\n\n### Fixed\n\n- Second\n\n$released"
+        names.forEach { file(it).writeText(text) }
         release("0.1.0")
-        assertEquals(unreleased, changelog.readText())
+        names.forEach { assertEquals(text, file(it).readText()) }
     }
 }

@@ -89,7 +89,7 @@ class WallpaperScreensTest {
         robot.click(R.string.set_wallpaper)
         robot.pickInSheet(R.string.home_screen)
         assertTrue("confirm" in robot.system.calls)
-        assertEquals(empty, robot.state)
+        assertEquals(empty.wallpapers, robot.state.wallpapers)
         robot.node(hasText(robot.string(R.string.home_screen_updated))).assertDoesNotExist()
     }
 

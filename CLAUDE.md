@@ -14,7 +14,7 @@ Its sister app, M3 Clock (`../m3-clock`), has the same architecture, tools and c
   ./gradlew spotlessApply spotlessCheck lintDebug testDebugUnitTest assembleDebug
   ```
 
-- A change that users can notice also gets a line under "Unreleased" in `CHANGELOG.md`.
+- A change that users can notice also gets a line under "Unreleased" in `CHANGELOG.md`, see [Changelog](#changelog).
 - For a visible change, also look at it on an emulator. Use `adb -s emulator-5554`: the user's own phone may be connected.
 - The code, comments, commits and `README.md` are in English.
 - The screens follow a design named "M3 Wallpaper" in the user's claude.ai artifacts. The logo is the one named "Deux écrans"; the other icons there were not chosen.
@@ -44,5 +44,13 @@ The app's whole state is one immutable `AppState`, saved as JSON with DataStore.
 - **Colors in XML.** `values*/colors.xml` and `values*/icon_colors.xml` repeat colors of `ThemeColors.kt`, for the icons and the launch screen (one style per main color in `themes.xml`). `ThemeColorsInXmlTest` compares them.
 - **F-Droid.** Only free libraries, no Google services, no tracking, no Internet permission.
 - **Launcher icons.** One `activity-alias` per main color in the manifest, only one turned on at a time (`system/LauncherIcon.kt`). Their colors are in `values*/icon_colors.xml`, compared with the theme by `LauncherIconTest`.
-- **Languages.** The seven of M3 Clock. Lint fails when a text is missing in a `strings.xml`. The design has English and French only.
-- **Version.** The release jobs raise `versionCode` and `versionName`: do not do it by hand.
+- **Languages.** The seven of M3 Clock. Lint fails when a text is missing in a `strings.xml`. Each language also has its `raw-xx/changelog.md`. The design has English and French only.
+- **Version.** The release jobs raise `versionCode` and `versionName`, and name the versions in the changelog: do not do it by hand.
+
+## Changelog
+
+The app shows it after an update, and in Settings > M3 Wallpaper. The release jobs move "Unreleased" under the new version (`scripts/release-changelog.sh`).
+
+- Add each line to `CHANGELOG.md`, to its copy `app/src/main/res/raw/changelog.md`, and translated to every `raw-xx/changelog.md`, in the same order. `ChangelogTest` compares them.
+- Only the lines are translated. The titles (`## Unreleased`, `### Added`, `### Changed`, `### Fixed`) stay in English: the app reads them.
+- Write for the users: what they see, in one or two short sentences, on a single line. No tests, tools or refactoring.

@@ -1,12 +1,15 @@
 #!/usr/bin/env bash
-# Moves the unreleased changes under a version, in the changelog: release-changelog.sh 1.2.3
+# Moves the unreleased changes under a version, in the changelog and its translations: release-changelog.sh 1.2.3
 # Without unreleased changes, or when the version is already there, nothing changes.
 set -euo pipefail
 
 version=$1
 cd "$(dirname "$0")/.."
 
-if ! grep -q "^## ${version//./\\.} - " CHANGELOG.md &&
-    sed -n '/^## Unreleased$/,/^## [0-9]/p' CHANGELOG.md | grep '^- ' > /dev/null; then
-    sed -i "s/^## Unreleased$/## Unreleased\n\n## $version - $(date -u +%F)/" CHANGELOG.md
-fi
+for file in CHANGELOG.md app/src/main/res/raw*/changelog.md; do
+    if grep -q "^## ${version//./\\.} - " "$file" ||
+        ! sed -n '/^## Unreleased$/,/^## [0-9]/p' "$file" | grep '^- ' > /dev/null; then
+        continue
+    fi
+    sed -i "s/^## Unreleased$/## Unreleased\n\n## $version - $(date -u +%F)/" "$file"
+done

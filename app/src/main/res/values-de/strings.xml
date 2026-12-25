@@ -40,6 +40,14 @@
     <!-- About -->
     <string name="about">Über die App</string>
     <string name="about_text">Quellcode, Lizenzen und Mitwirkende</string>
+    <string name="whats_new">Neuigkeiten</string>
+    <string name="whats_new_text">Die Änderungen jeder Version</string>
+    <string name="all_versions">Alle Versionen ansehen</string>
+    <string name="unreleased">Noch nicht veröffentlicht</string>
+    <string name="change_added">Neu</string>
+    <string name="change_changed">Geändert</string>
+    <string name="change_fixed">Behoben</string>
+    <string name="updated_to">M3 Wallpaper wurde auf Version %1$s aktualisiert.</string>
     <string name="version">Version %1$s</string>
     <string name="source_code">Quellcode</string>
     <string name="opens_in_browser">Öffnet sich im Browser</string>

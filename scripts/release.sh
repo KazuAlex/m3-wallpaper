@@ -63,7 +63,7 @@ case "$status" in
     *) fail "GitLab answered $status when asked about version $version." ;;
 esac
 scripts/release-changelog.sh "$version"
-git add "$BUILD_FILE" CHANGELOG.md
+git add "$BUILD_FILE" CHANGELOG.md app/src/main/res/raw*/changelog.md
 if ! git diff --cached --quiet; then
     # The address GitLab gives to those who hide theirs.
     git -c user.name="$GITLAB_USER_NAME" \

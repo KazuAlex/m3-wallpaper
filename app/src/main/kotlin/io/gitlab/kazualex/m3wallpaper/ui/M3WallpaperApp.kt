@@ -45,6 +45,8 @@ import io.gitlab.kazualex.m3wallpaper.model.delete
 import io.gitlab.kazualex.m3wallpaper.model.undelete
 import io.gitlab.kazualex.m3wallpaper.system.LocalWallpaperSystem
 import io.gitlab.kazualex.m3wallpaper.system.WallpaperSystem
+import io.gitlab.kazualex.m3wallpaper.ui.changelog.ChangelogScreen
+import io.gitlab.kazualex.m3wallpaper.ui.changelog.WhatsNew
 import io.gitlab.kazualex.m3wallpaper.ui.components.AnimatedPages
 import io.gitlab.kazualex.m3wallpaper.ui.components.LocalMessages
 import io.gitlab.kazualex.m3wallpaper.ui.components.MessageHost
@@ -105,6 +107,9 @@ private fun AppPages(state: AppState, onChange: (StateChange) -> Unit, modifier:
 
     M3WallpaperTheme(state.look, state.color) {
         FinishedJobMessage(state.job, isShown = navigator.current.page != Page.Optimizing, onChange)
+        if (navigator.current.page == Page.Home) {
+            WhatsNew(state.seenVersion, onSee = { version -> onChange { copy(seenVersion = version) } })
+        }
         AnimatedPages(
             page = navigator.current,
             transform = ::betweenPages,
@@ -147,6 +152,8 @@ private fun AppPages(state: AppState, onChange: (StateChange) -> Unit, modifier:
                     Page.Optimization -> OptimizationScreen(state, onChange, navigator::open, navigator::back)
 
                     Page.About -> AboutScreen(navigator::open, navigator::back)
+
+                    Page.Changelog -> ChangelogScreen(navigator::back)
 
                     is Page.LicenseText -> LicenseScreen(page.license, navigator::back)
                 }
