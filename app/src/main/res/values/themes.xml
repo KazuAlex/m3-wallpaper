@@ -1,33 +1,106 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <style name="Theme.M3Wallpaper" parent="Theme.AppCompat.DayNight.NoActionBar">
-        <item name="android:windowBackground">@color/splash_background</item>
+        <item name="android:windowBackground">@color/splash_indigo</item>
     </style>
 
+    <!-- The launch screen, in the default color. Before Android 12, the system always shows this one. -->
     <style name="Theme.M3Wallpaper.Splash" parent="Theme.SplashScreen">
-        <item name="windowSplashScreenBackground">@color/splash_background</item>
-        <item name="splashLogoBackground">@color/splash_logo_background</item>
-        <item name="splashLogoBack">@color/splash_logo_back</item>
-        <item name="splashLogoFront">@color/splash_logo_front</item>
-        <item name="splashLogoPicture">@color/splash_logo_picture</item>
+        <item name="windowSplashScreenBackground">@color/splash_indigo</item>
+        <item name="splashLogoBackground">@color/icon_indigo_background</item>
+        <item name="splashLogoBack">@color/icon_indigo_back</item>
+        <item name="splashLogoFront">@color/icon_indigo_front</item>
+        <item name="splashLogoPicture">@color/icon_indigo_picture</item>
         <item name="windowSplashScreenAnimatedIcon">@drawable/ic_splash</item>
         <item name="postSplashScreenTheme">@style/Theme.M3Wallpaper</item>
     </style>
 
-    <!-- For a theme chosen in the app that is not the phone's. -->
-    <style name="Theme.M3Wallpaper.Splash.Light">
-        <item name="windowSplashScreenBackground">@color/splash_light_background</item>
-        <item name="splashLogoBackground">@color/splash_light_logo_background</item>
-        <item name="splashLogoBack">@color/splash_light_logo_back</item>
-        <item name="splashLogoFront">@color/splash_light_logo_front</item>
-        <item name="splashLogoPicture">@color/splash_light_logo_picture</item>
+    <!-- In the other main colors. See ui/splash/SplashTheme.kt. -->
+    <style name="Theme.M3Wallpaper.Splash.Red">
+        <item name="windowSplashScreenBackground">@color/splash_red</item>
+        <item name="splashLogoBackground">@color/icon_red_background</item>
+        <item name="splashLogoBack">@color/icon_red_back</item>
+        <item name="splashLogoFront">@color/icon_red_front</item>
+        <item name="splashLogoPicture">@color/icon_red_picture</item>
     </style>
 
-    <style name="Theme.M3Wallpaper.Splash.Dark">
-        <item name="windowSplashScreenBackground">@color/splash_dark_background</item>
-        <item name="splashLogoBackground">@color/splash_dark_logo_background</item>
-        <item name="splashLogoBack">@color/splash_dark_logo_back</item>
-        <item name="splashLogoFront">@color/splash_dark_logo_front</item>
-        <item name="splashLogoPicture">@color/splash_dark_logo_picture</item>
+    <style name="Theme.M3Wallpaper.Splash.Pink">
+        <item name="windowSplashScreenBackground">@color/splash_pink</item>
+        <item name="splashLogoBackground">@color/icon_pink_background</item>
+        <item name="splashLogoBack">@color/icon_pink_back</item>
+        <item name="splashLogoFront">@color/icon_pink_front</item>
+        <item name="splashLogoPicture">@color/icon_pink_picture</item>
+    </style>
+
+    <style name="Theme.M3Wallpaper.Splash.Purple">
+        <item name="windowSplashScreenBackground">@color/splash_purple</item>
+        <item name="splashLogoBackground">@color/icon_purple_background</item>
+        <item name="splashLogoBack">@color/icon_purple_back</item>
+        <item name="splashLogoFront">@color/icon_purple_front</item>
+        <item name="splashLogoPicture">@color/icon_purple_picture</item>
+    </style>
+
+    <style name="Theme.M3Wallpaper.Splash.DeepPurple">
+        <item name="windowSplashScreenBackground">@color/splash_deep_purple</item>
+        <item name="splashLogoBackground">@color/icon_deep_purple_background</item>
+        <item name="splashLogoBack">@color/icon_deep_purple_back</item>
+        <item name="splashLogoFront">@color/icon_deep_purple_front</item>
+        <item name="splashLogoPicture">@color/icon_deep_purple_picture</item>
+    </style>
+
+    <style name="Theme.M3Wallpaper.Splash.Blue">
+        <item name="windowSplashScreenBackground">@color/splash_blue</item>
+        <item name="splashLogoBackground">@color/icon_blue_background</item>
+        <item name="splashLogoBack">@color/icon_blue_back</item>
+        <item name="splashLogoFront">@color/icon_blue_front</item>
+        <item name="splashLogoPicture">@color/icon_blue_picture</item>
+    </style>
+
+    <style name="Theme.M3Wallpaper.Splash.Cyan">
+        <item name="windowSplashScreenBackground">@color/splash_cyan</item>
+        <item name="splashLogoBackground">@color/icon_cyan_background</item>
+        <item name="splashLogoBack">@color/icon_cyan_back</item>
+        <item name="splashLogoFront">@color/icon_cyan_front</item>
+        <item name="splashLogoPicture">@color/icon_cyan_picture</item>
+    </style>
+
+    <style name="Theme.M3Wallpaper.Splash.Teal">
+        <item name="windowSplashScreenBackground">@color/splash_teal</item>
+        <item name="splashLogoBackground">@color/icon_teal_background</item>
+        <item name="splashLogoBack">@color/icon_teal_back</item>
+        <item name="splashLogoFront">@color/icon_teal_front</item>
+        <item name="splashLogoPicture">@color/icon_teal_picture</item>
+    </style>
+
+    <style name="Theme.M3Wallpaper.Splash.Green">
+        <item name="windowSplashScreenBackground">@color/splash_green</item>
+        <item name="splashLogoBackground">@color/icon_green_background</item>
+        <item name="splashLogoBack">@color/icon_green_back</item>
+        <item name="splashLogoFront">@color/icon_green_front</item>
+        <item name="splashLogoPicture">@color/icon_green_picture</item>
+    </style>
+
+    <style name="Theme.M3Wallpaper.Splash.LightGreen">
+        <item name="windowSplashScreenBackground">@color/splash_light_green</item>
+        <item name="splashLogoBackground">@color/icon_light_green_background</item>
+        <item name="splashLogoBack">@color/icon_light_green_back</item>
+        <item name="splashLogoFront">@color/icon_light_green_front</item>
+        <item name="splashLogoPicture">@color/icon_light_green_picture</item>
+    </style>
+
+    <style name="Theme.M3Wallpaper.Splash.Amber">
+        <item name="windowSplashScreenBackground">@color/splash_amber</item>
+        <item name="splashLogoBackground">@color/icon_amber_background</item>
+        <item name="splashLogoBack">@color/icon_amber_back</item>
+        <item name="splashLogoFront">@color/icon_amber_front</item>
+        <item name="splashLogoPicture">@color/icon_amber_picture</item>
+    </style>
+
+    <style name="Theme.M3Wallpaper.Splash.DeepOrange">
+        <item name="windowSplashScreenBackground">@color/splash_deep_orange</item>
+        <item name="splashLogoBackground">@color/icon_deep_orange_background</item>
+        <item name="splashLogoBack">@color/icon_deep_orange_back</item>
+        <item name="splashLogoFront">@color/icon_deep_orange_front</item>
+        <item name="splashLogoPicture">@color/icon_deep_orange_picture</item>
     </style>
 </resources>

@@ -41,7 +41,7 @@ The app's whole state is one immutable `AppState`, saved as JSON with DataStore.
 - **Live wallpaper.** A single one, `system/LiveWallpaper`, draws what the state says. Android runs it once or twice (one engine for both screens, or one each), and also for its own preview.
 - **Wallpaper lost.** `adb shell am force-stop` makes Android put back its default wallpaper. Install over the running app instead.
 - **Optimized files.** They never overwrite each other: a new file has a new name, since the wallpaper may be showing the old one.
-- **Colors in XML.** `values*/colors.xml` and `values*/icon_colors.xml` repeat colors of `ThemeColors.kt`. `ThemeColorsInXmlTest` compares them.
+- **Colors in XML.** `values*/colors.xml` and `values*/icon_colors.xml` repeat colors of `ThemeColors.kt`, for the icons and the launch screen (one style per main color in `themes.xml`). `ThemeColorsInXmlTest` compares them.
 - **F-Droid.** Only free libraries, no Google services, no tracking, no Internet permission.
 - **Launcher icons.** One `activity-alias` per main color in the manifest, only one turned on at a time (`system/LauncherIcon.kt`). Their colors are in `values*/icon_colors.xml`, compared with the theme by `LauncherIconTest`.
 - **Languages.** The seven of M3 Clock. Lint fails when a text is missing in a `strings.xml`. The design has English and French only.

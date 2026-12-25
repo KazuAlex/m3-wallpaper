@@ -1,8 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="splash_background">@color/splash_dark_background</color>
-    <color name="splash_logo_background">@color/splash_dark_logo_background</color>
-    <color name="splash_logo_back">@color/splash_dark_logo_back</color>
-    <color name="splash_logo_front">@color/splash_dark_logo_front</color>
-    <color name="splash_logo_picture">@color/splash_dark_logo_picture</color>
+    <color name="splash_red">#1A1110</color>
+    <color name="splash_pink">#191112</color>
+    <color name="splash_purple">#171216</color>
+    <color name="splash_deep_purple">#151218</color>
+    <color name="splash_indigo">#121318</color>
+    <color name="splash_blue">#111418</color>
+    <color name="splash_cyan">#0E1416</color>
+    <color name="splash_teal">#0E1513</color>
+    <color name="splash_green">#10140F</color>
+    <color name="splash_light_green">#12140E</color>
+    <color name="splash_amber">#17130B</color>
+    <color name="splash_deep_orange">#1A110F</color>
 </resources>

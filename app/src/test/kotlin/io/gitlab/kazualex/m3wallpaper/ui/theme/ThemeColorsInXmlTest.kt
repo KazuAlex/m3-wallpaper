@@ -9,39 +9,40 @@ import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import io.gitlab.kazualex.m3wallpaper.R
 import io.gitlab.kazualex.m3wallpaper.model.DEFAULT_COLOR
+import io.gitlab.kazualex.m3wallpaper.model.ThemeColor
+import io.gitlab.kazualex.m3wallpaper.ui.splash.splashTheme
 import org.junit.Assert.assertEquals
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.annotation.Config
 
-/** The system splash screen reads XML colors, which must match the Compose theme. */
+/** The launch screen of the system reads XML colors, which must match the Compose theme. */
 @RunWith(AndroidJUnit4::class)
 class ThemeColorsInXmlTest {
     private val context = ApplicationProvider.getApplicationContext<Context>()
-    private val light = DEFAULT_COLOR.lightScheme
-    private val dark = DEFAULT_COLOR.darkScheme
 
     @Test
-    fun lightPhone_matchesTheme() {
-        assertSplashMatches(light, R.style.Theme_M3Wallpaper_Splash)
-        assertSplashMatches(dark, R.style.Theme_M3Wallpaper_Splash_Dark)
-    }
+    fun lightSplash_matchesTheme() = ThemeColor.entries.forEach { assertSplashMatches(it, it.lightScheme) }
 
     @Test
     @Config(qualifiers = "night")
-    fun darkPhone_matchesTheme() {
-        assertSplashMatches(dark, R.style.Theme_M3Wallpaper_Splash)
-        assertSplashMatches(light, R.style.Theme_M3Wallpaper_Splash_Light)
-    }
+    fun darkSplash_matchesTheme() = ThemeColor.entries.forEach { assertSplashMatches(it, it.darkScheme) }
 
-    private fun assertSplashMatches(scheme: ColorScheme, style: Int) {
-        val theme = context.resources.newTheme().apply { applyStyle(style, true) }
-        fun color(attribute: Int) = TypedValue().also { theme.resolveAttribute(attribute, it, true) }.data
+    /** The first launch, and all of them before Android 12, only know the theme of the manifest. */
+    @Test
+    fun firstSplash_isInTheDefaultColor() = assertEquals(R.style.Theme_M3Wallpaper_Splash, DEFAULT_COLOR.splashTheme)
 
-        assertEquals(scheme.surface.toArgb(), color(androidx.core.splashscreen.R.attr.windowSplashScreenBackground))
-        assertEquals(scheme.primaryContainer.toArgb(), color(R.attr.splashLogoBackground))
-        assertEquals(scheme.inversePrimary.toArgb(), color(R.attr.splashLogoBack))
-        assertEquals(scheme.primary.toArgb(), color(R.attr.splashLogoFront))
-        assertEquals(scheme.onPrimary.toArgb(), color(R.attr.splashLogoPicture))
+    private fun assertSplashMatches(color: ThemeColor, scheme: ColorScheme) {
+        val theme = context.resources.newTheme().apply { applyStyle(color.splashTheme, true) }
+        fun assertColor(expected: Int, attribute: Int) {
+            val value = TypedValue().also { theme.resolveAttribute(attribute, it, true) }
+            assertEquals(color.name, expected, value.data)
+        }
+
+        assertColor(scheme.surface.toArgb(), androidx.core.splashscreen.R.attr.windowSplashScreenBackground)
+        assertColor(scheme.primaryContainer.toArgb(), R.attr.splashLogoBackground)
+        assertColor(scheme.inversePrimary.toArgb(), R.attr.splashLogoBack)
+        assertColor(scheme.primary.toArgb(), R.attr.splashLogoFront)
+        assertColor(scheme.onPrimary.toArgb(), R.attr.splashLogoPicture)
     }
 }

@@ -116,10 +116,7 @@ private fun AppPages(state: AppState, onChange: (StateChange) -> Unit, modifier:
             }
             savedPages.SaveableStateProvider(shown.toString()) {
                 when (val page = shown.page) {
-                    // Always in the colors of the logo, like the system splash screen before it.
-                    Page.Splash -> M3WallpaperTheme(state.look) {
-                        SplashScreen(onFinish = { navigator.replaceAll(Page.Home) })
-                    }
+                    Page.Splash -> SplashScreen(onFinish = { navigator.replaceAll(Page.Home) })
 
                     Page.Home -> HomeScreen(
                         state = state,

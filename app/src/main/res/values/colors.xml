@@ -1,20 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Colors needed outside Compose. Keep in sync with ui/theme/ThemeColors.kt. -->
+<!-- The background of the launch screen in each main color, from ui/theme/ThemeColors.kt. Its logo has the colors of the icon. -->
 <resources>
-    <!-- The light and dark launch screens, then the one that follows the phone. -->
-    <color name="splash_light_background">#FBF8FF</color>
-    <color name="splash_light_logo_background">#DEE0FF</color>
-    <color name="splash_light_logo_back">#BAC3FF</color>
-    <color name="splash_light_logo_front">#4355B9</color>
-    <color name="splash_light_logo_picture">#FFFFFF</color>
-    <color name="splash_dark_background">#121318</color>
-    <color name="splash_dark_logo_background">#394379</color>
-    <color name="splash_dark_logo_back">#4355B9</color>
-    <color name="splash_dark_logo_front">#BAC3FF</color>
-    <color name="splash_dark_logo_picture">#08218A</color>
-    <color name="splash_background">@color/splash_light_background</color>
-    <color name="splash_logo_background">@color/splash_light_logo_background</color>
-    <color name="splash_logo_back">@color/splash_light_logo_back</color>
-    <color name="splash_logo_front">@color/splash_light_logo_front</color>
-    <color name="splash_logo_picture">@color/splash_light_logo_picture</color>
+    <color name="splash_red">#FFF8F7</color>
+    <color name="splash_pink">#FFF8F7</color>
+    <color name="splash_purple">#FFF7FA</color>
+    <color name="splash_deep_purple">#FEF7FF</color>
+    <color name="splash_indigo">#FBF8FF</color>
+    <color name="splash_blue">#F8F9FF</color>
+    <color name="splash_cyan">#F5FAFC</color>
+    <color name="splash_teal">#F4FBF8</color>
+    <color name="splash_green">#F7FBF1</color>
+    <color name="splash_light_green">#F9FAEF</color>
+    <color name="splash_amber">#FFF8F2</color>
+    <color name="splash_deep_orange">#FFF8F6</color>
 </resources>
