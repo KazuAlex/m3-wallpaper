@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 0.2.1 - 2026-12-25
+
 ### Fixed
 
 - A página em que o Android pede para confirmar um papel de parede não tem mais um botão de configurações, que abria o app pela segunda vez.

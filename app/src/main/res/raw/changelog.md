@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 0.2.1 - 2026-12-25
+
 ### Fixed
 
 - The page where Android asks to confirm a wallpaper no longer has a settings button, which opened the app a second time.

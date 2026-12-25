@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 0.2.1 - 2026-12-25
+
 ### Fixed
 
 - La page où Android demande de confirmer un fond d'écran n'a plus de bouton de paramètres, qui ouvrait l'app une deuxième fois.
