@@ -18,6 +18,10 @@ spotless {
         target("app/src/**/*.kt")
         ktlint(ktlintVersion)
             .customRuleSets(listOf(libs.compose.rules.ktlint.get().toString()))
+            // Nearly every screen needs the phone and the messages.
+            .editorConfigOverride(
+                mapOf("compose_allowed_composition_locals" to "LocalMessages,LocalWallpaperSystem")
+            )
         licenseHeader("// SPDX-License-Identifier: AGPL-3.0-or-later")
     }
     kotlinGradle {

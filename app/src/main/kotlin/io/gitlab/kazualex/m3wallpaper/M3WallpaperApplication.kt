@@ -6,6 +6,7 @@ import android.content.Context
 import io.gitlab.kazualex.m3wallpaper.data.StateChange
 import io.gitlab.kazualex.m3wallpaper.data.WallpaperRepository
 import io.gitlab.kazualex.m3wallpaper.data.createAppStateStore
+import io.gitlab.kazualex.m3wallpaper.system.AndroidWallpaperSystem
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -16,6 +17,16 @@ class M3WallpaperApplication : Application() {
     val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
 
     val repository by lazy { WallpaperRepository(createAppStateStore(this, scope), scope) }
+
+    val system by lazy { AndroidWallpaperSystem(this, scope, repository) }
+
+    override fun onCreate() {
+        super.onCreate()
+        scope.launch {
+            system.forgetMissingFiles()
+            system.forgetDeletedFiles()
+        }
+    }
 
     fun update(change: StateChange) {
         scope.launch { repository.update(change) }

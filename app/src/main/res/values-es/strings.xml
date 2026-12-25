@@ -4,6 +4,8 @@
     <string name="app_tagline">Código abierto. Material Design. Hecha para tu pantalla.</string>
     <string name="back">Atrás</string>
     <string name="cancel">Cancelar</string>
+    <string name="done">Listo</string>
+    <string name="undo">Deshacer</string>
     <string name="settings">Ajustes</string>
 
     <!-- Tabs -->
@@ -46,4 +48,69 @@
     <string name="privacy">Privada desde el diseño</string>
     <string name="privacy_text">Sin acceso a Internet ni necesidad de servicios de Google. Funciona en GrapheneOS.</string>
     <string name="credits">Créditos</string>
+    <string name="close">Cerrar</string>
+    <string name="delete">Eliminar</string>
+    <string name="images_and_videos">Imágenes y vídeos</string>
+
+    <!-- Library -->
+    <string name="library_empty">Aún no hay fondos de pantalla</string>
+    <string name="library_empty_text">Importa una carpeta, imágenes, GIF y WebP animados o vídeos.</string>
+    <plurals name="library_stats">
+        <item quantity="one">%1$d elemento, %2$s. %3$s ahorrados.</item>
+        <item quantity="other">%1$d elementos, %2$s. %3$s ahorrados.</item>
+    </plurals>
+    <string name="filter_all">Todo</string>
+    <string name="filter_images">Imágenes</string>
+    <string name="filter_animated">Animadas</string>
+    <string name="filter_videos">Vídeos</string>
+    <string name="kind_image">Imagen</string>
+    <string name="kind_animated">Imagen animada</string>
+    <string name="kind_video">Vídeo</string>
+    <string name="select">Seleccionar</string>
+    <plurals name="selected">
+        <item quantity="one">%1$d seleccionado</item>
+        <item quantity="other">%1$d seleccionados</item>
+    </plurals>
+    <plurals name="items_deleted">
+        <item quantity="one">%1$d elemento eliminado</item>
+        <item quantity="other">%1$d elementos eliminados</item>
+    </plurals>
+
+    <!-- Import -->
+    <string name="import_media">Importar</string>
+    <string name="close_import_menu">Cerrar el menú de importación</string>
+    <string name="import_folder">Carpeta</string>
+    <string name="from_folder">Carpeta «%1$s»</string>
+    <string name="your_files">Tus imágenes y vídeos</string>
+    <string name="your_library">Tu biblioteca</string>
+    <string name="reading_files">Leyendo tus archivos</string>
+    <string name="optimizing">Optimizando %1$d de %2$d</string>
+    <plurals name="wallpapers_added">
+        <item quantity="one">%1$d fondo añadido</item>
+        <item quantity="other">%1$d fondos añadidos</item>
+    </plurals>
+    <string name="nothing_added">Nada nuevo que añadir</string>
+    <string name="count_added">añadidos</string>
+    <string name="count_known">ya estaban</string>
+    <string name="space_saved">ahorrados</string>
+    <string name="more_space">de más</string>
+    <string name="waiting">En espera</string>
+    <string name="reading_file">Leyendo el archivo</string>
+    <string name="comparing">Comparando %1$s</string>
+    <string name="converting_to">Convirtiendo a %1$s</string>
+    <string name="already_known">Ya está en tu biblioteca</string>
+    <string name="unreadable">Este teléfono no puede leer el archivo</string>
+    <string name="import_note">Tus archivos originales no se modifican.</string>
+    <string name="continue_in_background">Continuar en segundo plano</string>
+
+    <!-- Optimization -->
+    <string name="optimization">Optimización</string>
+    <plurals name="files_optimized">
+        <item quantity="one">%1$d archivo optimizado</item>
+        <item quantity="other">%1$d archivos optimizados</item>
+    </plurals>
+    <string name="count_optimized">optimizados</string>
+    <string name="count_kept">sin cambios</string>
+    <string name="original_lost">Original no encontrado, sin cambios</string>
+    <string name="redo_note">Los archivos nuevos se crean a partir de tus originales, que no se modifican.</string>
 </resources>

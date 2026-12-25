@@ -33,8 +33,13 @@ class MainActivity : AppCompatActivity() {
         applyLookToSplash()
         setContent {
             val state by repository.latest.collectAsStateWithLifecycle()
-            state?.let { M3WallpaperApp(it, wallpaperApplication::update) }
+            state?.let { M3WallpaperApp(it, wallpaperApplication::update, wallpaperApplication.system) }
         }
+    }
+
+    override fun onStart() {
+        super.onStart()
+        wallpaperApplication.scope.launch { wallpaperApplication.system.resumeJob() }
     }
 
     override fun onStop() {

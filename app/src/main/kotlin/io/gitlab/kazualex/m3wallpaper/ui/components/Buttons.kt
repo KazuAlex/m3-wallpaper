@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -25,6 +26,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import io.gitlab.kazualex.m3wallpaper.R
@@ -56,17 +58,20 @@ fun BigButton(
     )
 }
 
-/** Both at the same place in a [BigButton], centered together. */
+/** The button at the bottom of a page. */
 @Composable
-internal fun RowScope.IconAndText(@DrawableRes icon: Int, text: String, style: TextStyle, iconSize: Dp = 28.dp) {
-    ChangingIcon(icon, contentDescription = null, modifier = Modifier.size(iconSize))
-    Spacer(Modifier.width(12.dp))
-    Text(text, style = style, maxLines = 1)
-}
-
-@Composable
-fun MainButton(text: String, onClick: () -> Unit, modifier: Modifier = Modifier, enabled: Boolean = true) {
-    BigButton(onClick, height = 56.dp, modifier = modifier.fillMaxWidth(), enabled = enabled) {
-        Text(text, style = MaterialTheme.typography.titleMedium)
+fun MainButton(
+    text: String,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    enabled: Boolean = true,
+    @DrawableRes icon: Int? = null,
+    color: Color = MaterialTheme.colorScheme.primary
+) {
+    BigButton(onClick, height = 56.dp, modifier = modifier.fillMaxWidth(), enabled = enabled, color = color) {
+        if (icon != null) {
+            Icon(painterResource(icon), null, Modifier.padding(end = 8.dp).size(24.dp))
+        }
+        Text(text, style = MaterialTheme.typography.titleMedium, textAlign = TextAlign.Center, maxLines = 2)
     }
 }

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<data-extraction-rules>
+    <cloud-backup>
+        <!-- The library would go over the 25 MB limit, and nothing at all would be saved. -->
+        <exclude
+            domain="file"
+            path="media/" />
+        <exclude
+            domain="file"
+            path="thumbnails/" />
+    </cloud-backup>
+</data-extraction-rules>

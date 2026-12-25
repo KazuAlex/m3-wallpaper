@@ -15,16 +15,18 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.test.core.app.ApplicationProvider
 import io.gitlab.kazualex.m3wallpaper.model.AppState
+import io.gitlab.kazualex.m3wallpaper.system.FakeWallpaperSystem
 
 /** Shows the whole app over a state kept in memory. */
 class AppRobot(private val rule: ComposeContentTestRule, initial: AppState = AppState()) {
     val context: Context = ApplicationProvider.getApplicationContext()
+    val system = FakeWallpaperSystem(onChange = { change -> state = state.change() })
     var state by mutableStateOf(initial)
         private set
 
     init {
         rule.setContent {
-            M3WallpaperApp(state, onChange = { change -> state = state.change() })
+            M3WallpaperApp(state, onChange = { change -> state = state.change() }, system)
         }
         // Past the launch screen.
         rule.mainClock.advanceTimeBy(2_000)
@@ -45,6 +47,11 @@ class AppRobot(private val rule: ComposeContentTestRule, initial: AppState = App
     }
 
     fun click(id: Int) = click(string(id))
+
+    fun change(change: AppState.() -> AppState) {
+        state = state.change()
+        rule.mainClock.advanceTimeBy(1_000)
+    }
 
     fun node(matcher: SemanticsMatcher) = rule.onNode(matcher)
 }

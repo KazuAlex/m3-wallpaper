@@ -19,6 +19,10 @@ sealed interface Page {
     @Serializable
     data object Home : Page
 
+    /** The files being imported, or optimized again. */
+    @Serializable
+    data object Optimizing : Page
+
     @Serializable
     data object Settings : Page
 

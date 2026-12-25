@@ -34,8 +34,7 @@ class TabsTest {
 
     @Before
     fun showTheAppPastItsLaunchScreen() {
-        rule.setContent { M3WallpaperApp(AppState(), onChange = {}) }
-        rule.mainClock.advanceTimeBy(2_000)
+        AppRobot(rule)
     }
 
     @Test

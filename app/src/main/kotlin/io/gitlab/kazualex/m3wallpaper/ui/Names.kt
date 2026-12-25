@@ -5,6 +5,7 @@ import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
 import io.gitlab.kazualex.m3wallpaper.R
 import io.gitlab.kazualex.m3wallpaper.model.Look
+import io.gitlab.kazualex.m3wallpaper.model.MediaKind
 import io.gitlab.kazualex.m3wallpaper.model.ThemeColor
 
 @get:StringRes
@@ -38,4 +39,12 @@ val ThemeColor.nameRes
         ThemeColor.LightGreen -> R.string.color_light_green
         ThemeColor.Amber -> R.string.color_amber
         ThemeColor.DeepOrange -> R.string.color_deep_orange
+    }
+
+@get:StringRes
+val MediaKind.nameRes
+    get() = when (this) {
+        MediaKind.Image -> R.string.kind_image
+        MediaKind.Animated -> R.string.kind_animated
+        MediaKind.Video -> R.string.kind_video
     }

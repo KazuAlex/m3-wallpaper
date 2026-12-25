@@ -8,7 +8,15 @@ val DEFAULT_COLOR = ThemeColor.Teal
 
 /** Everything the app remembers. The screens are all derived from it. */
 @Serializable
-data class AppState(val look: Look = Look.System, val color: ThemeColor = DEFAULT_COLOR)
+data class AppState(
+    val look: Look = Look.System,
+    val color: ThemeColor = DEFAULT_COLOR,
+    val library: List<Media> = emptyList(),
+    val optimization: Optimization = Optimization(),
+    val job: OptimizationJob? = null
+) {
+    fun media(id: String) = library.find { it.id == id }
+}
 
 enum class Look { Light, Dark, System }
 

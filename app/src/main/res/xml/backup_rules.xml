@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Up to Android 11. Same as the cloud backup of data_extraction_rules.xml. -->
+<full-backup-content>
+    <exclude
+        domain="file"
+        path="media/" />
+    <exclude
+        domain="file"
+        path="thumbnails/" />
+</full-backup-content>
