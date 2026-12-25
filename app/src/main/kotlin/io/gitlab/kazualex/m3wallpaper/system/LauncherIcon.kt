@@ -10,7 +10,6 @@ import android.content.pm.PackageManager.COMPONENT_ENABLED_STATE_ENABLED
 import android.content.pm.PackageManager.ComponentEnabledSetting
 import android.content.pm.PackageManager.DONT_KILL_APP
 import android.os.Build
-import androidx.compose.runtime.key
 import io.gitlab.kazualex.m3wallpaper.model.DEFAULT_COLOR
 import io.gitlab.kazualex.m3wallpaper.model.ThemeColor
 

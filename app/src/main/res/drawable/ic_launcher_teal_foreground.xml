@@ -5,22 +5,22 @@
     android:viewportWidth="108"
     android:viewportHeight="108">
     <path
-        android:fillColor="@color/icon_indigo_back"
+        android:fillColor="@color/icon_teal_back"
         android:pathData="@string/logo_back" />
     <group
         android:pivotX="48"
         android:pivotY="55"
         android:rotation="-8">
         <path
-            android:fillColor="@color/icon_indigo_front"
+            android:fillColor="@color/icon_teal_front"
             android:pathData="@string/logo_front" />
         <path
-            android:fillColor="@color/icon_indigo_picture"
+            android:fillColor="@color/icon_teal_picture"
             android:pathData="@string/logo_picture_sun" />
         <path
-            android:fillColor="@color/icon_indigo_picture"
+            android:fillColor="@color/icon_teal_picture"
             android:pathData="@string/logo_picture_waves"
             android:strokeWidth="0.7"
-            android:strokeColor="@color/icon_indigo_picture" />
+            android:strokeColor="@color/icon_teal_picture" />
     </group>
 </vector>

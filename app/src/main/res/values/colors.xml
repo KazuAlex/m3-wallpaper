@@ -2,16 +2,16 @@
 <!-- Colors needed outside Compose. Keep in sync with ui/theme/ThemeColors.kt. -->
 <resources>
     <!-- The light and dark launch screens, then the one that follows the phone. -->
-    <color name="splash_light_background">#F4FBF8</color>
-    <color name="splash_light_logo_background">#9EF2E4</color>
-    <color name="splash_light_logo_back">#53DBC9</color>
-    <color name="splash_light_logo_front">#006A60</color>
+    <color name="splash_light_background">#FBF8FF</color>
+    <color name="splash_light_logo_background">#DEE0FF</color>
+    <color name="splash_light_logo_back">#BAC3FF</color>
+    <color name="splash_light_logo_front">#4355B9</color>
     <color name="splash_light_logo_picture">#FFFFFF</color>
-    <color name="splash_dark_background">#0E1513</color>
-    <color name="splash_dark_logo_background">#005048</color>
-    <color name="splash_dark_logo_back">#006A60</color>
-    <color name="splash_dark_logo_front">#53DBC9</color>
-    <color name="splash_dark_logo_picture">#003731</color>
+    <color name="splash_dark_background">#121318</color>
+    <color name="splash_dark_logo_background">#394379</color>
+    <color name="splash_dark_logo_back">#4355B9</color>
+    <color name="splash_dark_logo_front">#BAC3FF</color>
+    <color name="splash_dark_logo_picture">#08218A</color>
     <color name="splash_background">@color/splash_light_background</color>
     <color name="splash_logo_background">@color/splash_light_logo_background</color>
     <color name="splash_logo_back">@color/splash_light_logo_back</color>

@@ -4,7 +4,7 @@ package io.gitlab.kazualex.m3wallpaper.model
 import kotlinx.serialization.Serializable
 
 /** Also the color of the app icon and of the launch screen. */
-val DEFAULT_COLOR = ThemeColor.Teal
+val DEFAULT_COLOR = ThemeColor.Indigo
 
 /** Everything the app remembers. The screens are all derived from it. */
 @Serializable
