@@ -13,7 +13,6 @@
     <string name="tab_current">Actual</string>
     <string name="tab_library">Biblioteca</string>
     <string name="tab_playlists">Listas</string>
-    <string name="placeholder">Próximamente</string>
 
     <!-- Settings -->
     <string name="app_icon">Icono de la aplicación</string>

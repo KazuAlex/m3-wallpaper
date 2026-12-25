@@ -33,6 +33,7 @@ import io.gitlab.kazualex.m3wallpaper.ui.components.Logo
 import io.gitlab.kazualex.m3wallpaper.ui.components.OptionRow
 import io.gitlab.kazualex.m3wallpaper.ui.components.SubPage
 import io.gitlab.kazualex.m3wallpaper.ui.components.groupShape
+import io.gitlab.kazualex.m3wallpaper.ui.optimization.text
 import io.gitlab.kazualex.m3wallpaper.ui.theme.M3WallpaperTheme
 
 /** The licenses whose text comes with the app, as they ask. */
@@ -43,7 +44,7 @@ enum class License(val title: String, @param:RawRes val text: Int) {
 
 /** The work of others the app is made with. All of it has the same license. */
 private val CREDITS = listOf(
-    "AndroidX, Jetpack Compose" to "Android Open Source Project",
+    "AndroidX, Jetpack Compose, Media3" to "Android Open Source Project",
     "Kotlin, kotlinx" to "JetBrains",
     "Material Symbols" to "Google"
 )

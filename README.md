@@ -4,7 +4,12 @@ An open source wallpaper app for Android, with Material 3 design.
 
 No ads, no tracking, and no access to the Internet.
 
-The app is at its very beginning: it has a launch screen and three tabs (current wallpaper, library and playlists), which are still empty.
+- Images, animated GIFs and WebPs, and videos, on the home screen, the lock screen or both
+- Playlists that change with a timer, at every unlock or on a double tap
+- Brightness and blur, with a preview
+- Files resized for the screen and compressed with the best codec of the phone, without touching the originals
+- Videos that pause on low battery
+- Light and dark themes, twelve main colors, seven languages
 
 ## Install
 
@@ -33,6 +38,9 @@ The code is in `app/src/main/kotlin/io/gitlab/kazualex/m3wallpaper`:
 
 - `model`: the state and the rules of the app, without anything from Android
 - `data`: saves the state of the app
+- `media`: reads, resizes and compresses the files
+- `render`: draws the wallpapers with OpenGL
+- `system`: the live wallpaper, and the other links with Android
 - `ui`: the screens
 
 To add a language, translate `app/src/main/res/values/strings.xml` into a new `values-xx` folder.

@@ -13,7 +13,6 @@
     <string name="tab_current">Aktuell</string>
     <string name="tab_library">Bibliothek</string>
     <string name="tab_playlists">Playlists</string>
-    <string name="placeholder">Demnächst</string>
 
     <!-- Settings -->
     <string name="app_icon">App-Symbol</string>

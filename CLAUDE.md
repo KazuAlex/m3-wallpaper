@@ -2,8 +2,6 @@
 
 An Android wallpaper app: images, animated images, videos and playlists. Kotlin and Jetpack Compose, one Gradle module (`app`), package `io.gitlab.kazualex.m3wallpaper`, Android 8 (API 26) or later. `README.md` covers the commands and the release.
 
-For now it has a launch screen and three tabs with a placeholder (`TabPlaceholder`).
-
 Its sister app, M3 Clock (`../m3-clock`), has the same architecture, tools and conventions. Look there first for how to build something: settings, About page, launcher icons, translations.
 
 ## Working here
@@ -29,6 +27,9 @@ The app's whole state is one immutable `AppState`, saved as JSON with DataStore.
 |---|---|
 | `model` | The state and its rules, as pure functions. No Android classes. |
 | `data` | `WallpaperRepository` changes and saves the state, `AppStateStore` reads and writes the file. |
+| `media` | Optimizes the imported files: `Optimizer` runs the job of the state, in `system/OptimizerService`. |
+| `render` | `WallpaperPlayer` draws a wallpaper with OpenGL, for `LiveWallpaper` and for the preview of the app. |
+| `system` | The links with Android, behind `WallpaperSystem`. The tests use `FakeWallpaperSystem`. |
 | `ui` | The Compose screens. `M3WallpaperApp` holds the navigation, `ui/components` the shared parts. |
 
 - Every change goes through `WallpaperRepository.update`.
@@ -37,6 +38,9 @@ The app's whole state is one immutable `AppState`, saved as JSON with DataStore.
 ## Easy to break
 
 - **Saved state.** New fields of `AppState` need a default value, and once a version is released, existing names must not change.
+- **Live wallpaper.** A single one, `system/LiveWallpaper`, draws what the state says. Android runs it once or twice (one engine for both screens, or one each), and also for its own preview.
+- **Wallpaper lost.** `adb shell am force-stop` makes Android put back its default wallpaper. Install over the running app instead.
+- **Optimized files.** They never overwrite each other: a new file has a new name, since the wallpaper may be showing the old one.
 - **Colors in XML.** `values*/colors.xml` and `values*/icon_colors.xml` repeat colors of `ThemeColors.kt`. `ThemeColorsInXmlTest` compares them.
 - **F-Droid.** Only free libraries, no Google services, no tracking, no Internet permission.
 - **Launcher icons.** One `activity-alias` per main color in the manifest, only one turned on at a time (`system/LauncherIcon.kt`). Their colors are in `values*/icon_colors.xml`, compared with the theme by `LauncherIconTest`.
