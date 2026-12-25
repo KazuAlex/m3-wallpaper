@@ -1,0 +1,26 @@
+M3 Wallpaper é um app de papéis de parede de código aberto com design Material 3. Ele não tem anúncios, nem rastreamento, nem acesso à Internet.
+
+Papéis de parede
+• Imagens, GIFs e WebPs animados e vídeos, na tela inicial, na tela de bloqueio ou nas duas
+• Escolha o brilho e o desfoque, com uma prévia em tela cheia
+• Os vídeos não têm som e param em uma imagem parada com bateria fraca ou na Economia de bateria
+
+Playlists
+• Papéis de parede um após o outro, em ordem ou aleatórios
+• Eles mudam com um timer, a cada desbloqueio ou com um toque duplo
+• Pause uma playlist ou passe para o próximo papel de parede
+
+Biblioteca
+• Importe uma pasta inteira ou os arquivos que você escolher
+• Cada arquivo é ajustado à sua tela e guardado no formato mais leve compatível com o seu celular
+• Você escolhe a qualidade e os codecs, e seus arquivos originais não são alterados
+
+Suas cores
+• Doze cores, com um tema claro e um escuro
+• O ícone e a tela de abertura têm a cor que você escolheu
+
+Permissões
+• Notificações: só para mostrar o progresso de uma importação
+• Fotos, até o Android 12: só se você quiser ver o papel de parede definido com outro app
+
+M3 Wallpaper está disponível em alemão, espanhol, francês, inglês, italiano e português.

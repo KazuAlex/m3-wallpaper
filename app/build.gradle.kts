@@ -73,6 +73,7 @@ tasks.withType<Test>().configureEach {
     // They also read these files, so a change in them runs the tests again.
     inputs.files(rootProject.file("CHANGELOG.md"), rootProject.file("scripts/release-changelog.sh"))
         .withPathSensitivity(PathSensitivity.RELATIVE)
+    inputs.dir(rootProject.file("fastlane")).withPathSensitivity(PathSensitivity.RELATIVE)
 }
 
 dependencies {

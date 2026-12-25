@@ -1,0 +1,26 @@
+M3 Wallpaper es una aplicación de fondos de pantalla de código abierto con diseño Material 3. No tiene publicidad, ni rastreo, ni acceso a Internet.
+
+Fondos de pantalla
+• Imágenes, GIF y WebP animados y vídeos, en la pantalla de inicio, la de bloqueo o ambas
+• Elige el brillo y el desenfoque, con una vista previa a pantalla completa
+• Los vídeos no tienen sonido y se detienen en una imagen fija con poca batería o en Ahorro de batería
+
+Listas
+• Fondos uno tras otro, en orden o al azar
+• Cambian con un temporizador, en cada desbloqueo o con doble toque
+• Pon una lista en pausa o pasa al siguiente fondo
+
+Biblioteca
+• Importa una carpeta entera o los archivos que elijas
+• Cada archivo se ajusta a tu pantalla y se guarda en el formato más ligero que admite tu teléfono
+• Tú eliges la calidad y los códecs, y tus archivos originales no se modifican
+
+Tus colores
+• Doce colores, con un tema claro y uno oscuro
+• El icono y la pantalla de apertura llevan el color elegido
+
+Permisos
+• Notificaciones: solo para mostrar el progreso de una importación
+• Fotos, en Android 12 y versiones anteriores: solo si quieres ver el fondo puesto con otra aplicación
+
+M3 Wallpaper está disponible en alemán, español, francés, inglés, italiano y portugués.
