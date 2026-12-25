@@ -24,7 +24,6 @@ import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
 import androidx.core.graphics.ColorUtils
 import androidx.core.graphics.get
-import androidx.core.graphics.scale
 import androidx.lifecycle.compose.LifecycleStartEffect
 import io.gitlab.kazualex.m3wallpaper.media.adjusted
 import io.gitlab.kazualex.m3wallpaper.model.Adjustment
@@ -36,7 +35,13 @@ import kotlinx.coroutines.withContext
 
 /** The thumbnail of a file with its adjustments. */
 @Stable
-class Still(val image: ImageBitmap, val isBright: Boolean)
+class Still(
+    val image: ImageBitmap,
+    /** Whether the date and the clock are easier to read in dark over it. */
+    val isBright: Boolean,
+    /** The same for the icons of the status bar. */
+    val isTopBright: Boolean
+)
 
 /** Null until it is read. Then the last one stays until the next is ready. */
 @Composable
@@ -46,7 +51,7 @@ fun rememberStill(media: Media?, adjustment: Adjustment): Still? {
         value = media?.let {
             withContext(Dispatchers.Default) {
                 BitmapFactory.decodeFile(system.thumbnailOf(it).path)?.adjusted(adjustment)?.let { bitmap ->
-                    Still(bitmap.asImageBitmap(), bitmap.isBright())
+                    Still(bitmap.asImageBitmap(), bitmap.isBright(CLOCK_ROWS), bitmap.isBright(STATUS_BAR_ROWS))
                 }
             }
         }
@@ -54,13 +59,22 @@ fun rememberStill(media: Media?, adjustment: Adjustment): Still? {
     return still
 }
 
-/** Whether dark letters are easier to read on this picture. */
-private fun Bitmap.isBright(): Boolean {
-    val pixel = scale(1, 1)[0, 0]
-    return ColorUtils.calculateLuminance(pixel) > BRIGHT_LUMINANCE
+/** Whether dark letters are easier to read over some [rows] of this picture, in percents of its height. */
+internal fun Bitmap.isBright(rows: IntRange): Boolean {
+    val columns = 0..<width step (width / 50).coerceAtLeast(1)
+    val luminances = rows.flatMap { row ->
+        val y = (height * row / 100).coerceAtMost(height - 1)
+        columns.map { x -> ColorUtils.calculateLuminance(this[x, y]) }
+    }
+    return luminances.average() > BRIGHT_LUMINANCE
 }
 
 private const val BRIGHT_LUMINANCE = 0.55
+
+private val STATUS_BAR_ROWS = 0..4
+
+/** Where the home screen has its date, and the lock screen its clock. */
+private val CLOCK_ROWS = 12..28
 
 /** The wallpaper as on the phone: the videos play, once the player has their first frame. */
 @Composable

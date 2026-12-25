@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 package io.gitlab.kazualex.m3wallpaper.ui.wallpaper
 
+import android.graphics.Bitmap
+import android.graphics.Color
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.hasClickAction
@@ -12,6 +14,9 @@ import androidx.compose.ui.test.onLast
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.performTouchInput
+import androidx.core.graphics.createBitmap
+import androidx.core.graphics.set
+import androidx.core.view.WindowCompat
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import io.gitlab.kazualex.m3wallpaper.R
 import io.gitlab.kazualex.m3wallpaper.media.blur
@@ -19,6 +24,7 @@ import io.gitlab.kazualex.m3wallpaper.model.Adjustment
 import io.gitlab.kazualex.m3wallpaper.model.AppState
 import io.gitlab.kazualex.m3wallpaper.model.Battery
 import io.gitlab.kazualex.m3wallpaper.model.BatteryRules
+import io.gitlab.kazualex.m3wallpaper.model.Look
 import io.gitlab.kazualex.m3wallpaper.model.MediaKind
 import io.gitlab.kazualex.m3wallpaper.model.Playlist
 import io.gitlab.kazualex.m3wallpaper.model.Screen
@@ -30,6 +36,7 @@ import io.gitlab.kazualex.m3wallpaper.model.wallpaperOn
 import io.gitlab.kazualex.m3wallpaper.system.OtherWallpaper
 import io.gitlab.kazualex.m3wallpaper.system.Presence
 import io.gitlab.kazualex.m3wallpaper.ui.AppRobot
+import java.io.File
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.flow.map
 import org.junit.Assert.assertEquals
@@ -151,6 +158,30 @@ class WallpaperScreensTest {
         robot.pickInSheet(R.string.lock_screen)
         assertEquals(Adjustment(60, 35), robot.state.wallpaperOn(Screen.Lock)?.adjustment)
         assertEquals(Adjustment(), robot.state.wallpaperOn(Screen.Home)?.adjustment)
+    }
+
+    @Test
+    fun statusBarOfThePreview_isReadableOnTheWallpaper() {
+        val robot = robot(shown.copy(look = Look.Light))
+        val file = File(robot.context.cacheDir, "night.png")
+        val night = createBitmap(10, 100).apply { eraseColor(Color.BLACK) }
+        file.outputStream().use { night.compress(Bitmap.CompressFormat.PNG, 100, it) }
+        robot.system.thumbnail = file
+        val bars = robot.activity.window.let { WindowCompat.getInsetsController(it, it.decorView) }
+        assertTrue("dark on the light theme", bars.isAppearanceLightStatusBars)
+        robot.click(R.string.tab_library)
+        robot.clickMedia("Peaks")
+        rule.waitUntil { !bars.isAppearanceLightStatusBars }
+        robot.click(R.string.back)
+        assertTrue("as before", bars.isAppearanceLightStatusBars)
+    }
+
+    @Test
+    fun onlyThePartBehindTheLetters_choosesTheirColor() {
+        val picture = createBitmap(10, 100).apply { eraseColor(Color.BLACK) }
+        for (x in 0..<10) for (y in 0..<10) picture[x, y] = Color.WHITE
+        assertTrue(picture.isBright(0..4))
+        assertFalse(picture.isBright(12..28))
     }
 
     @Test

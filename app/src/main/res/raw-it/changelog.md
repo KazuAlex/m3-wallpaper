@@ -5,6 +5,7 @@
 ### Fixed
 
 - La pagina in cui Android chiede di confermare uno sfondo non ha più un pulsante delle impostazioni, che apriva l'app una seconda volta.
+- Nell'anteprima, la data, l'ora e le icone in alto restano leggibili su ogni sfondo.
 
 ## 0.1.0 - 2026-12-25
 

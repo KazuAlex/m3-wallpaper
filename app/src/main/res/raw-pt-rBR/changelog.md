@@ -5,6 +5,7 @@
 ### Fixed
 
 - A página em que o Android pede para confirmar um papel de parede não tem mais um botão de configurações, que abria o app pela segunda vez.
+- Na prévia, a data, a hora e os ícones no alto da tela ficam legíveis em qualquer papel de parede.
 
 ## 0.1.0 - 2026-12-25
 

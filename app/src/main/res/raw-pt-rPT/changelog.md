@@ -5,6 +5,7 @@
 ### Fixed
 
 - A página em que o Android pede para confirmar uma imagem de fundo já não tem um botão de definições, que abria a aplicação uma segunda vez.
+- Na pré-visualização, a data, a hora e os ícones no topo do ecrã ficam legíveis sobre qualquer imagem de fundo.
 
 ## 0.1.0 - 2026-12-25
 

@@ -5,6 +5,7 @@
 ### Fixed
 
 - The page where Android asks to confirm a wallpaper no longer has a settings button, which opened the app a second time.
+- In the preview, the date, the time and the icons at the top of the screen stay readable on every wallpaper.
 
 ## 0.1.0 - 2026-12-25
 

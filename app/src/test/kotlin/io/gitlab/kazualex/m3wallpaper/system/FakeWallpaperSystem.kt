@@ -61,7 +61,10 @@ class FakeWallpaperSystem(private val onChange: (StateChange) -> Unit) : Wallpap
 
     override fun fileOf(media: Media) = File("/nowhere", media.file)
 
-    override fun thumbnailOf(media: Media) = File("/nowhere", media.file)
+    /** The picture of every file. */
+    var thumbnail = File("/nowhere")
+
+    override fun thumbnailOf(media: Media) = thumbnail
 
     override fun importFiles(uris: List<Uri>) {
         calls += "import"

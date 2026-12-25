@@ -1,7 +1,9 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 package io.gitlab.kazualex.m3wallpaper.ui
 
+import android.app.Activity
 import android.content.Context
+import androidx.activity.compose.LocalActivity
 import androidx.activity.compose.LocalActivityResultRegistryOwner
 import androidx.activity.compose.setContent
 import androidx.activity.result.ActivityResultRegistryOwner
@@ -27,12 +29,16 @@ class AppRobot(private val rule: ComposeContentTestRule, initial: AppState = App
     var state by mutableStateOf(initial)
         private set
 
+    lateinit var activity: Activity
+        private set
+
     private val registryOwner = object : ActivityResultRegistryOwner {
         override val activityResultRegistry = system.confirmations
     }
 
     init {
         rule.setContent {
+            activity = LocalActivity.current!!
             CompositionLocalProvider(LocalActivityResultRegistryOwner provides registryOwner) {
                 M3WallpaperApp(state, onChange = { change -> state = state.change() }, system)
             }
