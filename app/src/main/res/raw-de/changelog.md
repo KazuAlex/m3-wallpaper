@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Fixed
+
+- Die Seite, auf der Android ein Hintergrundbild bestätigen lässt, hat keine Einstellungstaste mehr, die die App ein zweites Mal öffnete.
+
 ## 0.1.0 - 2026-12-25
 
 ### Added

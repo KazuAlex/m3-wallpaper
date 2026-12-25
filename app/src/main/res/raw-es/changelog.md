@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Fixed
+
+- La página en la que Android pide confirmar un fondo ya no tiene un botón de ajustes, que abría la aplicación por segunda vez.
+
 ## 0.1.0 - 2026-12-25
 
 ### Added

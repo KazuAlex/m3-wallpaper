@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Fixed
+
+- La pagina in cui Android chiede di confermare uno sfondo non ha più un pulsante delle impostazioni, che apriva l'app una seconda volta.
+
 ## 0.1.0 - 2026-12-25
 
 ### Added
