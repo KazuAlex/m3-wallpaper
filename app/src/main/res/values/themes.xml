@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.M3Wallpaper" parent="Theme.AppCompat.DayNight.NoActionBar">
+        <item name="android:windowBackground">@color/splash_background</item>
+    </style>
+
+    <style name="Theme.M3Wallpaper.Splash" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@color/splash_background</item>
+        <item name="splashLogoBackground">@color/splash_logo_background</item>
+        <item name="splashLogoBack">@color/splash_logo_back</item>
+        <item name="splashLogoFront">@color/splash_logo_front</item>
+        <item name="splashLogoPicture">@color/splash_logo_picture</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/ic_splash</item>
+        <item name="postSplashScreenTheme">@style/Theme.M3Wallpaper</item>
+    </style>
+
+    <!-- For a theme chosen in the app that is not the phone's. -->
+    <style name="Theme.M3Wallpaper.Splash.Light">
+        <item name="windowSplashScreenBackground">@color/splash_light_background</item>
+        <item name="splashLogoBackground">@color/splash_light_logo_background</item>
+        <item name="splashLogoBack">@color/splash_light_logo_back</item>
+        <item name="splashLogoFront">@color/splash_light_logo_front</item>
+        <item name="splashLogoPicture">@color/splash_light_logo_picture</item>
+    </style>
+
+    <style name="Theme.M3Wallpaper.Splash.Dark">
+        <item name="windowSplashScreenBackground">@color/splash_dark_background</item>
+        <item name="splashLogoBackground">@color/splash_dark_logo_background</item>
+        <item name="splashLogoBack">@color/splash_dark_logo_back</item>
+        <item name="splashLogoFront">@color/splash_dark_logo_front</item>
+        <item name="splashLogoPicture">@color/splash_dark_logo_picture</item>
+    </style>
+</resources>

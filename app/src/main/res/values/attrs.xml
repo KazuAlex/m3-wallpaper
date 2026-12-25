@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Colors of the logo on the launch screen. -->
+    <attr name="splashLogoBackground" format="color" />
+    <attr name="splashLogoBack" format="color" />
+    <attr name="splashLogoFront" format="color" />
+    <attr name="splashLogoPicture" format="color" />
+</resources>

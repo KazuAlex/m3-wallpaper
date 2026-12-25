@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_tagline">Open source. Material Design. Fait pour votre écran.</string>
+
+    <!-- Tabs -->
+    <string name="tab_current">Actuel</string>
+    <string name="tab_library">Bibliothèque</string>
+    <string name="tab_playlists">Playlists</string>
+
+    <string name="placeholder">Bientôt disponible</string>
+</resources>

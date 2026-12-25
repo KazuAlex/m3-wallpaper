@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">M3 Wallpaper</string>
+    <string name="app_tagline">Open source. Material design. Made for your screen.</string>
+
+    <!-- Tabs -->
+    <string name="tab_current">Current</string>
+    <string name="tab_library">Library</string>
+    <string name="tab_playlists">Playlists</string>
+
+    <string name="placeholder">Coming soon</string>
+</resources>

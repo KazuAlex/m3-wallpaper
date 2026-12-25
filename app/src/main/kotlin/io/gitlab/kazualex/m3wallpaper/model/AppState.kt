@@ -1,0 +1,28 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+package io.gitlab.kazualex.m3wallpaper.model
+
+import kotlinx.serialization.Serializable
+
+/** Also the color of the app icon and of the launch screen. */
+val DEFAULT_COLOR = ThemeColor.Teal
+
+/** Everything the app remembers. The screens are all derived from it. */
+@Serializable
+data class AppState(val look: Look = Look.System, val color: ThemeColor = DEFAULT_COLOR)
+
+enum class Look { Light, Dark, System }
+
+enum class ThemeColor {
+    Red,
+    Pink,
+    Purple,
+    DeepPurple,
+    Indigo,
+    Blue,
+    Cyan,
+    Teal,
+    Green,
+    LightGreen,
+    Amber,
+    DeepOrange
+}
