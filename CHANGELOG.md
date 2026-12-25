@@ -14,3 +14,5 @@
   brightness and blur, after a preview.
 - A playlist on the screen can be put on hold, or moved to its next wallpaper.
 - The app also shows the wallpapers set with other apps, or only their colors when Android gives nothing more.
+- Battery: videos stop on a still picture when the battery is low or in Battery Saver.
+- Optimization: choose the quality and the codecs, and optimize the library again from the original files.

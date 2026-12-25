@@ -113,7 +113,8 @@ fun PageFrame(
                 actions = actions
             )
         },
-        bottomBar = bottomBar,
+        // What scrolls under it stays hidden.
+        bottomBar = { Surface(content = bottomBar) },
         snackbarHost = { MessageHost() },
         content = content
     )
@@ -125,9 +126,10 @@ fun SubPage(
     title: String,
     onClose: () -> Unit,
     modifier: Modifier = Modifier,
+    bottomBar: @Composable () -> Unit = {},
     content: @Composable ColumnScope.() -> Unit
 ) {
-    PageFrame(title, onClose, modifier) { innerPadding ->
+    PageFrame(title, onClose, modifier, bottomBar = bottomBar) { innerPadding ->
         Column(
             modifier = Modifier
                 .fillMaxSize()

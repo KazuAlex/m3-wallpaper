@@ -206,4 +206,40 @@
     <string name="none">Ninguno</string>
     <string name="percent">%1$d %%</string>
     <string name="place_in_list">%1$d de %2$d</string>
+
+    <!-- Battery -->
+    <string name="battery">Batería</string>
+    <string name="pause_low">Pausar los vídeos con poca batería</string>
+    <string name="below_percent">Por debajo del %1$d %%</string>
+    <string name="videos_always_play">Los vídeos se reproducen siempre</string>
+    <string name="pause_saver">Pausar en Ahorro de batería</string>
+    <string name="pause_saver_text">Muestra una imagen fija en su lugar</string>
+    <string name="videos_paused">Vídeos en pausa</string>
+    <string name="battery_below_limit">Batería al %1$d %%, tu límite es del %2$d %%</string>
+    <string name="battery_saver_on">El Ahorro de batería está activado</string>
+
+    <!-- Optimization -->
+    <string name="space_saved_title">Espacio ahorrado</string>
+    <string name="originals_and_app">%1$s de originales, %2$s en la aplicación</string>
+    <string name="quality">Calidad</string>
+    <string name="quality_small">Ligera</string>
+    <string name="quality_balanced">Equilibrada</string>
+    <string name="quality_best">Máxima</string>
+    <string name="quality_small_text">Los archivos más ligeros. Los degradados finos pueden mostrar ligeras bandas.</string>
+    <string name="quality_balanced_text">Archivos ligeros, sin pérdida visible en tu pantalla.</string>
+    <string name="quality_best_text">Archivos más pesados, lo más parecidos al original.</string>
+    <string name="videos_and_animated">Vídeos e imágenes animadas</string>
+    <string name="automatic">Automático</string>
+    <string name="automatic_text">El mejor códec para cada archivo</string>
+    <string name="same_codec">El mismo códec para todos los archivos</string>
+    <string name="unsupported_codec">No compatible con este teléfono</string>
+    <string name="library_codecs">Tu biblioteca: %1$s</string>
+    <string name="count_in_format">%1$d en %2$s</string>
+    <string name="optimization_note">Los archivos se ajustan a tu pantalla, %1$d × %2$d. Estos ajustes se aplican a tus próximas importaciones.</string>
+    <string name="see_progress">Ver el progreso</string>
+    <plurals name="redo_files">
+        <item quantity="one">Reoptimizar %1$d archivo</item>
+        <item quantity="other">Reoptimizar %1$d archivos</item>
+    </plurals>
+    <string name="library_up_to_date">Biblioteca al día</string>
 </resources>

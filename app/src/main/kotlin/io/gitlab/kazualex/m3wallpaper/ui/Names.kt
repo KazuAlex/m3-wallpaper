@@ -9,6 +9,7 @@ import androidx.compose.ui.res.stringResource
 import io.gitlab.kazualex.m3wallpaper.R
 import io.gitlab.kazualex.m3wallpaper.model.Look
 import io.gitlab.kazualex.m3wallpaper.model.MediaKind
+import io.gitlab.kazualex.m3wallpaper.model.Quality
 import io.gitlab.kazualex.m3wallpaper.model.Rhythm
 import io.gitlab.kazualex.m3wallpaper.model.Screen
 import io.gitlab.kazualex.m3wallpaper.model.ThemeColor
@@ -85,6 +86,14 @@ val Trigger.nameRes
         Trigger.Timer -> R.string.timer
         Trigger.Unlock -> R.string.unlock
         Trigger.DoubleTap -> R.string.double_tap
+    }
+
+@get:StringRes
+val Quality.nameRes
+    get() = when (this) {
+        Quality.Small -> R.string.quality_small
+        Quality.Balanced -> R.string.quality_balanced
+        Quality.Best -> R.string.quality_best
     }
 
 @get:StringRes

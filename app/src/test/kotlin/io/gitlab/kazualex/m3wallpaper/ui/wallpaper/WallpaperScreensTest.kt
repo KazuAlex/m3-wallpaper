@@ -17,6 +17,9 @@ import io.gitlab.kazualex.m3wallpaper.R
 import io.gitlab.kazualex.m3wallpaper.media.blur
 import io.gitlab.kazualex.m3wallpaper.model.Adjustment
 import io.gitlab.kazualex.m3wallpaper.model.AppState
+import io.gitlab.kazualex.m3wallpaper.model.Battery
+import io.gitlab.kazualex.m3wallpaper.model.BatteryRules
+import io.gitlab.kazualex.m3wallpaper.model.MediaKind
 import io.gitlab.kazualex.m3wallpaper.model.Playlist
 import io.gitlab.kazualex.m3wallpaper.model.Screen
 import io.gitlab.kazualex.m3wallpaper.model.Wallpaper
@@ -157,6 +160,20 @@ class WallpaperScreensTest {
         assertEquals("Dunes", robot.state.wallpaperOn(Screen.Lock)?.mediaId)
         robot.click(R.string.same_wallpaper)
         assertFalse(robot.state.isSame)
+    }
+
+    @Test
+    fun lowBattery_saysWhyTheVideosStopped() {
+        val video = testMedia("Rain", MediaKind.Video)
+        val robot = robot(AppState(library = listOf(video)).apply(Wallpaper("Rain"), Screen.Home))
+        val paused = hasText(robot.string(R.string.videos_paused))
+        robot.node(paused).assertDoesNotExist()
+        robot.system.battery.value = Battery(level = 12)
+        rule.mainClock.advanceTimeBy(1_000)
+        robot.node(paused).assertExists()
+        robot.isShown(robot.string(R.string.battery_below_limit, 12, 20))
+        robot.change { copy(battery = BatteryRules(limit = 10)) }
+        robot.node(paused).assertDoesNotExist()
     }
 
     @Test

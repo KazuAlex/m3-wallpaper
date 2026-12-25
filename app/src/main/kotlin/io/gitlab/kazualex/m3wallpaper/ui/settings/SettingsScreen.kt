@@ -34,6 +34,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.painterResource
@@ -63,6 +64,7 @@ import io.gitlab.kazualex.m3wallpaper.ui.components.SubPage
 import io.gitlab.kazualex.m3wallpaper.ui.components.groupShape
 import io.gitlab.kazualex.m3wallpaper.ui.icon
 import io.gitlab.kazualex.m3wallpaper.ui.nameRes
+import io.gitlab.kazualex.m3wallpaper.ui.optimization.text
 import io.gitlab.kazualex.m3wallpaper.ui.playlists.RhythmSheet
 import io.gitlab.kazualex.m3wallpaper.ui.text
 import io.gitlab.kazualex.m3wallpaper.ui.theme.M3WallpaperTheme
@@ -105,7 +107,20 @@ fun SettingsScreen(
                 onChange = { onChange { setRhythm(null, it, System.currentTimeMillis()) } }
             )
         }
-        LanguageRow()
+        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            GroupTitle(stringResource(R.string.battery))
+            BatterySettings(state.battery, onChange = { onChange { copy(battery = it) } })
+        }
+        Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+            OptionRow(
+                icon = R.drawable.ic_compress,
+                title = stringResource(R.string.optimization),
+                subtitle = state.optimization.text,
+                shape = groupShape(0, 2),
+                modifier = Modifier.clickable { onOpen(Page.Optimization) }
+            )
+            LanguageRow(groupShape(1, 2))
+        }
         AboutRow(onOpen = { onOpen(Page.About) })
     }
 }
@@ -195,14 +210,14 @@ private fun DefaultTimerRow(rhythm: Rhythm, onChange: (Rhythm) -> Unit) {
 }
 
 @Composable
-private fun LanguageRow() {
+private fun LanguageRow(shape: Shape) {
     var isOpen by rememberSaveable { mutableStateOf(false) }
     val current = LocalConfiguration.current.locales[0].appLanguage
     OptionRow(
         icon = R.drawable.ic_translate,
         title = stringResource(R.string.language),
         subtitle = LANGUAGES.getValue(current),
-        shape = groupShape(0, 1),
+        shape = shape,
         modifier = Modifier.clickable { isOpen = true }
     )
     if (isOpen) {

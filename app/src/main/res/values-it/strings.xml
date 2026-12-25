@@ -206,4 +206,40 @@
     <string name="none">Nessuna</string>
     <string name="percent">%1$d%%</string>
     <string name="place_in_list">%1$d di %2$d</string>
+
+    <!-- Battery -->
+    <string name="battery">Batteria</string>
+    <string name="pause_low">Metti in pausa i video con batteria scarica</string>
+    <string name="below_percent">Sotto il %1$d%%</string>
+    <string name="videos_always_play">I video non si fermano mai</string>
+    <string name="pause_saver">Pausa con Risparmio energetico</string>
+    <string name="pause_saver_text">Mostra un\'immagine fissa al loro posto</string>
+    <string name="videos_paused">Video in pausa</string>
+    <string name="battery_below_limit">Batteria al %1$d%%, il tuo limite è %2$d%%</string>
+    <string name="battery_saver_on">Il Risparmio energetico è attivo</string>
+
+    <!-- Optimization -->
+    <string name="space_saved_title">Spazio risparmiato</string>
+    <string name="originals_and_app">%1$s di originali, %2$s nell\'app</string>
+    <string name="quality">Qualità</string>
+    <string name="quality_small">Leggera</string>
+    <string name="quality_balanced">Equilibrata</string>
+    <string name="quality_best">Massima</string>
+    <string name="quality_small_text">I file più leggeri. Le sfumature più fini possono mostrare lievi bande.</string>
+    <string name="quality_balanced_text">File leggeri, senza perdite visibili sul tuo schermo.</string>
+    <string name="quality_best_text">File più pesanti, i più vicini all\'originale.</string>
+    <string name="videos_and_animated">Video e immagini animate</string>
+    <string name="automatic">Automatico</string>
+    <string name="automatic_text">Il codec migliore per ogni file</string>
+    <string name="same_codec">Lo stesso codec per tutti i file</string>
+    <string name="unsupported_codec">Non supportato da questo telefono</string>
+    <string name="library_codecs">La tua libreria: %1$s</string>
+    <string name="count_in_format">%1$d in %2$s</string>
+    <string name="optimization_note">I file vengono adattati al tuo schermo, %1$d × %2$d. Queste impostazioni valgono per le prossime importazioni.</string>
+    <string name="see_progress">Vedi l\'avanzamento</string>
+    <plurals name="redo_files">
+        <item quantity="one">Ottimizza di nuovo %1$d file</item>
+        <item quantity="other">Ottimizza di nuovo %1$d file</item>
+    </plurals>
+    <string name="library_up_to_date">Libreria aggiornata</string>
 </resources>

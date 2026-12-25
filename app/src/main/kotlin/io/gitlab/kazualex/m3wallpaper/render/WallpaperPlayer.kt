@@ -130,7 +130,10 @@ class WallpaperPlayer(private val context: Context) {
             previous = null
             askDraw()
         } else if (scene.isVideo) {
+            // Better than nothing until the first frame.
+            if (current == null) current = readPicture(scene.thumbnail)?.let { Shown(scene, it) }
             next = Shown(scene, createVideo(scene))
+            askDraw()
             updatePlaying()
         } else {
             showPicture(scene)

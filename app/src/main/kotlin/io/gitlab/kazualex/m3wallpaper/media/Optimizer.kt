@@ -11,7 +11,6 @@ import io.gitlab.kazualex.m3wallpaper.model.Step
 import io.gitlab.kazualex.m3wallpaper.model.changeItem
 import io.gitlab.kazualex.m3wallpaper.model.finishItem
 import io.gitlab.kazualex.m3wallpaper.model.loseItem
-import io.gitlab.kazualex.m3wallpaper.model.next
 import java.util.UUID
 import kotlinx.coroutines.flow.first
 

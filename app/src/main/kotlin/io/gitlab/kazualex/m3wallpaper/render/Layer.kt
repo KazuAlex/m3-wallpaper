@@ -106,12 +106,14 @@ internal class VideoLayer(
     init {
         frames.setOnFrameAvailableListener({
             hasNewFrame = true
-            size = videoSize
-            onFrame()
+            showFrame()
         }, handler)
         player.addListener(object : Player.Listener {
             override fun onVideoSizeChanged(videoSize: VideoSize) {
-                if (videoSize.width > 0) this@VideoLayer.videoSize = Size(videoSize.width, videoSize.height)
+                if (videoSize.width == 0) return
+                this@VideoLayer.videoSize = Size(videoSize.width, videoSize.height)
+                // It may come after the first frame, which is the only one of a video that does not play.
+                if (hasNewFrame) showFrame()
             }
 
             override fun onPlayerError(error: PlaybackException) {
@@ -126,6 +128,11 @@ internal class VideoLayer(
         player.setVideoSurface(surface)
         player.setMediaItem(MediaItem.fromUri(file.toUri()))
         player.prepare()
+    }
+
+    private fun showFrame() {
+        size = videoSize ?: return
+        onFrame()
     }
 
     override fun setPlaying(isPlaying: Boolean) {

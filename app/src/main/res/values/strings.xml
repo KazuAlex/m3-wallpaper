@@ -218,4 +218,42 @@
     <string name="none">None</string>
     <string name="percent">%1$d%%</string>
     <string name="place_in_list">%1$d of %2$d</string>
+
+    <!-- Battery -->
+    <string name="battery">Battery</string>
+    <string name="pause_low">Pause videos on low battery</string>
+    <string name="below_percent">Below %1$d%%</string>
+    <string name="videos_always_play">Videos always play</string>
+    <string name="pause_saver">Pause in Battery Saver</string>
+    <string name="pause_saver_text">Shows a still image instead</string>
+    <string name="videos_paused">Videos paused</string>
+    <string name="battery_below_limit">Battery at %1$d%%, your limit is %2$d%%</string>
+    <string name="battery_saver_on">Battery Saver is on</string>
+
+    <!-- Optimization -->
+    <string name="space_saved_title">Space saved</string>
+    <string name="originals_and_app">%1$s of originals, %2$s in the app</string>
+    <string name="quality">Quality</string>
+    <string name="quality_small">Smallest</string>
+    <string name="quality_balanced">Balanced</string>
+    <string name="quality_best">Best</string>
+    <string name="quality_small_text">Smallest files. Fine gradients may show slight banding.</string>
+    <string name="quality_balanced_text">Small files, with no visible loss on your screen.</string>
+    <string name="quality_best_text">Larger files, closest to the original.</string>
+    <string name="videos_and_animated">Videos and animated images</string>
+    <string name="automatic">Automatic</string>
+    <string name="automatic_text">Picks the best codec for each file</string>
+    <string name="same_codec">Same codec for every file</string>
+    <string name="unsupported_codec">Not supported by this phone</string>
+    <!-- A list of the next text -->
+    <string name="library_codecs">Your library: %1$s</string>
+    <!-- Number of files, then their format, like AVIF -->
+    <string name="count_in_format">%1$d in %2$s</string>
+    <string name="optimization_note">Files are resized to your screen, %1$d × %2$d. These settings apply to your next imports.</string>
+    <string name="see_progress">See the progress</string>
+    <plurals name="redo_files">
+        <item quantity="one">Re-optimize %1$d file</item>
+        <item quantity="other">Re-optimize %1$d files</item>
+    </plurals>
+    <string name="library_up_to_date">Library up to date</string>
 </resources>

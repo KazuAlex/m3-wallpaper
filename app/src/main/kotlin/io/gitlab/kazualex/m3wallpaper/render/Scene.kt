@@ -1,7 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 package io.gitlab.kazualex.m3wallpaper.render
 
-import androidx.core.graphics.scale
 import io.gitlab.kazualex.m3wallpaper.model.Adjustment
 import io.gitlab.kazualex.m3wallpaper.model.Size
 import java.io.File

@@ -206,4 +206,40 @@
     <string name="none">Nenhum</string>
     <string name="percent">%1$d%%</string>
     <string name="place_in_list">%1$d de %2$d</string>
+
+    <!-- Battery -->
+    <string name="battery">Bateria</string>
+    <string name="pause_low">Pausar os vídeos com bateria fraca</string>
+    <string name="below_percent">Abaixo de %1$d%%</string>
+    <string name="videos_always_play">Os vídeos nunca param</string>
+    <string name="pause_saver">Pausar na Economia de bateria</string>
+    <string name="pause_saver_text">Mostra uma imagem parada no lugar</string>
+    <string name="videos_paused">Vídeos pausados</string>
+    <string name="battery_below_limit">Bateria em %1$d%%, seu limite é %2$d%%</string>
+    <string name="battery_saver_on">A Economia de bateria está ativada</string>
+
+    <!-- Optimization -->
+    <string name="space_saved_title">Espaço economizado</string>
+    <string name="originals_and_app">%1$s de originais, %2$s no app</string>
+    <string name="quality">Qualidade</string>
+    <string name="quality_small">Leve</string>
+    <string name="quality_balanced">Equilibrada</string>
+    <string name="quality_best">Máxima</string>
+    <string name="quality_small_text">Os arquivos mais leves. Degradês finos podem mostrar leves faixas.</string>
+    <string name="quality_balanced_text">Arquivos leves, sem perda visível na sua tela.</string>
+    <string name="quality_best_text">Arquivos maiores, mais próximos do original.</string>
+    <string name="videos_and_animated">Vídeos e imagens animadas</string>
+    <string name="automatic">Automático</string>
+    <string name="automatic_text">O melhor codec para cada arquivo</string>
+    <string name="same_codec">O mesmo codec para todos os arquivos</string>
+    <string name="unsupported_codec">Não compatível com este celular</string>
+    <string name="library_codecs">Sua biblioteca: %1$s</string>
+    <string name="count_in_format">%1$d em %2$s</string>
+    <string name="optimization_note">Os arquivos são ajustados à sua tela, %1$d × %2$d. Estas configurações valem para as próximas importações.</string>
+    <string name="see_progress">Ver o progresso</string>
+    <plurals name="redo_files">
+        <item quantity="one">Otimizar %1$d arquivo de novo</item>
+        <item quantity="other">Otimizar %1$d arquivos de novo</item>
+    </plurals>
+    <string name="library_up_to_date">Biblioteca em dia</string>
 </resources>

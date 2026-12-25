@@ -21,14 +21,18 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectableGroup
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.LinearProgressIndicator
+import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -54,9 +58,13 @@ import io.gitlab.kazualex.m3wallpaper.R
 import io.gitlab.kazualex.m3wallpaper.data.StateChange
 import io.gitlab.kazualex.m3wallpaper.media.blur
 import io.gitlab.kazualex.m3wallpaper.model.AppState
+import io.gitlab.kazualex.m3wallpaper.model.Battery
+import io.gitlab.kazualex.m3wallpaper.model.BatteryRules
+import io.gitlab.kazualex.m3wallpaper.model.MediaKind
 import io.gitlab.kazualex.m3wallpaper.model.Playlist
 import io.gitlab.kazualex.m3wallpaper.model.Screen
 import io.gitlab.kazualex.m3wallpaper.model.Wallpaper
+import io.gitlab.kazualex.m3wallpaper.model.hasMotion
 import io.gitlab.kazualex.m3wallpaper.model.hold
 import io.gitlab.kazualex.m3wallpaper.model.next
 import io.gitlab.kazualex.m3wallpaper.model.nextChangeOf
@@ -134,6 +142,10 @@ fun CurrentTab(
             selected = target,
             onSelect = onTarget
         )
+        val battery by LocalWallpaperSystem.current.battery.collectAsStateWithLifecycle()
+        if (state.battery.pauses(battery) && state.hasMotion(presence.screens)) {
+            PausedCard(state.battery, battery, onAdjust = { onOpen(Page.Settings) })
+        }
         val wallpaper = state.wallpaperOn(target)
         if (wallpaper != null && state.isShownOn(target, presence)) {
             WallpaperCard(wallpaper, target, state, onChange, onPick, onAdjust = { adjust(target) })
@@ -164,6 +176,14 @@ private fun PhoneScreen(
         MiniScreen(screen, "$name, ${media?.name}", isSelected, still?.isBright == true, onClick, modifier) {
             Crossfade(still, animationSpec = tween(FADE_MILLIS)) {
                 if (it != null) Image(it.image, null, Modifier.fillMaxSize(), contentScale = ContentScale.Crop)
+            }
+            val battery by LocalWallpaperSystem.current.battery.collectAsStateWithLifecycle()
+            if (state.battery.pauses(battery) && media != null && media.kind != MediaKind.Image) {
+                Surface(
+                    modifier = Modifier.align(Alignment.Center).size(48.dp),
+                    shape = CircleShape,
+                    color = MaterialTheme.colorScheme.inverseSurface
+                ) { Icon(painterResource(R.drawable.ic_pause), null, Modifier.padding(12.dp)) }
             }
         }
     } else {
@@ -197,6 +217,34 @@ private fun OtherPicture(other: OtherWallpaper?) {
                 )
             )
         )
+    }
+}
+
+/** Why the videos do not play. */
+@Composable
+private fun PausedCard(rules: BatteryRules, battery: Battery, onAdjust: () -> Unit) {
+    Surface(shape = RoundedCornerShape(20.dp), color = MaterialTheme.colorScheme.tertiaryContainer) {
+        Row(
+            modifier = Modifier.fillMaxWidth().padding(start = 20.dp, end = 8.dp, top = 12.dp, bottom = 12.dp),
+            horizontalArrangement = Arrangement.spacedBy(16.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Icon(painterResource(R.drawable.ic_battery), null)
+            Column(Modifier.weight(1f)) {
+                Text(stringResource(R.string.videos_paused), style = MaterialTheme.typography.labelLarge)
+                Text(
+                    text = if (rules.isTooLow(battery)) {
+                        stringResource(R.string.battery_below_limit, battery.level, rules.limit)
+                    } else {
+                        stringResource(R.string.battery_saver_on)
+                    },
+                    style = MaterialTheme.typography.bodyMedium
+                )
+            }
+            TextButton(onAdjust, colors = ButtonDefaults.textButtonColors(contentColor = LocalContentColor.current)) {
+                Text(stringResource(R.string.adjust))
+            }
+        }
     }
 }
 

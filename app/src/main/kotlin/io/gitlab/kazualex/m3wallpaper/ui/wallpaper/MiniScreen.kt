@@ -169,7 +169,7 @@ fun MiniScreen(
     isBright: Boolean,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
-    picture: @Composable () -> Unit
+    picture: @Composable BoxScope.() -> Unit
 ) {
     val ring by animateColorAsState(
         MaterialTheme.colorScheme.primary.copy(alpha = if (isSelected) 1f else 0f)

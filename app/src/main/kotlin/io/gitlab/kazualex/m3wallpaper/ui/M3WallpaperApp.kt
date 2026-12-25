@@ -57,6 +57,7 @@ import io.gitlab.kazualex.m3wallpaper.ui.library.LibraryState
 import io.gitlab.kazualex.m3wallpaper.ui.library.LibraryTab
 import io.gitlab.kazualex.m3wallpaper.ui.library.SelectionBar
 import io.gitlab.kazualex.m3wallpaper.ui.library.rememberLibraryState
+import io.gitlab.kazualex.m3wallpaper.ui.optimization.OptimizationScreen
 import io.gitlab.kazualex.m3wallpaper.ui.optimization.OptimizingScreen
 import io.gitlab.kazualex.m3wallpaper.ui.optimization.finishedText
 import io.gitlab.kazualex.m3wallpaper.ui.playlists.AddToPlaylistScreen
@@ -145,6 +146,8 @@ private fun AppPages(state: AppState, onChange: (StateChange) -> Unit, modifier:
                     }
 
                     Page.Settings -> SettingsScreen(state, onChange, navigator::open, navigator::back)
+
+                    Page.Optimization -> OptimizationScreen(state, onChange, navigator::open, navigator::back)
 
                     Page.About -> AboutScreen(navigator::open, navigator::back)
 

@@ -1,7 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 package io.gitlab.kazualex.m3wallpaper.model
 
-import androidx.compose.runtime.getValue
 import kotlin.random.Random
 import kotlinx.serialization.Serializable
 
@@ -158,6 +157,11 @@ internal fun AppState.repairWallpapers(): AppState {
         if (media(fixed.mediaId) == null) null else screen to fixed
     }.toMap()
     return copy(wallpapers = repaired, isSame = isSame && Screen.Home in repaired)
+}
+
+/** Whether one of the [visible] screens shows something that plays. */
+fun AppState.hasMotion(visible: Set<Screen>) = visible.any { screen ->
+    wallpaperOn(screen)?.let { media(it.mediaId) }?.let { it.kind != MediaKind.Image } == true
 }
 
 /** The screens, among the [visible] ones, that show this file on its own. */

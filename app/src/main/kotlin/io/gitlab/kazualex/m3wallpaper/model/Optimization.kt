@@ -1,7 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 package io.gitlab.kazualex.m3wallpaper.model
 
-import androidx.core.graphics.scale
 import kotlin.math.max
 import kotlin.math.min
 import kotlin.math.roundToInt

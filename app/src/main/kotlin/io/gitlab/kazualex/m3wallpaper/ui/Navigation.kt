@@ -47,6 +47,9 @@ sealed interface Page {
     data class AddToPlaylist(val id: String) : Page
 
     @Serializable
+    data object Optimization : Page
+
+    @Serializable
     data object Settings : Page
 
     @Serializable

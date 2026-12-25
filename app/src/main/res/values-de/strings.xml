@@ -206,4 +206,40 @@
     <string name="none">Keine</string>
     <string name="percent">%1$d %%</string>
     <string name="place_in_list">%1$d von %2$d</string>
+
+    <!-- Battery -->
+    <string name="battery">Akku</string>
+    <string name="pause_low">Videos bei schwachem Akku anhalten</string>
+    <string name="below_percent">Unter %1$d %%</string>
+    <string name="videos_always_play">Videos laufen immer</string>
+    <string name="pause_saver">Im Energiesparmodus anhalten</string>
+    <string name="pause_saver_text">Zeigt stattdessen ein Standbild</string>
+    <string name="videos_paused">Videos angehalten</string>
+    <string name="battery_below_limit">Akku bei %1$d %%, dein Limit ist %2$d %%</string>
+    <string name="battery_saver_on">Der Energiesparmodus ist an</string>
+
+    <!-- Optimization -->
+    <string name="space_saved_title">Gesparter Speicherplatz</string>
+    <string name="originals_and_app">%1$s Originale, %2$s in der App</string>
+    <string name="quality">Qualität</string>
+    <string name="quality_small">Klein</string>
+    <string name="quality_balanced">Ausgewogen</string>
+    <string name="quality_best">Beste</string>
+    <string name="quality_small_text">Die kleinsten Dateien. Feine Verläufe können leichte Streifen zeigen.</string>
+    <string name="quality_balanced_text">Kleine Dateien ohne sichtbaren Verlust auf deinem Bildschirm.</string>
+    <string name="quality_best_text">Größere Dateien, dem Original am nächsten.</string>
+    <string name="videos_and_animated">Videos und animierte Bilder</string>
+    <string name="automatic">Automatisch</string>
+    <string name="automatic_text">Wählt den besten Codec für jede Datei</string>
+    <string name="same_codec">Derselbe Codec für alle Dateien</string>
+    <string name="unsupported_codec">Von diesem Handy nicht unterstützt</string>
+    <string name="library_codecs">Deine Bibliothek: %1$s</string>
+    <string name="count_in_format">%1$d in %2$s</string>
+    <string name="optimization_note">Dateien werden an deinen Bildschirm angepasst, %1$d × %2$d. Diese Einstellungen gelten für die nächsten Importe.</string>
+    <string name="see_progress">Fortschritt ansehen</string>
+    <plurals name="redo_files">
+        <item quantity="one">%1$d Datei neu optimieren</item>
+        <item quantity="other">%1$d Dateien neu optimieren</item>
+    </plurals>
+    <string name="library_up_to_date">Bibliothek ist aktuell</string>
 </resources>

@@ -22,6 +22,8 @@ import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.RadioButton
+import androidx.compose.material3.RadioButtonDefaults
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
@@ -30,6 +32,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.painterResource
@@ -40,6 +43,7 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import io.gitlab.kazualex.m3wallpaper.R
 import io.gitlab.kazualex.m3wallpaper.model.start
 import io.gitlab.kazualex.m3wallpaper.ui.icon
 
@@ -151,6 +155,61 @@ fun OptionRow(
         },
         end = end
     )
+}
+
+/** One of several choices, with more settings in [details] while it is selected. */
+@Composable
+fun RadioRow(
+    @DrawableRes icon: Int,
+    title: String,
+    subtitle: String,
+    isSelected: Boolean,
+    shape: RoundedCornerShape,
+    onSelect: () -> Unit,
+    modifier: Modifier = Modifier,
+    isEnabled: Boolean = true,
+    restColor: Color = MaterialTheme.colorScheme.surfaceContainerHigh,
+    details: @Composable () -> Unit = {}
+) {
+    val colors = MaterialTheme.colorScheme
+    val color by animateColorAsState(if (isSelected) colors.primaryContainer else restColor)
+    Surface(
+        modifier = modifier,
+        shape = if (isSelected) RoundedCornerShape(20.dp) else shape,
+        color = color,
+        contentColor = if (isSelected) colors.onPrimaryContainer else colors.onSurface
+    ) {
+        Column {
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .selectable(isSelected, isEnabled, Role.RadioButton, onClick = onSelect)
+                    .heightIn(min = 64.dp)
+                    .padding(horizontal = 20.dp, vertical = 8.dp),
+                horizontalArrangement = Arrangement.spacedBy(16.dp),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Icon(painterResource(icon), null)
+                Column(Modifier.weight(1f)) {
+                    Text(title, style = MaterialTheme.typography.bodyLarge)
+                    Text(subtitle, style = MaterialTheme.typography.bodyMedium)
+                }
+                if (isEnabled) {
+                    RadioButton(
+                        selected = isSelected,
+                        onClick = null,
+                        colors = RadioButtonDefaults.colors(
+                            selectedColor = colors.onPrimaryContainer,
+                            unselectedColor = colors.onSurface
+                        )
+                    )
+                } else {
+                    Icon(painterResource(R.drawable.ic_close), null)
+                }
+            }
+            Unfolding(isSelected) { details() }
+        }
+    }
 }
 
 @Composable

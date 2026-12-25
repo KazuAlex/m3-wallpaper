@@ -42,6 +42,7 @@ import io.gitlab.kazualex.m3wallpaper.model.Trigger
 import io.gitlab.kazualex.m3wallpaper.model.rhythmOf
 import io.gitlab.kazualex.m3wallpaper.model.setRhythm
 import io.gitlab.kazualex.m3wallpaper.ui.components.MainButton
+import io.gitlab.kazualex.m3wallpaper.ui.components.RadioRow
 import io.gitlab.kazualex.m3wallpaper.ui.components.Sheet
 import io.gitlab.kazualex.m3wallpaper.ui.components.TitleAndSubtitle
 import io.gitlab.kazualex.m3wallpaper.ui.components.Unfolding
@@ -70,7 +71,7 @@ fun RhythmSheet(
             verticalArrangement = Arrangement.spacedBy(2.dp)
         ) {
             if (default != null) {
-                RhythmRow(
+                RadioRow(
                     icon = R.drawable.ic_settings,
                     title = stringResource(R.string.default_rhythm),
                     subtitle = default.text,
@@ -80,7 +81,7 @@ fun RhythmSheet(
                 )
             }
             Trigger.entries.forEachIndexed { index, trigger ->
-                RhythmRow(
+                RadioRow(
                     icon = trigger.icon,
                     title = stringResource(trigger.nameRes),
                     subtitle = when (trigger) {
@@ -97,53 +98,6 @@ fun RhythmSheet(
             }
         }
         MainButton(stringResource(R.string.done), close, Modifier.padding(start = 16.dp, end = 16.dp, top = 24.dp))
-    }
-}
-
-/** With more settings in [details] while it is selected. */
-@Composable
-private fun RhythmRow(
-    @DrawableRes icon: Int,
-    title: String,
-    subtitle: String,
-    isSelected: Boolean,
-    shape: RoundedCornerShape,
-    onSelect: () -> Unit,
-    details: @Composable () -> Unit = {}
-) {
-    val colors = MaterialTheme.colorScheme
-    val color by animateColorAsState(if (isSelected) colors.primaryContainer else colors.surfaceContainerHigh)
-    Surface(
-        shape = if (isSelected) RoundedCornerShape(20.dp) else shape,
-        color = color,
-        contentColor = if (isSelected) colors.onPrimaryContainer else colors.onSurface
-    ) {
-        Column {
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .selectable(isSelected, role = Role.RadioButton, onClick = onSelect)
-                    .heightIn(min = 64.dp)
-                    .padding(horizontal = 20.dp, vertical = 8.dp),
-                horizontalArrangement = Arrangement.spacedBy(16.dp),
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Icon(painterResource(icon), null)
-                Column(Modifier.weight(1f)) {
-                    Text(title, style = MaterialTheme.typography.bodyLarge)
-                    Text(subtitle, style = MaterialTheme.typography.bodyMedium)
-                }
-                RadioButton(
-                    selected = isSelected,
-                    onClick = null,
-                    colors = RadioButtonDefaults.colors(
-                        selectedColor = colors.onPrimaryContainer,
-                        unselectedColor = colors.onSurface
-                    )
-                )
-            }
-            Unfolding(isSelected) { details() }
-        }
     }
 }
 

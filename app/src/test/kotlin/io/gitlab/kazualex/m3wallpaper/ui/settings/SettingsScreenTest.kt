@@ -8,6 +8,7 @@ import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import io.gitlab.kazualex.m3wallpaper.R
 import io.gitlab.kazualex.m3wallpaper.model.AppState
+import io.gitlab.kazualex.m3wallpaper.model.BatteryRules
 import io.gitlab.kazualex.m3wallpaper.model.Look
 import io.gitlab.kazualex.m3wallpaper.model.Rhythm
 import io.gitlab.kazualex.m3wallpaper.model.ThemeColor
@@ -41,6 +42,16 @@ class SettingsScreenTest {
         app.click(R.string.back)
 
         app.button(app.string(R.string.tab_playlists)).assertIsSelected()
+    }
+
+    @Test
+    fun batteryRules_areTheUsersChoice() {
+        val app = AppRobot(rule).apply { click(R.string.settings) }
+        app.node(hasText("Below 20%")).assertExists()
+        app.scrollAndClick("Pause videos on low battery")
+        app.node(hasText("Videos always play")).assertExists()
+        app.scrollAndClick("Pause in Battery Saver")
+        assertEquals(BatteryRules(pausesWhenLow = false, pausesInSaver = false), app.state.battery)
     }
 
     @Test
