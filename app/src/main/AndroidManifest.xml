@@ -32,7 +32,7 @@
 
         <activity
             android:name=".MainActivity"
-            android:configChanges="uiMode"
+            android:configChanges="uiMode|assetsPaths"
             android:exported="true"
             android:launchMode="singleTop"
             android:theme="@style/Theme.M3Wallpaper.Splash" />

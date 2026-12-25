@@ -19,6 +19,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.CircleShape
@@ -117,7 +118,10 @@ fun CurrentTab(
             .padding(start = 16.dp, end = 16.dp, top = 4.dp, bottom = 16.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
-        Row(Modifier.selectableGroup(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+        Row(
+            modifier = Modifier.fillMaxWidth().selectableGroup(),
+            horizontalArrangement = Arrangement.spacedBy(12.dp, Alignment.CenterHorizontally)
+        ) {
             Screen.entries.forEach { screen ->
                 PhoneScreen(
                     screen = screen,
@@ -131,7 +135,8 @@ fun CurrentTab(
                             else -> onPick()
                         }
                     },
-                    modifier = Modifier.weight(1f)
+                    // Not larger than on a phone held upright.
+                    modifier = Modifier.weight(1f, fill = false).widthIn(max = 200.dp)
                 )
             }
         }

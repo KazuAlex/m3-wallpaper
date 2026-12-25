@@ -22,6 +22,8 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.Saver
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -34,6 +36,7 @@ import io.gitlab.kazualex.m3wallpaper.R
 import io.gitlab.kazualex.m3wallpaper.data.StateChange
 import io.gitlab.kazualex.m3wallpaper.model.AppState
 import io.gitlab.kazualex.m3wallpaper.model.Screen
+import io.gitlab.kazualex.m3wallpaper.model.Wallpaper
 import io.gitlab.kazualex.m3wallpaper.system.LocalWallpaperSystem
 import io.gitlab.kazualex.m3wallpaper.system.readPresence
 import io.gitlab.kazualex.m3wallpaper.ui.components.LocalMessages
@@ -43,11 +46,23 @@ import io.gitlab.kazualex.m3wallpaper.ui.icon
 import io.gitlab.kazualex.m3wallpaper.ui.nameRes
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
+import kotlinx.serialization.Serializable
+import kotlinx.serialization.json.Json
 
 /** Changes what screens show. The first time, Android asks the user to confirm: the change is undone if they do not. */
 class WallpaperSetter internal constructor(private val set: (Set<Screen>, StateChange) -> Unit) {
     fun set(screens: Set<Screen>, change: StateChange) = set.invoke(screens, change)
 }
+
+/** What waits for the user in the page of Android, and what to put back if they refuse. */
+@Serializable
+private data class Pending(val screens: Set<Screen>, val wallpapers: Map<Screen, Wallpaper>, val isSame: Boolean)
+
+/** Saved, because Android may stop the app behind its own page. */
+private val PendingSaver = Saver<Pending?, String>(
+    save = { pending -> pending?.let { Json.encodeToString(it) } },
+    restore = { Json.decodeFromString<Pending>(it) }
+)
 
 /** With [onSet] called once the screens show their wallpaper. */
 @Composable
@@ -61,12 +76,12 @@ fun rememberWallpaperSetter(
     val scope = rememberCoroutineScope()
     val unsupported = stringResource(R.string.live_wallpapers_unsupported)
     val presence by system.presence.collectAsStateWithLifecycle()
-    var waiting by remember { mutableStateOf<Pair<Set<Screen>, AppState>?>(null) }
+    var waiting by rememberSaveable(stateSaver = PendingSaver) { mutableStateOf(null) }
 
-    fun undo(before: AppState) = onChange { copy(wallpapers = before.wallpapers, isSame = before.isSame) }
+    fun undo(before: Pending) = onChange { copy(wallpapers = before.wallpapers, isSame = before.isSame) }
 
     val confirmation = rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
-        val (screens, before) = waiting ?: return@rememberLauncherForActivityResult
+        val before = waiting ?: return@rememberLauncherForActivityResult
         waiting = null
         scope.launch {
             val old = presence?.screens.orEmpty()
@@ -74,7 +89,13 @@ fun rememberWallpaperSetter(
             // Some phones do not say that the user confirmed.
             val isConfirmed = result.resultCode == Activity.RESULT_OK || !old.containsAll(shown)
             // The page of Android lets the user choose other screens than the app did.
-            if (isConfirmed && shown.isNotEmpty()) onSet((screens intersect shown).ifEmpty { shown }) else undo(before)
+            if (isConfirmed &&
+                shown.isNotEmpty()
+            ) {
+                onSet((before.screens intersect shown).ifEmpty { shown })
+            } else {
+                undo(before)
+            }
         }
     }
     return WallpaperSetter { screens, change ->
@@ -82,12 +103,13 @@ fun rememberWallpaperSetter(
         if (presence?.screens.orEmpty().containsAll(screens)) {
             onSet(screens)
         } else {
-            waiting = screens to state
+            val before = Pending(screens, state.wallpapers, state.isSame)
+            waiting = before
             try {
                 confirmation.launch(system.confirmation(screens.first()))
             } catch (_: ActivityNotFoundException) {
                 waiting = null
-                undo(state)
+                undo(before)
                 messages.show(unsupported)
             }
         }
