@@ -2,6 +2,7 @@
 package io.gitlab.kazualex.m3wallpaper.ui
 
 import android.content.Context
+import androidx.activity.compose.setContent
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.SemanticsMatcher
@@ -16,6 +17,7 @@ import androidx.compose.ui.test.performClick
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import io.gitlab.kazualex.m3wallpaper.model.AppState
+import kotlinx.coroutines.flow.map
 import org.junit.Assert.assertEquals
 import org.junit.Before
 import org.junit.Rule
@@ -32,7 +34,7 @@ class TabsTest {
 
     @Before
     fun showTheAppPastItsLaunchScreen() {
-        rule.setContent { M3WallpaperApp(AppState()) }
+        rule.setContent { M3WallpaperApp(AppState(), onChange = {}) }
         rule.mainClock.advanceTimeBy(2_000)
     }
 

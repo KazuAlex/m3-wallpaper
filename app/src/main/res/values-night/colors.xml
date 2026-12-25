@@ -5,10 +5,4 @@
     <color name="splash_logo_back">@color/splash_dark_logo_back</color>
     <color name="splash_logo_front">@color/splash_dark_logo_front</color>
     <color name="splash_logo_picture">@color/splash_dark_logo_picture</color>
-
-    <!-- The app icon. -->
-    <color name="icon_background">#005048</color>
-    <color name="icon_back">#006A60</color>
-    <color name="icon_front">#53DBC9</color>
-    <color name="icon_picture">#003731</color>
 </resources>

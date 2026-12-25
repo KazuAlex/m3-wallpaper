@@ -1,12 +1,51 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name" translatable="false">M3 Wallpaper</string>
+
+    <!-- General -->
     <string name="app_tagline">Open source. Material design. Made for your screen.</string>
+    <string name="back">Back</string>
+    <string name="cancel">Cancel</string>
+    <string name="settings">Settings</string>
 
     <!-- Tabs -->
     <string name="tab_current">Current</string>
     <string name="tab_library">Library</string>
     <string name="tab_playlists">Playlists</string>
-
     <string name="placeholder">Coming soon</string>
+
+    <!-- Settings -->
+    <string name="app_icon">App icon</string>
+    <string name="app_icon_text">It follows the phone\'s theme and your main color, and changes when you leave the app.</string>
+    <string name="theme">Theme</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_dark">Dark</string>
+    <string name="theme_system">System</string>
+    <string name="main_color">Main color</string>
+    <string name="main_color_text">The whole app adapts to the color you pick.</string>
+    <string name="color_red">Red</string>
+    <string name="color_pink">Pink</string>
+    <string name="color_purple">Purple</string>
+    <string name="color_deep_purple">Deep purple</string>
+    <string name="color_indigo">Indigo</string>
+    <string name="color_blue">Blue</string>
+    <string name="color_cyan">Cyan</string>
+    <string name="color_teal">Teal</string>
+    <string name="color_green">Green</string>
+    <string name="color_light_green">Light green</string>
+    <string name="color_amber">Amber</string>
+    <string name="color_deep_orange">Deep orange</string>
+    <string name="language">Language</string>
+
+    <!-- About -->
+    <string name="about">About</string>
+    <string name="about_text">Source code, licenses and credits</string>
+    <string name="version">Version %1$s</string>
+    <string name="source_code">Source code</string>
+    <string name="opens_in_browser">Opens in the browser</string>
+    <string name="license">License</string>
+    <string name="about_license">Licensed under AGPL v3 or later</string>
+    <string name="privacy">Private by design</string>
+    <string name="privacy_text">No internet access, no Google services needed. Works on GrapheneOS.</string>
+    <string name="credits">Credits</string>
 </resources>

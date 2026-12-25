@@ -12,8 +12,11 @@ import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.lifecycleScope
 import io.gitlab.kazualex.m3wallpaper.model.Look
+import io.gitlab.kazualex.m3wallpaper.system.setLauncherIcon
 import io.gitlab.kazualex.m3wallpaper.ui.M3WallpaperApp
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 
@@ -30,7 +33,15 @@ class MainActivity : AppCompatActivity() {
         applyLookToSplash()
         setContent {
             val state by repository.latest.collectAsStateWithLifecycle()
-            state?.let { M3WallpaperApp(it) }
+            state?.let { M3WallpaperApp(it, wallpaperApplication::update) }
+        }
+    }
+
+    override fun onStop() {
+        super.onStop()
+        if (isChangingConfigurations) return
+        wallpaperApplication.scope.launch(Dispatchers.IO) {
+            setLauncherIcon(wallpaperApplication, wallpaperApplication.repository.states.first().color)
         }
     }
 

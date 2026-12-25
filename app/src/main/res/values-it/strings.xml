@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- General -->
+    <string name="app_tagline">Open source. Material Design. Fatta per il tuo schermo.</string>
+    <string name="back">Indietro</string>
+    <string name="cancel">Annulla</string>
+    <string name="settings">Impostazioni</string>
+
+    <!-- Tabs -->
+    <string name="tab_current">Attuale</string>
+    <string name="tab_library">Libreria</string>
+    <string name="tab_playlists">Playlist</string>
+    <string name="placeholder">In arrivo</string>
+
+    <!-- Settings -->
+    <string name="app_icon">Icona dell\'app</string>
+    <string name="app_icon_text">Segue il tema del telefono e il tuo colore principale e cambia quando esci dall\'app.</string>
+    <string name="theme">Tema</string>
+    <string name="theme_light">Chiaro</string>
+    <string name="theme_dark">Scuro</string>
+    <string name="theme_system">Sistema</string>
+    <string name="main_color">Colore principale</string>
+    <string name="main_color_text">Tutta l\'app si adatta al colore che scegli.</string>
+    <string name="color_red">Rosso</string>
+    <string name="color_pink">Rosa</string>
+    <string name="color_purple">Viola</string>
+    <string name="color_deep_purple">Viola scuro</string>
+    <string name="color_indigo">Indaco</string>
+    <string name="color_blue">Blu</string>
+    <string name="color_cyan">Ciano</string>
+    <string name="color_teal">Turchese</string>
+    <string name="color_green">Verde</string>
+    <string name="color_light_green">Verde chiaro</string>
+    <string name="color_amber">Ambra</string>
+    <string name="color_deep_orange">Arancione</string>
+    <string name="language">Lingua</string>
+
+    <!-- About -->
+    <string name="about">Informazioni</string>
+    <string name="about_text">Codice sorgente, licenze e riconoscimenti</string>
+    <string name="version">Versione %1$s</string>
+    <string name="source_code">Codice sorgente</string>
+    <string name="opens_in_browser">Si apre nel browser</string>
+    <string name="license">Licenza</string>
+    <string name="about_license">Licenza AGPL v3 o successiva</string>
+    <string name="privacy">Riservata per scelta</string>
+    <string name="privacy_text">Nessun accesso a Internet, nessun servizio Google richiesto. Funziona su GrapheneOS.</string>
+    <string name="credits">Riconoscimenti</string>
+</resources>

@@ -1,11 +1,49 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_tagline">Open source. Material Design. Fait pour votre écran.</string>
+    <!-- General -->
+    <string name="app_tagline">Open source. Material Design. Pensée pour votre écran.</string>
+    <string name="back">Retour</string>
+    <string name="cancel">Annuler</string>
+    <string name="settings">Paramètres</string>
 
     <!-- Tabs -->
     <string name="tab_current">Actuel</string>
     <string name="tab_library">Bibliothèque</string>
     <string name="tab_playlists">Playlists</string>
-
     <string name="placeholder">Bientôt disponible</string>
+
+    <!-- Settings -->
+    <string name="app_icon">Icône de l\'application</string>
+    <string name="app_icon_text">Elle suit le thème du téléphone et votre couleur principale, et change quand vous quittez l\'application.</string>
+    <string name="theme">Thème</string>
+    <string name="theme_light">Clair</string>
+    <string name="theme_dark">Sombre</string>
+    <string name="theme_system">Système</string>
+    <string name="main_color">Couleur principale</string>
+    <string name="main_color_text">Toute l\'application s\'adapte à la couleur choisie.</string>
+    <string name="color_red">Rouge</string>
+    <string name="color_pink">Rose</string>
+    <string name="color_purple">Violet</string>
+    <string name="color_deep_purple">Violet foncé</string>
+    <string name="color_indigo">Indigo</string>
+    <string name="color_blue">Bleu</string>
+    <string name="color_cyan">Cyan</string>
+    <string name="color_teal">Turquoise</string>
+    <string name="color_green">Vert</string>
+    <string name="color_light_green">Vert clair</string>
+    <string name="color_amber">Ambre</string>
+    <string name="color_deep_orange">Orange foncé</string>
+    <string name="language">Langue</string>
+
+    <!-- About -->
+    <string name="about">À propos</string>
+    <string name="about_text">Code source, licences et crédits</string>
+    <string name="version">Version %1$s</string>
+    <string name="source_code">Code source</string>
+    <string name="opens_in_browser">S\'ouvre dans le navigateur</string>
+    <string name="license">Licence</string>
+    <string name="about_license">Licence AGPL v3 ou ultérieure</string>
+    <string name="privacy">Respect de la vie privée</string>
+    <string name="privacy_text">Aucun accès à Internet, aucun service Google requis. Compatible GrapheneOS.</string>
+    <string name="credits">Crédits</string>
 </resources>

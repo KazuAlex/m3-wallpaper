@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The app icon in each main color, from ui/theme/ThemeColors.kt. The phone's theme picks light or dark. -->
+<resources>
+    <color name="icon_red_background">#73342C</color>
+    <color name="icon_red_back">#BB1614</color>
+    <color name="icon_red_front">#FFB4A9</color>
+    <color name="icon_red_picture">#690002</color>
+
+    <color name="icon_pink_background">#71333F</color>
+    <color name="icon_pink_back">#BC004B</color>
+    <color name="icon_pink_front">#FFB2BE</color>
+    <color name="icon_pink_picture">#660025</color>
+
+    <color name="icon_purple_background">#613766</color>
+    <color name="icon_purple_back">#9A25AE</color>
+    <color name="icon_purple_front">#F9ABFF</color>
+    <color name="icon_purple_picture">#570066</color>
+
+    <color name="icon_deep_purple_background">#4F3D74</color>
+    <color name="icon_deep_purple_back">#6F43C0</color>
+    <color name="icon_deep_purple_front">#D3BBFF</color>
+    <color name="icon_deep_purple_picture">#3F008D</color>
+
+    <color name="icon_indigo_background">#394379</color>
+    <color name="icon_indigo_back">#4355B9</color>
+    <color name="icon_indigo_front">#BAC3FF</color>
+    <color name="icon_indigo_picture">#08218A</color>
+
+    <color name="icon_blue_background">#194975</color>
+    <color name="icon_blue_back">#0061A4</color>
+    <color name="icon_blue_front">#9ECAFF</color>
+    <color name="icon_blue_picture">#003258</color>
+
+    <color name="icon_cyan_background">#004E59</color>
+    <color name="icon_cyan_back">#006876</color>
+    <color name="icon_cyan_front">#44D8F1</color>
+    <color name="icon_cyan_picture">#00363E</color>
+
+    <color name="icon_teal_background">#005048</color>
+    <color name="icon_teal_back">#006A60</color>
+    <color name="icon_teal_front">#53DBC9</color>
+    <color name="icon_teal_picture">#003731</color>
+
+    <color name="icon_green_background">#235024</color>
+    <color name="icon_green_back">#006E1C</color>
+    <color name="icon_green_front">#78DC77</color>
+    <color name="icon_green_picture">#00390A</color>
+
+    <color name="icon_light_green_background">#344E16</color>
+    <color name="icon_light_green_back">#3E6A00</color>
+    <color name="icon_light_green_front">#9ED75B</color>
+    <color name="icon_light_green_picture">#1E3700</color>
+
+    <color name="icon_amber_background">#5B4300</color>
+    <color name="icon_amber_back">#785900</color>
+    <color name="icon_amber_front">#FABD00</color>
+    <color name="icon_amber_picture">#3F2E00</color>
+
+    <color name="icon_deep_orange_background">#723523</color>
+    <color name="icon_deep_orange_back">#B02F00</color>
+    <color name="icon_deep_orange_front">#FFB5A0</color>
+    <color name="icon_deep_orange_picture">#5F1500</color>
+</resources>

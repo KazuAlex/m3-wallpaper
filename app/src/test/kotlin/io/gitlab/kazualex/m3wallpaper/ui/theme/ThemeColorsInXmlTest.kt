@@ -14,7 +14,7 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.annotation.Config
 
-/** The system splash screen and the app icon read XML colors, which must match the Compose theme. */
+/** The system splash screen reads XML colors, which must match the Compose theme. */
 @RunWith(AndroidJUnit4::class)
 class ThemeColorsInXmlTest {
     private val context = ApplicationProvider.getApplicationContext<Context>()
@@ -25,7 +25,6 @@ class ThemeColorsInXmlTest {
     fun lightPhone_matchesTheme() {
         assertSplashMatches(light, R.style.Theme_M3Wallpaper_Splash)
         assertSplashMatches(dark, R.style.Theme_M3Wallpaper_Splash_Dark)
-        assertIconMatches(light)
     }
 
     @Test
@@ -33,14 +32,6 @@ class ThemeColorsInXmlTest {
     fun darkPhone_matchesTheme() {
         assertSplashMatches(dark, R.style.Theme_M3Wallpaper_Splash)
         assertSplashMatches(light, R.style.Theme_M3Wallpaper_Splash_Light)
-        assertIconMatches(dark)
-    }
-
-    private fun assertIconMatches(scheme: ColorScheme) {
-        assertEquals(scheme.primaryContainer.toArgb(), context.getColor(R.color.icon_background))
-        assertEquals(scheme.inversePrimary.toArgb(), context.getColor(R.color.icon_back))
-        assertEquals(scheme.primary.toArgb(), context.getColor(R.color.icon_front))
-        assertEquals(scheme.onPrimary.toArgb(), context.getColor(R.color.icon_picture))
     }
 
     private fun assertSplashMatches(scheme: ColorScheme, style: Int) {

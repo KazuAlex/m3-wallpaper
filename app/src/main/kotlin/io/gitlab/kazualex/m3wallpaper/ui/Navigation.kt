@@ -1,0 +1,63 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+package io.gitlab.kazualex.m3wallpaper.ui
+
+import androidx.compose.foundation.layout.size
+import androidx.compose.runtime.saveable.Saver
+import androidx.compose.runtime.toMutableStateList
+import androidx.compose.ui.semantics.getOrNull
+import io.gitlab.kazualex.m3wallpaper.ui.settings.License
+import kotlinx.serialization.Serializable
+import kotlinx.serialization.json.Json
+
+/** What fills the screen. Saved with the activity, as JSON. */
+@Serializable
+sealed interface Page {
+    @Serializable
+    data object Splash : Page
+
+    /** The three tabs. */
+    @Serializable
+    data object Home : Page
+
+    @Serializable
+    data object Settings : Page
+
+    @Serializable
+    data object About : Page
+
+    @Serializable
+    data class LicenseText(val license: License) : Page
+}
+
+/** The open pages, each over the one that opened it. */
+class Navigator(pages: List<Page>) {
+    private val pages = pages.toMutableStateList()
+
+    val current get() = OpenPage(pages.last(), depth = pages.size)
+
+    operator fun contains(shown: OpenPage) = pages.getOrNull(shown.depth - 1) == shown.page
+
+    fun open(page: Page) {
+        // A double tap must not open the same page twice.
+        if (pages.last() != page) pages += page
+    }
+
+    fun back() {
+        if (pages.size > 1) pages.removeAt(pages.lastIndex)
+    }
+
+    fun replaceAll(page: Page) {
+        pages.clear()
+        pages += page
+    }
+
+    companion object {
+        val Saver = Saver<Navigator, String>(
+            save = { Json.encodeToString(it.pages.toList()) },
+            restore = { Navigator(Json.decodeFromString<List<Page>>(it)) }
+        )
+    }
+}
+
+/** A page and its place in the pile. */
+data class OpenPage(val page: Page, val depth: Int)

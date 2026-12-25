@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- General -->
+    <string name="app_tagline">Open Source. Material Design. Für deinen Bildschirm gemacht.</string>
+    <string name="back">Zurück</string>
+    <string name="cancel">Abbrechen</string>
+    <string name="settings">Einstellungen</string>
+
+    <!-- Tabs -->
+    <string name="tab_current">Aktuell</string>
+    <string name="tab_library">Bibliothek</string>
+    <string name="tab_playlists">Playlists</string>
+    <string name="placeholder">Demnächst</string>
+
+    <!-- Settings -->
+    <string name="app_icon">App-Symbol</string>
+    <string name="app_icon_text">Es folgt dem Design des Handys und deiner Hauptfarbe und ändert sich, wenn du die App verlässt.</string>
+    <string name="theme">Design</string>
+    <string name="theme_light">Hell</string>
+    <string name="theme_dark">Dunkel</string>
+    <string name="theme_system">System</string>
+    <string name="main_color">Hauptfarbe</string>
+    <string name="main_color_text">Die ganze App passt sich der gewählten Farbe an.</string>
+    <string name="color_red">Rot</string>
+    <string name="color_pink">Pink</string>
+    <string name="color_purple">Lila</string>
+    <string name="color_deep_purple">Dunkellila</string>
+    <string name="color_indigo">Indigo</string>
+    <string name="color_blue">Blau</string>
+    <string name="color_cyan">Cyan</string>
+    <string name="color_teal">Türkis</string>
+    <string name="color_green">Grün</string>
+    <string name="color_light_green">Hellgrün</string>
+    <string name="color_amber">Bernstein</string>
+    <string name="color_deep_orange">Dunkelorange</string>
+    <string name="language">Sprache</string>
+
+    <!-- About -->
+    <string name="about">Über die App</string>
+    <string name="about_text">Quellcode, Lizenzen und Mitwirkende</string>
+    <string name="version">Version %1$s</string>
+    <string name="source_code">Quellcode</string>
+    <string name="opens_in_browser">Öffnet sich im Browser</string>
+    <string name="license">Lizenz</string>
+    <string name="about_license">Lizenziert unter AGPL v3 oder neuer</string>
+    <string name="privacy">Privat von Grund auf</string>
+    <string name="privacy_text">Kein Internetzugriff, keine Google-Dienste nötig. Läuft auf GrapheneOS.</string>
+    <string name="credits">Quellen</string>
+</resources>

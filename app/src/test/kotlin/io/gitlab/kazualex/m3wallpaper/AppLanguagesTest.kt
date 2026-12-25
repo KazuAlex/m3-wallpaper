@@ -4,6 +4,9 @@ package io.gitlab.kazualex.m3wallpaper
 import android.content.Context
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import io.gitlab.kazualex.m3wallpaper.model.LANGUAGES
+import io.gitlab.kazualex.m3wallpaper.model.appLanguage
+import java.util.Locale
 import org.junit.Assert.assertEquals
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -15,17 +18,17 @@ class AppLanguagesTest {
     private val context = ApplicationProvider.getApplicationContext<Context>()
 
     @Test
-    fun systemSettings_offerTheTranslatedLanguages() {
+    fun systemSettings_offerTheSameLanguagesAsTheApp() {
         val languages = mutableSetOf<String>()
         context.resources.getXml(R.xml._generated_res_locale_config).use { xml ->
             while (xml.next() != XmlPullParser.END_DOCUMENT) {
                 if (xml.eventType == XmlPullParser.START_TAG && xml.name == "locale") {
-                    languages += xml.getAttributeValue("http://schemas.android.com/apk/res/android", "name")
+                    languages += xml.getAttributeValue(ANDROID_NAMESPACE, "name")
                 }
             }
         }
 
-        assertEquals(setOf("en", "fr"), languages)
+        assertEquals(LANGUAGES.keys, languages)
     }
 
     @Test
@@ -33,6 +36,21 @@ class AppLanguagesTest {
     fun frenchPhone_getsFrench() = assertEquals("Bibliothèque", context.getString(R.string.tab_library))
 
     @Test
+    @Config(qualifiers = "pt-rBR")
+    fun brazilianPhone_getsBrazilianPortuguese() = assertEquals("Configurações", context.getString(R.string.settings))
+
+    @Test
+    @Config(qualifiers = "pt-rAO")
+    fun otherPortuguesePhone_getsEuropeanPortuguese() {
+        assertEquals("Definições", context.getString(R.string.settings))
+        assertEquals("pt-PT", Locale.forLanguageTag("pt-AO").appLanguage)
+    }
+
+    @Test
     @Config(qualifiers = "ja")
     fun unsupportedLanguage_fallsBackToEnglish() = assertEquals("Library", context.getString(R.string.tab_library))
+
+    private companion object {
+        const val ANDROID_NAMESPACE = "http://schemas.android.com/apk/res/android"
+    }
 }

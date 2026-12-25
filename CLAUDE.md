@@ -37,7 +37,8 @@ The app's whole state is one immutable `AppState`, saved as JSON with DataStore.
 ## Easy to break
 
 - **Saved state.** New fields of `AppState` need a default value, and once a version is released, existing names must not change.
-- **Colors in XML.** `values/colors.xml` and `values-night/colors.xml` repeat colors of `ThemeColors.kt`. `ThemeColorsInXmlTest` compares them.
+- **Colors in XML.** `values*/colors.xml` and `values*/icon_colors.xml` repeat colors of `ThemeColors.kt`. `ThemeColorsInXmlTest` compares them.
 - **F-Droid.** Only free libraries, no Google services, no tracking, no Internet permission.
-- **Languages.** Lint fails when a text is missing in a `strings.xml`. The design has English and French.
+- **Launcher icons.** One `activity-alias` per main color in the manifest, only one turned on at a time (`system/LauncherIcon.kt`). Their colors are in `values*/icon_colors.xml`, compared with the theme by `LauncherIconTest`.
+- **Languages.** The seven of M3 Clock. Lint fails when a text is missing in a `strings.xml`. The design has English and French only.
 - **Version.** The release jobs raise `versionCode` and `versionName`: do not do it by hand.
