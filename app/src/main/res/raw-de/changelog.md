@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 0.1.0 - 2026-12-25
+
 ### Added
 
 - Helles und dunkles Design, zwölf Hauptfarben (Indigo als Standard) sowie App-Symbol und Startbild in derselben Farbe.

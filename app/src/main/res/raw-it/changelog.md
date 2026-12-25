@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 0.1.0 - 2026-12-25
+
 ### Added
 
 - Temi chiaro e scuro, dodici colori principali (indaco come predefinito), con un'icona e una schermata di avvio dello stesso colore.

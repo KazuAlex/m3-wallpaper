@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 0.1.0 - 2026-12-25
+
 ### Added
 
 - Temas claro y oscuro, doce colores principales (índigo de forma predeterminada), y un icono y una pantalla de apertura del mismo color.

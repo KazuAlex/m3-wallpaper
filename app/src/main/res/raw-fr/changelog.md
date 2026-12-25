@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 0.1.0 - 2026-12-25
+
 ### Added
 
 - Thèmes clair et sombre, douze couleurs principales (indigo par défaut), avec une icône et un écran de lancement de la même couleur.

@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 0.1.0 - 2026-12-25
+
 ### Added
 
 - Light and dark themes, twelve main colors (indigo by default), and an app icon and a launch screen in the same color.
