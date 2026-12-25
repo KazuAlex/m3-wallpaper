@@ -47,6 +47,18 @@ To add a language, translate `app/src/main/res/values/strings.xml` into a new `v
 
 GitLab runs the tests, the format check and Android Lint on every push and merge request.
 
+### Commits
+
+The commit messages follow [Conventional Commits 1.0.0](https://www.conventionalcommits.org/en/v1.0.0/): `<type>[optional scope]: <description>`, in English.
+
+| Type | For | Example |
+|---|---|---|
+| `feat` | Something new for the users | `feat(playlists): add a shuffle mode` |
+| `fix` | A bug fix | `fix: keep the wallpaper after an update` |
+| `docs`, `test`, `refactor`, `build`, `ci`, `chore`… | Everything else | `docs: explain how to add a language` |
+
+A breaking change has a `!` before the colon, like `feat!: require Android 10`, or a `BREAKING CHANGE:` footer.
+
 ### Release
 
 Push to `main`, wait for the tests to pass, then start one of these jobs by hand in the pipeline:

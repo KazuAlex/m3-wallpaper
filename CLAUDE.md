@@ -7,7 +7,7 @@ Its sister app, M3 Clock (`../m3-clock`), has the same architecture, tools and c
 ## Working here
 
 - Commit after each finished step. Never push: the user does it.
-- One change per commit, with a short English subject in the imperative ("Show the playlists").
+- One change per commit. The messages follow [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/), see `README.md`: a short English description in the imperative ("feat: show the playlists").
 - Every change comes with tests. Before each commit, run:
 
   ```sh
