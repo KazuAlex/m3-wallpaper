@@ -23,7 +23,6 @@ import io.gitlab.kazualex.m3wallpaper.model.redoJob
 import io.gitlab.kazualex.m3wallpaper.model.start
 import io.gitlab.kazualex.m3wallpaper.model.testMedia
 import kotlinx.coroutines.flow.first
-import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.runTest

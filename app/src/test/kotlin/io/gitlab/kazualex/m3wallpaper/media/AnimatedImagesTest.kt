@@ -2,7 +2,6 @@
 package io.gitlab.kazualex.m3wallpaper.media
 
 import java.io.File
-import kotlinx.coroutines.flow.map
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Test

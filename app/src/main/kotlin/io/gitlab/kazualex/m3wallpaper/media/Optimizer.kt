@@ -1,7 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 package io.gitlab.kazualex.m3wallpaper.media
 
-import androidx.compose.foundation.lazy.items
 import androidx.core.net.toUri
 import io.gitlab.kazualex.m3wallpaper.data.WallpaperRepository
 import io.gitlab.kazualex.m3wallpaper.model.AppState
@@ -12,6 +11,7 @@ import io.gitlab.kazualex.m3wallpaper.model.Step
 import io.gitlab.kazualex.m3wallpaper.model.changeItem
 import io.gitlab.kazualex.m3wallpaper.model.finishItem
 import io.gitlab.kazualex.m3wallpaper.model.loseItem
+import io.gitlab.kazualex.m3wallpaper.model.next
 import java.util.UUID
 import kotlinx.coroutines.flow.first
 

@@ -35,7 +35,6 @@ import io.gitlab.kazualex.m3wallpaper.ui.components.SubPage
 import io.gitlab.kazualex.m3wallpaper.ui.components.groupShape
 import io.gitlab.kazualex.m3wallpaper.ui.text
 import io.gitlab.kazualex.m3wallpaper.ui.theme.M3WallpaperTheme
-import kotlinx.coroutines.flow.map
 
 /** The licenses whose text comes with the app, as they ask. */
 enum class License(val title: String, @param:RawRes val text: Int) {

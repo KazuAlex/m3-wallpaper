@@ -18,7 +18,6 @@ import androidx.compose.ui.test.performClick
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import io.gitlab.kazualex.m3wallpaper.model.AppState
-import kotlinx.coroutines.flow.map
 import org.junit.Assert.assertEquals
 import org.junit.Before
 import org.junit.Rule

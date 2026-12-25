@@ -16,13 +16,11 @@ import android.view.SurfaceHolder
 import androidx.annotation.RequiresApi
 import androidx.core.content.ContextCompat
 import androidx.core.content.getSystemService
-import androidx.core.graphics.get
 import io.gitlab.kazualex.m3wallpaper.media.adjusted
 import io.gitlab.kazualex.m3wallpaper.model.AppState
 import io.gitlab.kazualex.m3wallpaper.model.Screen
 import io.gitlab.kazualex.m3wallpaper.model.Trigger
 import io.gitlab.kazualex.m3wallpaper.model.advance
-import io.gitlab.kazualex.m3wallpaper.model.apply
 import io.gitlab.kazualex.m3wallpaper.model.nextChangeOf
 import io.gitlab.kazualex.m3wallpaper.model.wallpaperOn
 import io.gitlab.kazualex.m3wallpaper.render.Scene

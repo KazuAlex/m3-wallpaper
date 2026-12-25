@@ -1,9 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 package io.gitlab.kazualex.m3wallpaper.model
 
-import androidx.core.graphics.get
 import java.util.Locale
-import kotlinx.coroutines.flow.first
 
 /** The languages the app is translated into, by code. The first one is for the phones in any other language. */
 val LANGUAGES = mapOf(

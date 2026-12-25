@@ -20,7 +20,6 @@ import androidx.compose.ui.test.performScrollToIndex
 import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.performTextReplacement
 import androidx.compose.ui.test.performTouchInput
-import androidx.core.graphics.get
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import io.gitlab.kazualex.m3wallpaper.R
 import io.gitlab.kazualex.m3wallpaper.model.AppState
@@ -30,12 +29,9 @@ import io.gitlab.kazualex.m3wallpaper.model.OptimizationJob
 import io.gitlab.kazualex.m3wallpaper.model.Playlist
 import io.gitlab.kazualex.m3wallpaper.model.Rhythm
 import io.gitlab.kazualex.m3wallpaper.model.Trigger
-import io.gitlab.kazualex.m3wallpaper.model.apply
 import io.gitlab.kazualex.m3wallpaper.model.finishItem
 import io.gitlab.kazualex.m3wallpaper.model.testMedia
 import io.gitlab.kazualex.m3wallpaper.ui.AppRobot
-import kotlinx.coroutines.flow.first
-import kotlinx.coroutines.flow.map
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue

@@ -1,8 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 package io.gitlab.kazualex.m3wallpaper.model
 
-import androidx.core.graphics.get
-import kotlinx.coroutines.flow.map
 import kotlinx.serialization.Serializable
 
 enum class MediaKind { Image, Animated, Video }

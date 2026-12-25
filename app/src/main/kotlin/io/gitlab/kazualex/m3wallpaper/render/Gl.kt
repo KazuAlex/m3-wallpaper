@@ -10,7 +10,6 @@ import android.opengl.GLES11Ext
 import android.opengl.GLES20
 import android.opengl.GLUtils
 import android.view.Surface
-import androidx.core.graphics.get
 import io.gitlab.kazualex.m3wallpaper.media.blur
 import io.gitlab.kazualex.m3wallpaper.model.Size
 import java.nio.ByteBuffer

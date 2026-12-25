@@ -22,13 +22,10 @@ import androidx.media3.transformer.Transformer
 import androidx.media3.transformer.VideoEncoderSettings
 import io.gitlab.kazualex.m3wallpaper.model.Codec
 import io.gitlab.kazualex.m3wallpaper.model.Size
-import io.gitlab.kazualex.m3wallpaper.model.start
 import java.io.File
 import kotlin.coroutines.resume
 import kotlin.math.roundToInt
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.cancel
-import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlinx.coroutines.withContext
 

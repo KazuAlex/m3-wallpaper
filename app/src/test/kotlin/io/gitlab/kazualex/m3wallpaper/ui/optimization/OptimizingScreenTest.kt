@@ -1,7 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 package io.gitlab.kazualex.m3wallpaper.ui.optimization
 
-import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.v2.createComposeRule
@@ -13,12 +12,10 @@ import io.gitlab.kazualex.m3wallpaper.model.FileInfo
 import io.gitlab.kazualex.m3wallpaper.model.JobItem
 import io.gitlab.kazualex.m3wallpaper.model.OptimizationJob
 import io.gitlab.kazualex.m3wallpaper.model.Step
-import io.gitlab.kazualex.m3wallpaper.model.apply
 import io.gitlab.kazualex.m3wallpaper.model.changeItem
 import io.gitlab.kazualex.m3wallpaper.model.finishItem
 import io.gitlab.kazualex.m3wallpaper.model.testMedia
 import io.gitlab.kazualex.m3wallpaper.ui.AppRobot
-import kotlinx.coroutines.flow.map
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull

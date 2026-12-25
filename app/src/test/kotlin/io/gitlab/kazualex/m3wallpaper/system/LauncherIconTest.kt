@@ -15,7 +15,6 @@ import io.gitlab.kazualex.m3wallpaper.model.DEFAULT_COLOR
 import io.gitlab.kazualex.m3wallpaper.model.ThemeColor
 import io.gitlab.kazualex.m3wallpaper.ui.theme.darkScheme
 import io.gitlab.kazualex.m3wallpaper.ui.theme.lightScheme
-import kotlinx.coroutines.flow.map
 import org.junit.Assert.assertEquals
 import org.junit.Test
 import org.junit.runner.RunWith

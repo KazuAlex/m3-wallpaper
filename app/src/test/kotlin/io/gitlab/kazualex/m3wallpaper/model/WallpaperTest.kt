@@ -2,7 +2,6 @@
 package io.gitlab.kazualex.m3wallpaper.model
 
 import kotlin.random.Random
-import kotlinx.coroutines.flow.map
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull

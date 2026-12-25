@@ -14,7 +14,6 @@ import androidx.core.app.NotificationManagerCompat
 import io.gitlab.kazualex.m3wallpaper.MainActivity
 import io.gitlab.kazualex.m3wallpaper.R
 import io.gitlab.kazualex.m3wallpaper.model.OptimizationJob
-import io.gitlab.kazualex.m3wallpaper.model.start
 import io.gitlab.kazualex.m3wallpaper.wallpaperApplication
 import kotlin.math.min
 import kotlinx.coroutines.Job

@@ -10,8 +10,6 @@ import android.view.Choreographer
 import android.view.Surface
 import android.view.animation.PathInterpolator
 import io.gitlab.kazualex.m3wallpaper.model.Size
-import io.gitlab.kazualex.m3wallpaper.model.apply
-import io.gitlab.kazualex.m3wallpaper.model.start
 import java.io.File
 import java.io.IOException
 import java.util.concurrent.CountDownLatch

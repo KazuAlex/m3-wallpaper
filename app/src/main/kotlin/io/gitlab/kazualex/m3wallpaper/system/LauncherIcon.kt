@@ -13,7 +13,6 @@ import android.os.Build
 import androidx.compose.runtime.key
 import io.gitlab.kazualex.m3wallpaper.model.DEFAULT_COLOR
 import io.gitlab.kazualex.m3wallpaper.model.ThemeColor
-import kotlinx.coroutines.flow.map
 
 /** The launcher's entry for the app with its icon in this [color], as named in the manifest. */
 fun launcherEntry(context: Context, color: ThemeColor) =

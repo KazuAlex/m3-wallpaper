@@ -1,7 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 package io.gitlab.kazualex.m3wallpaper.model
 
-import kotlinx.coroutines.flow.map
 import kotlinx.serialization.Serializable
 
 /** What makes a playlist show its next wallpaper. */

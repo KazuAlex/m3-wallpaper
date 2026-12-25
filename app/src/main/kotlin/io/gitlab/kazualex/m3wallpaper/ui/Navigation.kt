@@ -1,11 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 package io.gitlab.kazualex.m3wallpaper.ui
 
-import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.saveable.Saver
 import androidx.compose.runtime.toMutableStateList
-import androidx.compose.ui.semantics.getOrNull
-import androidx.core.graphics.get
 import io.gitlab.kazualex.m3wallpaper.model.Screen
 import io.gitlab.kazualex.m3wallpaper.ui.settings.License
 import kotlinx.serialization.Serializable

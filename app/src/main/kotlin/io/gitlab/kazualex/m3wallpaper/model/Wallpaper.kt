@@ -2,9 +2,7 @@
 package io.gitlab.kazualex.m3wallpaper.model
 
 import androidx.compose.runtime.getValue
-import androidx.core.graphics.get
 import kotlin.random.Random
-import kotlinx.coroutines.flow.first
 import kotlinx.serialization.Serializable
 
 enum class Screen { Home, Lock }

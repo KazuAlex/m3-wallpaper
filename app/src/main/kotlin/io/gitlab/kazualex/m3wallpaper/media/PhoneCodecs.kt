@@ -4,13 +4,11 @@ package io.gitlab.kazualex.m3wallpaper.media
 import android.media.MediaCodecInfo
 import android.media.MediaCodecList
 import android.os.Build
-import androidx.core.graphics.get
 import io.gitlab.kazualex.m3wallpaper.model.Codec
 import io.gitlab.kazualex.m3wallpaper.model.MediaKind
 import io.gitlab.kazualex.m3wallpaper.model.Size
 import io.gitlab.kazualex.m3wallpaper.model.toEven
 import kotlin.math.min
-import kotlinx.coroutines.flow.map
 
 /** Those that this phone can both write and play without draining the battery. */
 fun phoneCodecs(): Set<Codec> {

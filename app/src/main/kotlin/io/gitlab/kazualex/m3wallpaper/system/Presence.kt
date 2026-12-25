@@ -19,11 +19,9 @@ import androidx.core.content.getSystemService
 import androidx.core.graphics.drawable.toBitmap
 import io.gitlab.kazualex.m3wallpaper.model.Battery
 import io.gitlab.kazualex.m3wallpaper.model.Screen
-import io.gitlab.kazualex.m3wallpaper.model.apply
 import kotlinx.coroutines.channels.awaitClose
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.callbackFlow
-import kotlinx.coroutines.flow.map
 
 /** Which [screens] show the wallpapers of this app, and what is on the others. */
 data class Presence(val screens: Set<Screen> = emptySet(), val others: Map<Screen, OtherWallpaper> = emptyMap())
