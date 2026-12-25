@@ -44,7 +44,10 @@ class FakeWallpaperSystem(private val onChange: (StateChange) -> Unit) : Wallpap
             options: ActivityOptionsCompat?
         ) {
             calls += "confirm"
-            if (userConfirms) presence.value = Presence(confirmedScreens)
+            if (userConfirms) {
+                val screens = presence.value!!.screens + confirmedScreens
+                presence.value = Presence(screens, isShared = confirmedScreens.size > 1)
+            }
             dispatchResult(requestCode, if (userConfirms) Activity.RESULT_OK else Activity.RESULT_CANCELED, null)
         }
     }

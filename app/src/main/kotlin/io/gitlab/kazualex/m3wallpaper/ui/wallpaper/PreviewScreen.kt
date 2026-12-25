@@ -56,7 +56,7 @@ import io.gitlab.kazualex.m3wallpaper.model.Media
 import io.gitlab.kazualex.m3wallpaper.model.Playlist
 import io.gitlab.kazualex.m3wallpaper.model.Screen
 import io.gitlab.kazualex.m3wallpaper.model.Wallpaper
-import io.gitlab.kazualex.m3wallpaper.model.apply
+import io.gitlab.kazualex.m3wallpaper.system.visibleScreens
 import io.gitlab.kazualex.m3wallpaper.ui.Page
 import io.gitlab.kazualex.m3wallpaper.ui.components.AnimatedPages
 import io.gitlab.kazualex.m3wallpaper.ui.components.LocalMessages
@@ -170,9 +170,9 @@ fun PreviewScreen(
                     }
                     SetButton(
                         suggested = page.view.takeIf { page.isForScreen },
-                        onPick = { screen ->
-                            val wallpaper = Wallpaper(mediaId, playlist?.id, adjustment, System.currentTimeMillis())
-                            setter.set(screen?.let(::setOf) ?: Screen.entries.toSet()) { apply(wallpaper, screen) }
+                        onPick = { screens ->
+                            val now = System.currentTimeMillis()
+                            setter.set(Wallpaper(mediaId, playlist?.id, adjustment, now), screens)
                         }
                     )
                 }
@@ -283,8 +283,14 @@ private fun AdjustmentSlider(
 }
 
 @Composable
-private fun SetButton(suggested: Screen?, onPick: (Screen?) -> Unit) {
+private fun SetButton(suggested: Screen?, onPick: (Set<Screen>?) -> Unit) {
+    val visible = visibleScreens()
+    val isUpToAndroid = visible.isEmpty() || (suggested != null && suggested !in visible)
     var isOpen by rememberSaveable { mutableStateOf(false) }
-    MainButton(stringResource(R.string.set_wallpaper), onClick = { isOpen = true }, Modifier.padding(top = 12.dp))
-    if (isOpen) ApplySheet(suggested, onPick, onDismiss = { isOpen = false })
+    MainButton(
+        text = stringResource(R.string.set_wallpaper),
+        onClick = { if (isUpToAndroid) onPick(null) else isOpen = true },
+        modifier = Modifier.padding(top = 12.dp)
+    )
+    if (isOpen) ApplySheet(visible, suggested, onPick, onDismiss = { isOpen = false })
 }

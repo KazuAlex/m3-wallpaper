@@ -201,7 +201,8 @@
 
     <!-- Preview -->
     <string name="set_wallpaper">Définir comme fond d\'écran</string>
-    <string name="confirm_note">Android vous demande de confirmer la première fois.</string>
+    <string name="other_screens">Autres écrans</string>
+    <string name="other_screens_text">Android vous demande lesquels.</string>
     <string name="home_screen_updated">Écran d\'accueil mis à jour</string>
     <string name="lock_screen_updated">Écran de verrouillage mis à jour</string>
     <string name="both_screens_updated">Les deux écrans sont à jour</string>

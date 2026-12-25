@@ -31,14 +31,15 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.core.graphics.get
-import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import io.gitlab.kazualex.m3wallpaper.R
 import io.gitlab.kazualex.m3wallpaper.data.StateChange
 import io.gitlab.kazualex.m3wallpaper.model.AppState
 import io.gitlab.kazualex.m3wallpaper.model.Screen
 import io.gitlab.kazualex.m3wallpaper.model.Wallpaper
+import io.gitlab.kazualex.m3wallpaper.model.apply
 import io.gitlab.kazualex.m3wallpaper.system.LocalWallpaperSystem
 import io.gitlab.kazualex.m3wallpaper.system.readPresence
+import io.gitlab.kazualex.m3wallpaper.system.visibleScreens
 import io.gitlab.kazualex.m3wallpaper.ui.components.LocalMessages
 import io.gitlab.kazualex.m3wallpaper.ui.components.Sheet
 import io.gitlab.kazualex.m3wallpaper.ui.components.groupShape
@@ -49,14 +50,21 @@ import kotlinx.coroutines.launch
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
 
-/** Changes what screens show. The first time, Android asks the user to confirm: the change is undone if they do not. */
-class WallpaperSetter internal constructor(private val set: (Set<Screen>, StateChange) -> Unit) {
-    fun set(screens: Set<Screen>, change: StateChange) = set.invoke(screens, change)
+/** Shows a wallpaper on some screens. Android asks the user to confirm for those where the app is not yet. */
+class WallpaperSetter internal constructor(private val set: (Wallpaper, Set<Screen>?) -> Unit) {
+    /** Without [screens], the user picks them in the page of Android. */
+    fun set(wallpaper: Wallpaper, screens: Set<Screen>?) = set.invoke(wallpaper, screens)
 }
 
 /** What waits for the user in the page of Android, and what to put back if they refuse. */
 @Serializable
-private data class Pending(val screens: Set<Screen>, val wallpapers: Map<Screen, Wallpaper>, val isSame: Boolean)
+private data class Pending(
+    val wallpaper: Wallpaper,
+    val screens: Set<Screen>?,
+    val visible: Set<Screen>,
+    val wallpapers: Map<Screen, Wallpaper>,
+    val isSame: Boolean
+)
 
 /** Saved, because Android may stop the app behind its own page. */
 private val PendingSaver = Saver<Pending?, String>(
@@ -75,60 +83,74 @@ fun rememberWallpaperSetter(
     val messages = LocalMessages.current
     val scope = rememberCoroutineScope()
     val unsupported = stringResource(R.string.live_wallpapers_unsupported)
-    val presence by system.presence.collectAsStateWithLifecycle()
+    val visible = visibleScreens()
     var waiting by rememberSaveable(stateSaver = PendingSaver) { mutableStateOf(null) }
-
-    fun undo(before: Pending) = onChange { copy(wallpapers = before.wallpapers, isSame = before.isSame) }
 
     val confirmation = rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
         val before = waiting ?: return@rememberLauncherForActivityResult
         waiting = null
         scope.launch {
-            val old = presence?.screens.orEmpty()
-            val shown = system.readPresence().screens
+            val presence = system.readPresence()
             // Some phones do not say that the user confirmed.
-            val isConfirmed = result.resultCode == Activity.RESULT_OK || !old.containsAll(shown)
-            // The page of Android lets the user choose other screens than the app did.
-            if (isConfirmed &&
-                shown.isNotEmpty()
-            ) {
-                onSet((before.screens intersect shown).ifEmpty { shown })
+            val isConfirmed = result.resultCode == Activity.RESULT_OK || !before.visible.containsAll(presence.screens)
+            if (isConfirmed && presence.screens.isNotEmpty()) {
+                val screens = before.screens?.takeIf(presence.screens::containsAll)
+                    ?: presence.pickedAfter(before.visible)
+                onChange { undo(before).apply(before.wallpaper, screens) }
+                onSet(screens)
             } else {
-                undo(before)
+                onChange { undo(before) }
             }
         }
     }
-    return WallpaperSetter { screens, change ->
-        onChange(change)
-        if (presence?.screens.orEmpty().containsAll(screens)) {
+    return WallpaperSetter { wallpaper, screens ->
+        if (screens != null && visible.containsAll(screens)) {
+            onChange { apply(wallpaper, screens) }
             onSet(screens)
         } else {
-            val before = Pending(screens, state.wallpapers, state.isSame)
+            val before = Pending(wallpaper, screens, visible, state.wallpapers, state.isSame)
             waiting = before
+            // The page of Android shows it, and nobody sees these screens until the user confirms.
+            val hidden = (Screen.entries - visible).ifEmpty { Screen.entries }.toSet()
+            onChange { apply(wallpaper, hidden) }
             try {
-                confirmation.launch(system.confirmation(screens.first()))
+                confirmation.launch(system.confirmation(hidden.first()))
             } catch (_: ActivityNotFoundException) {
                 waiting = null
-                undo(before)
+                onChange { undo(before) }
                 messages.show(unsupported)
             }
         }
     }
 }
 
-/** Asks on which screens to show a wallpaper. */
+private fun AppState.undo(before: Pending) = copy(wallpapers = before.wallpapers, isSame = before.isSame)
+
+private fun AppState.apply(wallpaper: Wallpaper, screens: Set<Screen>) = apply(wallpaper, screens.singleOrNull())
+
+/**
+ * Asks on which screens to show a wallpaper. Where the app is not [visible] yet, Android asks the same question in its
+ * own page: the choice is then left to it, with null.
+ */
 @Composable
-fun ApplySheet(suggested: Screen?, onPick: (Screen?) -> Unit, onDismiss: () -> Unit, modifier: Modifier = Modifier) {
-    val text = stringResource(R.string.confirm_note)
-    Sheet(stringResource(R.string.set_wallpaper), onDismiss, modifier, text) { close ->
+fun ApplySheet(
+    visible: Set<Screen>,
+    suggested: Screen?,
+    onPick: (Set<Screen>?) -> Unit,
+    onDismiss: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    val all = Screen.entries.toSet()
+    val choices = visible.sorted().map(::setOf) + listOf(all.takeIf { visible == all })
+    Sheet(stringResource(R.string.set_wallpaper), onDismiss, modifier) { close ->
         Column(Modifier.padding(horizontal = 16.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-            val choices = Screen.entries + null
-            choices.forEachIndexed { index, screen ->
+            choices.forEachIndexed { index, screens ->
+                val screen = screens?.singleOrNull()
                 val isSuggested = screen != null && screen == suggested
                 Surface(
                     onClick = {
                         close()
-                        onPick(screen)
+                        onPick(screens)
                     },
                     shape = groupShape(index, choices.size),
                     color = MaterialTheme.colorScheme.run {
@@ -136,15 +158,24 @@ fun ApplySheet(suggested: Screen?, onPick: (Screen?) -> Unit, onDismiss: () -> U
                     }
                 ) {
                     Row(
-                        modifier = Modifier.fillMaxWidth().heightIn(min = 64.dp).padding(horizontal = 20.dp),
+                        modifier = Modifier.fillMaxWidth().heightIn(min = 64.dp)
+                            .padding(horizontal = 20.dp, vertical = 8.dp),
                         horizontalArrangement = Arrangement.spacedBy(16.dp),
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Icon(painterResource(screen?.icon ?: R.drawable.ic_wallpaper), null)
-                        Text(
-                            text = stringResource(screen?.nameRes ?: R.string.both_screens),
-                            style = MaterialTheme.typography.bodyLarge
-                        )
+                        Column {
+                            val name = screen?.nameRes
+                                ?: if (screens == null) R.string.other_screens else R.string.both_screens
+                            Text(stringResource(name), style = MaterialTheme.typography.bodyLarge)
+                            if (screens == null) {
+                                Text(
+                                    text = stringResource(R.string.other_screens_text),
+                                    style = MaterialTheme.typography.bodyMedium,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                                )
+                            }
+                        }
                     }
                 }
             }

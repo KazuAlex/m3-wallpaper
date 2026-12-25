@@ -47,6 +47,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.onClick
@@ -423,14 +424,15 @@ private fun OtherWallpaperCard(other: OtherWallpaper?, onPick: () -> Unit) {
 @Composable
 private fun SameSwitch(state: AppState, onChange: (StateChange) -> Unit) {
     val messages = LocalMessages.current
-    val done = stringResource(R.string.both_screens_updated)
-    val setter = rememberWallpaperSetter(state, onChange) { messages.show(done) }
+    val resources = LocalResources.current
+    val setter = rememberWallpaperSetter(state, onChange) { messages.show(resources.getString(it.updatedRes)) }
+    val wallpaper = state.wallpaperOn(Screen.Home)
     SwitchRow(
         title = stringResource(R.string.same_wallpaper),
         checked = state.isSame,
         onChange = { isSame ->
             if (isSame) {
-                setter.set(Screen.entries.toSet()) { setSame(true) }
+                if (wallpaper != null) setter.set(wallpaper, Screen.entries.toSet())
             } else {
                 onChange { setSame(false) }
             }

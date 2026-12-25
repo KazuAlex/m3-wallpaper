@@ -201,7 +201,8 @@
 
     <!-- Preview -->
     <string name="set_wallpaper">Als Hintergrundbild festlegen</string>
-    <string name="confirm_note">Beim ersten Mal bittet Android um Bestätigung.</string>
+    <string name="other_screens">Andere Bildschirme</string>
+    <string name="other_screens_text">Android fragt dich, welche.</string>
     <string name="home_screen_updated">Startbildschirm aktualisiert</string>
     <string name="lock_screen_updated">Sperrbildschirm aktualisiert</string>
     <string name="both_screens_updated">Beide Bildschirme aktualisiert</string>

@@ -6,6 +6,7 @@
 
 - Die Seite, auf der Android ein Hintergrundbild bestätigen lässt, hat keine Einstellungstaste mehr, die die App ein zweites Mal öffnete.
 - In der Vorschau bleiben Datum, Uhrzeit und die Symbole oben auf jedem Hintergrundbild lesbar.
+- Die App fragt nicht mehr, auf welchen Bildschirmen ein Hintergrundbild erscheinen soll, wenn Android gleich danach dasselbe fragt.
 
 ## 0.1.0 - 2026-12-25
 

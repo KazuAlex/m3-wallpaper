@@ -73,14 +73,19 @@ class WallpaperScreensTest {
         rule.mainClock.advanceTimeBy(1_000)
     }
 
+    private val AppRobot.shownFiles get() = Screen.entries.map { state.wallpapers[it]?.mediaId }
+
+    private fun AppRobot.openMedia(name: String) {
+        click(R.string.tab_library)
+        clickMedia(name)
+        click(R.string.set_wallpaper)
+    }
+
     @Test
-    fun firstWallpaper_waitsForTheUserToConfirm() {
+    fun firstWallpaper_isOnlyAskedByAndroid() {
         val robot = robot(empty, visible = emptySet())
-        robot.click(R.string.tab_library)
-        robot.clickMedia("Peaks")
-        robot.click(R.string.set_wallpaper)
-        robot.click(R.string.both_screens)
-        assertTrue("confirm" in robot.system.calls)
+        robot.openMedia("Peaks")
+        assertEquals(1, robot.system.calls.count { it == "confirm" })
         assertTrue(robot.state.isSame)
         assertEquals("Peaks", robot.state.wallpaperOn(Screen.Lock)?.mediaId)
         robot.isShown(robot.string(R.string.both_screens_updated))
@@ -91,24 +96,62 @@ class WallpaperScreensTest {
     fun wallpaperNotConfirmed_changesNothing() {
         val robot = robot(empty, visible = emptySet())
         robot.system.userConfirms = false
-        robot.click(R.string.tab_library)
-        robot.clickMedia("Peaks")
-        robot.click(R.string.set_wallpaper)
-        robot.pickInSheet(R.string.home_screen)
+        robot.openMedia("Peaks")
         assertTrue("confirm" in robot.system.calls)
         assertEquals(empty.wallpapers, robot.state.wallpapers)
-        robot.node(hasText(robot.string(R.string.home_screen_updated))).assertDoesNotExist()
+        robot.node(hasText(robot.string(R.string.both_screens_updated))).assertDoesNotExist()
     }
 
     @Test
-    fun screenPickedInThePageOfAndroid_isTheOneUpdated() {
+    fun screenPickedInThePageOfAndroid_isTheOnlyOneUpdated() {
         val robot = robot(empty, visible = emptySet())
         robot.system.confirmedScreens = setOf(Screen.Home)
-        robot.click(R.string.tab_library)
-        robot.clickMedia("Peaks")
-        robot.click(R.string.set_wallpaper)
-        robot.click(R.string.both_screens)
+        robot.openMedia("Peaks")
+        assertEquals(listOf("Peaks", null), robot.shownFiles)
         robot.isShown(robot.string(R.string.home_screen_updated))
+    }
+
+    @Test
+    fun screenThatShowsTheApp_isUpdatedWithoutAndroid() {
+        val robot = robot(visible = setOf(Screen.Home))
+        robot.openMedia("Peaks")
+        robot.node(hasText(robot.string(R.string.both_screens))).assertDoesNotExist()
+        robot.pickInSheet(R.string.home_screen)
+        assertFalse("confirm" in robot.system.calls)
+        assertEquals(listOf("Peaks", "Bokeh"), robot.shownFiles)
+    }
+
+    @Test
+    fun otherScreens_arePickedInThePageOfAndroid() {
+        val picks = mapOf(
+            setOf(Screen.Home) to listOf("Peaks", "Bokeh"),
+            setOf(Screen.Lock) to listOf("Dunes", "Peaks"),
+            Screen.entries.toSet() to listOf("Peaks", null)
+        )
+        val robot = robot(visible = setOf(Screen.Home))
+        picks.forEach { (picked, files) ->
+            robot.system.confirmedScreens = picked
+            robot.system.presence.value = Presence(setOf(Screen.Home))
+            robot.change { shown }
+            robot.openMedia("Peaks")
+            robot.click(robot.string(R.string.other_screens))
+            assertEquals("$picked", files, robot.shownFiles)
+            assertEquals(picked.size > 1, robot.state.isSame)
+            // The message covers the button for a moment.
+            rule.mainClock.advanceTimeBy(10_000)
+        }
+    }
+
+    @Test
+    fun lockScreenOfAnotherApp_isLeftToAndroid() {
+        val robot = robot(visible = setOf(Screen.Home))
+        robot.system.confirmedScreens = setOf(Screen.Lock)
+        robot.click(R.string.lock_screen)
+        robot.scrollAndClick(robot.string(R.string.change))
+        robot.clickMedia("Waves")
+        robot.click(R.string.set_wallpaper)
+        assertEquals(listOf("Dunes", "Waves"), robot.shownFiles)
+        robot.isShown(robot.string(R.string.lock_screen_updated))
     }
 
     @Test
@@ -191,6 +234,16 @@ class WallpaperScreensTest {
         assertEquals("Dunes", robot.state.wallpaperOn(Screen.Lock)?.mediaId)
         robot.click(R.string.same_wallpaper)
         assertFalse(robot.state.isSame)
+    }
+
+    @Test
+    fun sameWallpaper_isConfirmedWhereTheAppIsNotYet() {
+        val robot = robot(visible = setOf(Screen.Home))
+        robot.system.confirmedScreens = setOf(Screen.Lock)
+        robot.scrollAndClick(robot.string(R.string.same_wallpaper))
+        assertTrue("confirm" in robot.system.calls)
+        assertTrue(robot.state.isSame)
+        assertEquals("Dunes", robot.state.wallpaperOn(Screen.Lock)?.mediaId)
     }
 
     @Test

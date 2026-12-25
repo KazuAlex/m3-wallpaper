@@ -6,6 +6,7 @@
 
 - La página en la que Android pide confirmar un fondo ya no tiene un botón de ajustes, que abría la aplicación por segunda vez.
 - En la vista previa, la fecha, la hora y los iconos de arriba se leen bien sobre cualquier fondo.
+- La aplicación ya no pregunta en qué pantallas poner un fondo cuando Android lo pregunta justo después.
 
 ## 0.1.0 - 2026-12-25
 

@@ -23,8 +23,16 @@ import kotlinx.coroutines.channels.awaitClose
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.callbackFlow
 
-/** Which [screens] show the wallpapers of this app, and what is on the others. */
-data class Presence(val screens: Set<Screen> = emptySet(), val others: Map<Screen, OtherWallpaper> = emptyMap())
+/** Which [screens] show the wallpapers of this app, and what is on the [others]. */
+data class Presence(
+    val screens: Set<Screen> = emptySet(),
+    val others: Map<Screen, OtherWallpaper> = emptyMap(),
+    /** Whether the user picked both screens at once in the page of Android. */
+    val isShared: Boolean = false
+) {
+    /** The screens that the user just picked there, when the app was already on the [old] ones: Android does not say. */
+    fun pickedAfter(old: Set<Screen>) = if (isShared) screens else (screens - old).ifEmpty { screens }
+}
 
 /** A wallpaper set with another app. What the app may know of it depends on the version of Android. */
 class OtherWallpaper(
@@ -44,7 +52,11 @@ private fun Context.canReadPictures() = Build.VERSION.SDK_INT <= Build.VERSION_C
 internal fun Context.readPresence(): Presence {
     val manager = WallpaperManager.getInstance(this)
     val ours = Screen.entries.filter { manager.infoOf(it)?.packageName == packageName }.toSet()
-    return Presence(ours, (Screen.entries - ours).associateWith { readOther(manager, it) })
+    return Presence(
+        screens = ours,
+        others = (Screen.entries - ours).associateWith { readOther(manager, it) },
+        isShared = manager.flagOf(Screen.Lock) == WallpaperManager.FLAG_SYSTEM
+    )
 }
 
 /** The lock screen has no wallpaper of its own when both screens have the same. */

@@ -213,7 +213,8 @@
 
     <!-- Preview -->
     <string name="set_wallpaper">Set wallpaper</string>
-    <string name="confirm_note">Android asks you to confirm the first time.</string>
+    <string name="other_screens">Other screens</string>
+    <string name="other_screens_text">Android asks you which ones.</string>
     <string name="home_screen_updated">Home screen updated</string>
     <string name="lock_screen_updated">Lock screen updated</string>
     <string name="both_screens_updated">Both screens updated</string>

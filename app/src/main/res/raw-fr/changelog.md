@@ -6,6 +6,7 @@
 
 - La page où Android demande de confirmer un fond d'écran n'a plus de bouton de paramètres, qui ouvrait l'app une deuxième fois.
 - Dans l'aperçu, la date, l'heure et les icônes en haut de l'écran restent lisibles sur tous les fonds d'écran.
+- L'app ne demande plus sur quels écrans mettre un fond d'écran quand Android le demande juste après.
 
 ## 0.1.0 - 2026-12-25
 

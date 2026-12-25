@@ -201,7 +201,8 @@
 
     <!-- Preview -->
     <string name="set_wallpaper">Definir papel de parede</string>
-    <string name="confirm_note">O Android pede para confirmar na primeira vez.</string>
+    <string name="other_screens">Outras telas</string>
+    <string name="other_screens_text">O Android pergunta quais.</string>
     <string name="home_screen_updated">Tela inicial atualizada</string>
     <string name="lock_screen_updated">Tela de bloqueio atualizada</string>
     <string name="both_screens_updated">As duas telas foram atualizadas</string>
