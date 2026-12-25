@@ -12,6 +12,7 @@ import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.lifecycleScope
 import io.gitlab.kazualex.m3wallpaper.model.Look
+import io.gitlab.kazualex.m3wallpaper.model.apply
 import io.gitlab.kazualex.m3wallpaper.system.setLauncherIcon
 import io.gitlab.kazualex.m3wallpaper.ui.M3WallpaperApp
 import kotlinx.coroutines.Dispatchers
@@ -39,6 +40,7 @@ class MainActivity : AppCompatActivity() {
 
     override fun onStart() {
         super.onStart()
+        wallpaperApplication.system.refresh()
         wallpaperApplication.scope.launch { wallpaperApplication.system.resumeJob() }
     }
 

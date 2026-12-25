@@ -4,6 +4,7 @@ package io.gitlab.kazualex.m3wallpaper.media
 import android.media.MediaCodecInfo
 import android.media.MediaCodecList
 import android.os.Build
+import androidx.core.graphics.get
 import io.gitlab.kazualex.m3wallpaper.model.Codec
 import io.gitlab.kazualex.m3wallpaper.model.MediaKind
 import io.gitlab.kazualex.m3wallpaper.model.Size

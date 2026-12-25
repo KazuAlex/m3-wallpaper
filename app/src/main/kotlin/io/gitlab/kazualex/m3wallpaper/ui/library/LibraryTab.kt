@@ -44,9 +44,11 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
+import androidx.core.graphics.get
 import io.gitlab.kazualex.m3wallpaper.R
 import io.gitlab.kazualex.m3wallpaper.model.Media
 import io.gitlab.kazualex.m3wallpaper.model.MediaKind
+import io.gitlab.kazualex.m3wallpaper.model.Screen
 import io.gitlab.kazualex.m3wallpaper.model.delete
 import io.gitlab.kazualex.m3wallpaper.model.originalBytes
 import io.gitlab.kazualex.m3wallpaper.model.totalBytes
@@ -83,7 +85,13 @@ fun rememberLibraryState(): LibraryState {
 }
 
 @Composable
-fun LibraryTab(library: List<Media>, state: LibraryState, onOpen: (Media) -> Unit, modifier: Modifier = Modifier) {
+fun LibraryTab(
+    library: List<Media>,
+    state: LibraryState,
+    onOpen: (Media) -> Unit,
+    usedOn: (Media) -> Set<Screen>,
+    modifier: Modifier = Modifier
+) {
     if (library.isEmpty()) {
         EmptyMessage(
             icon = R.drawable.ic_library,
@@ -100,7 +108,8 @@ fun LibraryTab(library: List<Media>, state: LibraryState, onOpen: (Media) -> Uni
             library = state.filtered(library),
             selected = state.selected,
             onClick = { if (state.isSelecting) state.toggle(it.id) else onOpen(it) },
-            onLongClick = { state.toggle(it.id) }
+            onLongClick = { state.toggle(it.id) },
+            usedOn = usedOn
         )
     }
 }

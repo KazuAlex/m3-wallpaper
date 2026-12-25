@@ -181,4 +181,41 @@
     <string name="double_tap_text">On an empty spot of the home screen</string>
     <string name="default_timer">Default timer</string>
     <string name="default_timer_text">For every playlist without its own timer</string>
+
+    <!-- Current wallpapers -->
+    <string name="home_screen">Home screen</string>
+    <string name="lock_screen">Lock screen</string>
+    <string name="both_screens">Home and lock screens</string>
+    <string name="change">Change</string>
+    <string name="adjust">Adjust</string>
+    <string name="playlist">Playlist</string>
+    <string name="same_wallpaper">Same wallpaper on both screens</string>
+    <string name="stop_changing">Stop changing</string>
+    <string name="resume_changing">Resume changing</string>
+    <string name="on_hold">On hold</string>
+    <string name="next_wallpaper">Next wallpaper</string>
+    <string name="previous_wallpaper">Previous wallpaper</string>
+    <string name="next_in_minutes">Next in %1$d min</string>
+    <!-- Hours and minutes -->
+    <string name="next_in_hours">Next in %1$d h %2$02d</string>
+    <string name="set_elsewhere">Set with another app</string>
+    <string name="wallpaper_of_phone">Current wallpaper</string>
+    <string name="only_colors">Android only lets apps know its colors.</string>
+    <string name="show_picture">Show it</string>
+    <string name="in_use">In use. Change your wallpaper first.</string>
+
+    <!-- Preview -->
+    <string name="set_wallpaper">Set wallpaper</string>
+    <string name="confirm_note">Android asks you to confirm the first time.</string>
+    <string name="home_screen_updated">Home screen updated</string>
+    <string name="lock_screen_updated">Lock screen updated</string>
+    <string name="both_screens_updated">Both screens updated</string>
+    <string name="live_wallpapers_unsupported">This phone cannot show live wallpapers.</string>
+    <string name="toggle_tools">Show or hide the controls</string>
+    <string name="reset_adjustments">Reset the adjustments</string>
+    <string name="brightness">Brightness</string>
+    <string name="blur">Blur</string>
+    <string name="none">None</string>
+    <string name="percent">%1$d%%</string>
+    <string name="place_in_list">%1$d of %2$d</string>
 </resources>

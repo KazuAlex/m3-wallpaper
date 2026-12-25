@@ -170,4 +170,40 @@
     <string name="double_tap_text">En un lugar vacío de la pantalla de inicio</string>
     <string name="default_timer">Temporizador predeterminado</string>
     <string name="default_timer_text">Para las listas sin temporizador propio</string>
+
+    <!-- Current wallpapers -->
+    <string name="home_screen">Pantalla de inicio</string>
+    <string name="lock_screen">Bloqueo</string>
+    <string name="both_screens">Inicio y bloqueo</string>
+    <string name="change">Cambiar</string>
+    <string name="adjust">Ajustar</string>
+    <string name="playlist">Lista</string>
+    <string name="same_wallpaper">El mismo fondo en ambas pantallas</string>
+    <string name="stop_changing">Dejar de cambiar</string>
+    <string name="resume_changing">Volver a cambiar</string>
+    <string name="on_hold">En pausa</string>
+    <string name="next_wallpaper">Fondo siguiente</string>
+    <string name="previous_wallpaper">Fondo anterior</string>
+    <string name="next_in_minutes">El siguiente en %1$d min</string>
+    <string name="next_in_hours">El siguiente en %1$d h %2$02d</string>
+    <string name="set_elsewhere">Puesto con otra aplicación</string>
+    <string name="wallpaper_of_phone">Fondo actual</string>
+    <string name="only_colors">Android solo deja que las aplicaciones conozcan sus colores.</string>
+    <string name="show_picture">Mostrarlo</string>
+    <string name="in_use">En uso. Cambia primero tu fondo.</string>
+
+    <!-- Preview -->
+    <string name="set_wallpaper">Poner de fondo</string>
+    <string name="confirm_note">Android te pide que confirmes la primera vez.</string>
+    <string name="home_screen_updated">Pantalla de inicio actualizada</string>
+    <string name="lock_screen_updated">Pantalla de bloqueo actualizada</string>
+    <string name="both_screens_updated">Ambas pantallas actualizadas</string>
+    <string name="live_wallpapers_unsupported">Este teléfono no puede mostrar fondos animados.</string>
+    <string name="toggle_tools">Mostrar u ocultar los controles</string>
+    <string name="reset_adjustments">Restablecer los ajustes</string>
+    <string name="brightness">Brillo</string>
+    <string name="blur">Desenfoque</string>
+    <string name="none">Ninguno</string>
+    <string name="percent">%1$d %%</string>
+    <string name="place_in_list">%1$d de %2$d</string>
 </resources>

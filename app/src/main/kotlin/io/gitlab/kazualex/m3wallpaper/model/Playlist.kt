@@ -42,6 +42,6 @@ fun AppState.addToPlaylist(id: String, media: Collection<String>) =
     changePlaylist(id) { copy(items = (items + media).distinct()) }
 
 fun AppState.removeFromPlaylist(id: String, media: Collection<String>) =
-    changePlaylist(id) { copy(items = items - media.toSet()) }
+    changePlaylist(id) { copy(items = items - media.toSet()) }.repairWallpapers()
 
-fun AppState.deletePlaylist(id: String) = copy(playlists = playlists.filter { it.id != id })
+fun AppState.deletePlaylist(id: String) = copy(playlists = playlists.filter { it.id != id }).repairWallpapers()

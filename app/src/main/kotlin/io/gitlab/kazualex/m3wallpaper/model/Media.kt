@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 package io.gitlab.kazualex.m3wallpaper.model
 
+import androidx.core.graphics.get
 import kotlinx.coroutines.flow.map
 import kotlinx.serialization.Serializable
 
@@ -61,7 +62,7 @@ val List<Media>.originalBytes get() = sumOf { it.original.bytes }
 fun AppState.delete(ids: Set<String>) = copy(
     library = library.filter { it.id !in ids },
     playlists = playlists.map { it.copy(items = it.items - ids) }
-)
+).repairWallpapers()
 
 /** Puts back the files and playlists deleted since [before], without losing what was added in the meantime. */
 fun AppState.undelete(before: AppState): AppState {

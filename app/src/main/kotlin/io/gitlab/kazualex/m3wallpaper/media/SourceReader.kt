@@ -9,6 +9,7 @@ import android.media.MediaMetadataRetriever
 import android.net.Uri
 import android.provider.OpenableColumns
 import androidx.compose.runtime.key
+import androidx.core.graphics.get
 import androidx.exifinterface.media.ExifInterface
 import androidx.media3.common.MimeTypes
 import io.gitlab.kazualex.m3wallpaper.model.Codec
@@ -16,6 +17,7 @@ import io.gitlab.kazualex.m3wallpaper.model.FileInfo
 import io.gitlab.kazualex.m3wallpaper.model.MediaKind
 import io.gitlab.kazualex.m3wallpaper.model.Original
 import io.gitlab.kazualex.m3wallpaper.model.Size
+import io.gitlab.kazualex.m3wallpaper.model.apply
 import io.gitlab.kazualex.m3wallpaper.model.start
 import java.io.FileNotFoundException
 import java.io.IOException

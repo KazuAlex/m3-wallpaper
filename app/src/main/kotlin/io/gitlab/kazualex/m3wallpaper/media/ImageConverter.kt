@@ -16,12 +16,14 @@ import android.graphics.Rect
 import android.net.Uri
 import android.os.Build
 import androidx.core.graphics.createBitmap
+import androidx.core.graphics.get
 import androidx.core.graphics.scale
 import androidx.exifinterface.media.ExifInterface
 import androidx.heifwriter.AvifWriter
 import io.gitlab.kazualex.m3wallpaper.model.Codec
 import io.gitlab.kazualex.m3wallpaper.model.Quality
 import io.gitlab.kazualex.m3wallpaper.model.Size
+import io.gitlab.kazualex.m3wallpaper.model.apply
 import io.gitlab.kazualex.m3wallpaper.model.imageQuality
 import io.gitlab.kazualex.m3wallpaper.model.start
 import java.io.File

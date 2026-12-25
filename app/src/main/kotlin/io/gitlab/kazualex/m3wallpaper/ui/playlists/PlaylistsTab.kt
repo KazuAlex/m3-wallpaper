@@ -26,10 +26,12 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.onClick
 import androidx.compose.ui.unit.dp
 import io.gitlab.kazualex.m3wallpaper.R
 import io.gitlab.kazualex.m3wallpaper.data.StateChange
@@ -38,12 +40,20 @@ import io.gitlab.kazualex.m3wallpaper.model.Media
 import io.gitlab.kazualex.m3wallpaper.model.Playlist
 import io.gitlab.kazualex.m3wallpaper.model.mediaOf
 import io.gitlab.kazualex.m3wallpaper.model.rhythmOf
+import io.gitlab.kazualex.m3wallpaper.model.screensOfPlaylist
+import io.gitlab.kazualex.m3wallpaper.system.visibleScreens
 import io.gitlab.kazualex.m3wallpaper.ui.components.EmptyMessage
 import io.gitlab.kazualex.m3wallpaper.ui.components.MediaPicture
+import io.gitlab.kazualex.m3wallpaper.ui.library.UsedBadge
 import io.gitlab.kazualex.m3wallpaper.ui.text
 
 @Composable
-fun PlaylistsTab(state: AppState, onOpen: (String) -> Unit, modifier: Modifier = Modifier) {
+fun PlaylistsTab(
+    state: AppState,
+    onOpen: (String) -> Unit,
+    modifier: Modifier = Modifier,
+    header: (@Composable () -> Unit)? = null
+) {
     if (state.playlists.isEmpty()) {
         EmptyMessage(
             icon = R.drawable.ic_playlists,
@@ -58,6 +68,7 @@ fun PlaylistsTab(state: AppState, onOpen: (String) -> Unit, modifier: Modifier =
         contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 4.dp, bottom = 112.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
+        if (header != null) item { header() }
         items(state.playlists, key = { it.id }) { playlist ->
             PlaylistCard(playlist, state, onClick = { onOpen(playlist.id) }, modifier = Modifier.animateItem())
         }
@@ -76,13 +87,22 @@ private fun PlaylistCard(playlist: Playlist, state: AppState, onClick: () -> Uni
     ) {
         Column {
             PlaylistCover(state.mediaOf(playlist), Modifier.height(120.dp))
-            Column(Modifier.padding(start = 20.dp, end = 20.dp, top = 12.dp, bottom = 16.dp)) {
-                Text(playlist.name, style = MaterialTheme.typography.titleMedium)
-                Text(
-                    text = "$count, $rhythm",
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
+            Row(
+                modifier = Modifier.padding(start = 20.dp, end = 20.dp, top = 12.dp, bottom = 16.dp),
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Column(Modifier.weight(1f)) {
+                    Text(playlist.name, style = MaterialTheme.typography.titleMedium)
+                    Text(
+                        text = "$count, $rhythm",
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                }
+                state.screensOfPlaylist(playlist.id, visibleScreens()).forEach {
+                    UsedBadge(setOf(it), Modifier.size(32.dp))
+                }
             }
         }
     }

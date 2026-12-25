@@ -3,6 +3,7 @@ package io.gitlab.kazualex.m3wallpaper.model
 
 import androidx.compose.foundation.lazy.items
 import androidx.compose.ui.semantics.getOrNull
+import androidx.core.graphics.get
 import kotlinx.coroutines.flow.map
 import kotlinx.serialization.Serializable
 

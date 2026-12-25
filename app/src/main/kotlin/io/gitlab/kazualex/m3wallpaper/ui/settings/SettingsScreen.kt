@@ -39,6 +39,7 @@ import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.onClick
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
@@ -51,6 +52,7 @@ import io.gitlab.kazualex.m3wallpaper.model.Look
 import io.gitlab.kazualex.m3wallpaper.model.Rhythm
 import io.gitlab.kazualex.m3wallpaper.model.ThemeColor
 import io.gitlab.kazualex.m3wallpaper.model.appLanguage
+import io.gitlab.kazualex.m3wallpaper.model.setRhythm
 import io.gitlab.kazualex.m3wallpaper.ui.Page
 import io.gitlab.kazualex.m3wallpaper.ui.components.GroupTitle
 import io.gitlab.kazualex.m3wallpaper.ui.components.Logo
@@ -98,7 +100,10 @@ fun SettingsScreen(
         }
         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
             GroupTitle(stringResource(R.string.tab_playlists))
-            DefaultTimerRow(state.rhythm, onChange = { onChange { copy(rhythm = it) } })
+            DefaultTimerRow(
+                rhythm = state.rhythm,
+                onChange = { onChange { setRhythm(null, it, System.currentTimeMillis()) } }
+            )
         }
         LanguageRow()
         AboutRow(onOpen = { onOpen(Page.About) })

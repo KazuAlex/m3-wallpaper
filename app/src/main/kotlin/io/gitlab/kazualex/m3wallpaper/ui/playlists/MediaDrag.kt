@@ -34,7 +34,9 @@ import androidx.compose.ui.semantics.customActions
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.zIndex
+import androidx.core.graphics.get
 import io.gitlab.kazualex.m3wallpaper.R
+import io.gitlab.kazualex.m3wallpaper.model.apply
 import io.gitlab.kazualex.m3wallpaper.model.start
 import kotlinx.coroutines.flow.first
 

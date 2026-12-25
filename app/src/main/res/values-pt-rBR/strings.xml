@@ -170,4 +170,40 @@
     <string name="double_tap_text">Em um espaço vazio da tela inicial</string>
     <string name="default_timer">Timer padrão</string>
     <string name="default_timer_text">Para as playlists sem timer próprio</string>
+
+    <!-- Current wallpapers -->
+    <string name="home_screen">Tela inicial</string>
+    <string name="lock_screen">Tela de bloqueio</string>
+    <string name="both_screens">Inicial e de bloqueio</string>
+    <string name="change">Alterar</string>
+    <string name="adjust">Ajustar</string>
+    <string name="playlist">Playlist</string>
+    <string name="same_wallpaper">Mesmo papel de parede nas duas telas</string>
+    <string name="stop_changing">Parar de trocar</string>
+    <string name="resume_changing">Voltar a trocar</string>
+    <string name="on_hold">Em pausa</string>
+    <string name="next_wallpaper">Próximo papel de parede</string>
+    <string name="previous_wallpaper">Papel de parede anterior</string>
+    <string name="next_in_minutes">Próximo em %1$d min</string>
+    <string name="next_in_hours">Próximo em %1$d h %2$02d</string>
+    <string name="set_elsewhere">Definido com outro app</string>
+    <string name="wallpaper_of_phone">Papel de parede atual</string>
+    <string name="only_colors">O Android só deixa os apps conhecerem as cores dele.</string>
+    <string name="show_picture">Mostrar</string>
+    <string name="in_use">Em uso. Troque o papel de parede primeiro.</string>
+
+    <!-- Preview -->
+    <string name="set_wallpaper">Definir papel de parede</string>
+    <string name="confirm_note">O Android pede para confirmar na primeira vez.</string>
+    <string name="home_screen_updated">Tela inicial atualizada</string>
+    <string name="lock_screen_updated">Tela de bloqueio atualizada</string>
+    <string name="both_screens_updated">As duas telas foram atualizadas</string>
+    <string name="live_wallpapers_unsupported">Este celular não consegue mostrar papéis de parede animados.</string>
+    <string name="toggle_tools">Mostrar ou ocultar os controles</string>
+    <string name="reset_adjustments">Redefinir os ajustes</string>
+    <string name="brightness">Brilho</string>
+    <string name="blur">Desfoque</string>
+    <string name="none">Nenhum</string>
+    <string name="percent">%1$d%%</string>
+    <string name="place_in_list">%1$d de %2$d</string>
 </resources>

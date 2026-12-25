@@ -170,4 +170,40 @@
     <string name="double_tap_text">Sur une zone vide de l\'écran d\'accueil</string>
     <string name="default_timer">Minuterie par défaut</string>
     <string name="default_timer_text">Pour les playlists sans minuterie propre</string>
+
+    <!-- Current wallpapers -->
+    <string name="home_screen">Écran d\'accueil</string>
+    <string name="lock_screen">Verrouillage</string>
+    <string name="both_screens">Accueil et verrouillage</string>
+    <string name="change">Changer</string>
+    <string name="adjust">Ajuster</string>
+    <string name="playlist">Playlist</string>
+    <string name="same_wallpaper">Même fond d\'écran partout</string>
+    <string name="stop_changing">Suspendre le défilement</string>
+    <string name="resume_changing">Reprendre le défilement</string>
+    <string name="on_hold">En pause</string>
+    <string name="next_wallpaper">Fond d\'écran suivant</string>
+    <string name="previous_wallpaper">Fond d\'écran précédent</string>
+    <string name="next_in_minutes">Suivant dans %1$d min</string>
+    <string name="next_in_hours">Suivant dans %1$d h %2$02d</string>
+    <string name="set_elsewhere">Défini avec une autre application</string>
+    <string name="wallpaper_of_phone">Fond d\'écran actuel</string>
+    <string name="only_colors">Android ne laisse les applications voir que ses couleurs.</string>
+    <string name="show_picture">L\'afficher</string>
+    <string name="in_use">En cours d\'utilisation. Changez d\'abord de fond d\'écran.</string>
+
+    <!-- Preview -->
+    <string name="set_wallpaper">Définir comme fond d\'écran</string>
+    <string name="confirm_note">Android vous demande de confirmer la première fois.</string>
+    <string name="home_screen_updated">Écran d\'accueil mis à jour</string>
+    <string name="lock_screen_updated">Écran de verrouillage mis à jour</string>
+    <string name="both_screens_updated">Les deux écrans sont à jour</string>
+    <string name="live_wallpapers_unsupported">Ce téléphone ne peut pas afficher de fonds d\'écran animés.</string>
+    <string name="toggle_tools">Afficher ou masquer les commandes</string>
+    <string name="reset_adjustments">Réinitialiser les réglages</string>
+    <string name="brightness">Luminosité</string>
+    <string name="blur">Flou</string>
+    <string name="none">Aucun</string>
+    <string name="percent">%1$d\u00a0%%</string>
+    <string name="place_in_list">%1$d sur %2$d</string>
 </resources>

@@ -29,9 +29,13 @@ import androidx.compose.ui.unit.dp
 import io.gitlab.kazualex.m3wallpaper.R
 import io.gitlab.kazualex.m3wallpaper.data.StateChange
 import io.gitlab.kazualex.m3wallpaper.model.AppState
+import io.gitlab.kazualex.m3wallpaper.model.Screen
 import io.gitlab.kazualex.m3wallpaper.model.delete
+import io.gitlab.kazualex.m3wallpaper.model.needs
+import io.gitlab.kazualex.m3wallpaper.model.screensOfMedia
 import io.gitlab.kazualex.m3wallpaper.model.undelete
 import io.gitlab.kazualex.m3wallpaper.system.LocalWallpaperSystem
+import io.gitlab.kazualex.m3wallpaper.system.visibleScreens
 import io.gitlab.kazualex.m3wallpaper.ui.components.AnimatedPages
 import io.gitlab.kazualex.m3wallpaper.ui.components.LocalMessages
 import io.gitlab.kazualex.m3wallpaper.ui.components.MessageHost
@@ -44,6 +48,7 @@ import io.gitlab.kazualex.m3wallpaper.ui.library.rememberLibraryState
 import io.gitlab.kazualex.m3wallpaper.ui.playlists.AddToPlaylistSheet
 import io.gitlab.kazualex.m3wallpaper.ui.playlists.NewPlaylistButton
 import io.gitlab.kazualex.m3wallpaper.ui.playlists.PlaylistsTab
+import io.gitlab.kazualex.m3wallpaper.ui.wallpaper.CurrentTab
 
 /** The three tabs. */
 @OptIn(ExperimentalMaterial3Api::class)
@@ -53,6 +58,8 @@ fun HomeScreen(
     onChange: (StateChange) -> Unit,
     currentTab: Tab,
     onSelectTab: (Tab) -> Unit,
+    target: Screen,
+    onTarget: (Screen) -> Unit,
     onOpen: (Page) -> Unit,
     modifier: Modifier = Modifier
 ) {
@@ -117,11 +124,26 @@ fun HomeScreen(
         },
         snackbarHost = { MessageHost() }
     ) { innerPadding ->
+        val visible = visibleScreens()
         AnimatedPages(currentTab, ::slideBetween, Modifier.padding(innerPadding)) { tab ->
             when (tab) {
-                Tab.Library -> LibraryTab(state.library, library, onOpen = {})
+                Tab.Current -> CurrentTab(
+                    state = state,
+                    target = target,
+                    onTarget = onTarget,
+                    onChange = onChange,
+                    onOpen = onOpen,
+                    onPick = { if (state.library.isEmpty()) onSelectTab(Tab.Library) else onOpen(Page.Pick(target)) }
+                )
+
+                Tab.Library -> LibraryTab(
+                    library = state.library,
+                    state = library,
+                    onOpen = { onOpen(Page.Preview(it.id)) },
+                    usedOn = { state.screensOfMedia(it.id, visible) }
+                )
+
                 Tab.Playlists -> PlaylistsTab(state, onOpen = { onOpen(Page.PlaylistContent(it)) })
-                else -> TabPlaceholder(tab)
             }
         }
     }
@@ -133,11 +155,17 @@ private fun rememberDeletion(state: AppState, library: LibraryState, onChange: (
     val messages = LocalMessages.current
     val system = LocalWallpaperSystem.current
     val ids = library.selected.orEmpty()
+    val visible = visibleScreens()
+    val inUse = stringResource(R.string.in_use)
     val deleted = pluralStringResource(R.plurals.items_deleted, ids.size, ids.size)
     return {
-        onChange { delete(ids) }
-        library.selected = null
-        messages.show(deleted, onGone = system::forgetDeletedFiles, onUndo = { onChange { undelete(state) } })
+        if (state.needs(ids, visible)) {
+            messages.show(inUse)
+        } else {
+            onChange { delete(ids) }
+            library.selected = null
+            messages.show(deleted, onGone = system::forgetDeletedFiles, onUndo = { onChange { undelete(state) } })
+        }
     }
 }
 

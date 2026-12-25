@@ -170,4 +170,40 @@
     <string name="double_tap_text">Num espaço vazio do ecrã principal</string>
     <string name="default_timer">Temporizador predefinido</string>
     <string name="default_timer_text">Para as playlists sem temporizador próprio</string>
+
+    <!-- Current wallpapers -->
+    <string name="home_screen">Ecrã principal</string>
+    <string name="lock_screen">Ecrã de bloqueio</string>
+    <string name="both_screens">Principal e de bloqueio</string>
+    <string name="change">Alterar</string>
+    <string name="adjust">Ajustar</string>
+    <string name="playlist">Playlist</string>
+    <string name="same_wallpaper">Mesma imagem nos dois ecrãs</string>
+    <string name="stop_changing">Parar de mudar</string>
+    <string name="resume_changing">Voltar a mudar</string>
+    <string name="on_hold">Em pausa</string>
+    <string name="next_wallpaper">Imagem de fundo seguinte</string>
+    <string name="previous_wallpaper">Imagem de fundo anterior</string>
+    <string name="next_in_minutes">Seguinte em %1$d min</string>
+    <string name="next_in_hours">Seguinte em %1$d h %2$02d</string>
+    <string name="set_elsewhere">Definida com outra aplicação</string>
+    <string name="wallpaper_of_phone">Imagem de fundo atual</string>
+    <string name="only_colors">O Android só deixa as aplicações conhecerem as cores dela.</string>
+    <string name="show_picture">Mostrar</string>
+    <string name="in_use">Em utilização. Mude primeiro a imagem de fundo.</string>
+
+    <!-- Preview -->
+    <string name="set_wallpaper">Definir imagem de fundo</string>
+    <string name="confirm_note">O Android pede para confirmar da primeira vez.</string>
+    <string name="home_screen_updated">Ecrã principal atualizado</string>
+    <string name="lock_screen_updated">Ecrã de bloqueio atualizado</string>
+    <string name="both_screens_updated">Os dois ecrãs foram atualizados</string>
+    <string name="live_wallpapers_unsupported">Este telemóvel não consegue mostrar imagens de fundo animadas.</string>
+    <string name="toggle_tools">Mostrar ou ocultar os controlos</string>
+    <string name="reset_adjustments">Repor os ajustes</string>
+    <string name="brightness">Brilho</string>
+    <string name="blur">Desfocagem</string>
+    <string name="none">Nenhuma</string>
+    <string name="percent">%1$d%%</string>
+    <string name="place_in_list">%1$d de %2$d</string>
 </resources>

@@ -170,4 +170,40 @@
     <string name="double_tap_text">Auf eine freie Stelle des Startbildschirms</string>
     <string name="default_timer">Standard-Timer</string>
     <string name="default_timer_text">Für alle Playlists ohne eigenen Timer</string>
+
+    <!-- Current wallpapers -->
+    <string name="home_screen">Startbildschirm</string>
+    <string name="lock_screen">Sperrbildschirm</string>
+    <string name="both_screens">Start- und Sperrbildschirm</string>
+    <string name="change">Ändern</string>
+    <string name="adjust">Anpassen</string>
+    <string name="playlist">Playlist</string>
+    <string name="same_wallpaper">Gleiches Bild auf beiden Bildschirmen</string>
+    <string name="stop_changing">Wechsel anhalten</string>
+    <string name="resume_changing">Wechsel fortsetzen</string>
+    <string name="on_hold">Angehalten</string>
+    <string name="next_wallpaper">Nächstes Hintergrundbild</string>
+    <string name="previous_wallpaper">Vorheriges Hintergrundbild</string>
+    <string name="next_in_minutes">Nächstes in %1$d Min.</string>
+    <string name="next_in_hours">Nächstes in %1$d Std. %2$02d</string>
+    <string name="set_elsewhere">Mit einer anderen App eingestellt</string>
+    <string name="wallpaper_of_phone">Aktuelles Hintergrundbild</string>
+    <string name="only_colors">Android verrät Apps nur seine Farben.</string>
+    <string name="show_picture">Anzeigen</string>
+    <string name="in_use">Wird verwendet. Ändere zuerst dein Hintergrundbild.</string>
+
+    <!-- Preview -->
+    <string name="set_wallpaper">Als Hintergrundbild festlegen</string>
+    <string name="confirm_note">Beim ersten Mal bittet Android um Bestätigung.</string>
+    <string name="home_screen_updated">Startbildschirm aktualisiert</string>
+    <string name="lock_screen_updated">Sperrbildschirm aktualisiert</string>
+    <string name="both_screens_updated">Beide Bildschirme aktualisiert</string>
+    <string name="live_wallpapers_unsupported">Dieses Handy kann keine Live-Hintergründe anzeigen.</string>
+    <string name="toggle_tools">Bedienelemente ein- oder ausblenden</string>
+    <string name="reset_adjustments">Anpassungen zurücksetzen</string>
+    <string name="brightness">Helligkeit</string>
+    <string name="blur">Unschärfe</string>
+    <string name="none">Keine</string>
+    <string name="percent">%1$d %%</string>
+    <string name="place_in_list">%1$d von %2$d</string>
 </resources>

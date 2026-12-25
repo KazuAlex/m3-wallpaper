@@ -1,0 +1,192 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+package io.gitlab.kazualex.m3wallpaper.ui.wallpaper
+
+import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.test.SemanticsMatcher
+import androidx.compose.ui.test.hasClickAction
+import androidx.compose.ui.test.hasContentDescription
+import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.junit4.v2.createComposeRule
+import androidx.compose.ui.test.longClick
+import androidx.compose.ui.test.onLast
+import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performSemanticsAction
+import androidx.compose.ui.test.performTouchInput
+import androidx.test.ext.junit.runners.AndroidJUnit4
+import io.gitlab.kazualex.m3wallpaper.R
+import io.gitlab.kazualex.m3wallpaper.media.blur
+import io.gitlab.kazualex.m3wallpaper.model.Adjustment
+import io.gitlab.kazualex.m3wallpaper.model.AppState
+import io.gitlab.kazualex.m3wallpaper.model.Playlist
+import io.gitlab.kazualex.m3wallpaper.model.Screen
+import io.gitlab.kazualex.m3wallpaper.model.Wallpaper
+import io.gitlab.kazualex.m3wallpaper.model.apply
+import io.gitlab.kazualex.m3wallpaper.model.delete
+import io.gitlab.kazualex.m3wallpaper.model.testMedia
+import io.gitlab.kazualex.m3wallpaper.model.wallpaperOn
+import io.gitlab.kazualex.m3wallpaper.system.OtherWallpaper
+import io.gitlab.kazualex.m3wallpaper.system.Presence
+import io.gitlab.kazualex.m3wallpaper.ui.AppRobot
+import kotlinx.coroutines.cancel
+import kotlinx.coroutines.flow.map
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+
+@RunWith(AndroidJUnit4::class)
+class WallpaperScreensTest {
+    @get:Rule
+    val rule = createComposeRule()
+
+    private val library = listOf("Dunes", "Peaks", "Waves", "Bokeh").map { testMedia(it) }
+    private val evening = Playlist("evening", "Evening", listOf("Dunes", "Peaks", "Waves"))
+    private val empty = AppState(library = library, playlists = listOf(evening))
+    private val shown = empty
+        .apply(Wallpaper("Dunes", "evening", changedAt = System.currentTimeMillis()), Screen.Home)
+        .apply(Wallpaper("Bokeh"), Screen.Lock)
+
+    private fun robot(state: AppState = shown, visible: Set<Screen> = Screen.entries.toSet()) =
+        AppRobot(rule, state).apply {
+            system.presence.value = Presence(visible)
+            rule.mainClock.advanceTimeBy(1_000)
+        }
+
+    private fun AppRobot.isShown(text: String) = node(hasText(text, substring = true)).assertExists()
+
+    /** The preview behind the sheet has buttons with the same names. */
+    private fun AppRobot.pickInSheet(id: Int) {
+        rule.onAllNodes((hasText(string(id)) or hasContentDescription(string(id))) and hasClickAction()).onLast()
+            .performClick()
+        rule.mainClock.advanceTimeBy(1_000)
+    }
+
+    @Test
+    fun firstWallpaper_waitsForTheUserToConfirm() {
+        val robot = robot(empty, visible = emptySet())
+        robot.click(R.string.tab_library)
+        robot.clickMedia("Peaks")
+        robot.click(R.string.set_wallpaper)
+        robot.click(R.string.both_screens)
+        assertTrue("confirm" in robot.system.calls)
+        assertTrue(robot.state.isSame)
+        assertEquals("Peaks", robot.state.wallpaperOn(Screen.Lock)?.mediaId)
+        robot.isShown(robot.string(R.string.both_screens_updated))
+        robot.isShown("Peaks")
+    }
+
+    @Test
+    fun wallpaperNotConfirmed_changesNothing() {
+        val robot = robot(empty, visible = emptySet())
+        robot.system.userConfirms = false
+        robot.click(R.string.tab_library)
+        robot.clickMedia("Peaks")
+        robot.click(R.string.set_wallpaper)
+        robot.pickInSheet(R.string.home_screen)
+        assertTrue("confirm" in robot.system.calls)
+        assertEquals(empty, robot.state)
+        robot.node(hasText(robot.string(R.string.home_screen_updated))).assertDoesNotExist()
+    }
+
+    @Test
+    fun screenPickedInThePageOfAndroid_isTheOneUpdated() {
+        val robot = robot(empty, visible = emptySet())
+        robot.system.confirmedScreens = setOf(Screen.Home)
+        robot.click(R.string.tab_library)
+        robot.clickMedia("Peaks")
+        robot.click(R.string.set_wallpaper)
+        robot.click(R.string.both_screens)
+        robot.isShown(robot.string(R.string.home_screen_updated))
+    }
+
+    @Test
+    fun otherWallpaper_isPickedForTheChosenScreen() {
+        val robot = robot()
+        robot.click(R.string.lock_screen)
+        robot.isShown("Bokeh")
+        robot.scrollAndClick(robot.string(R.string.change))
+        robot.clickMedia("Waves")
+        robot.click(R.string.set_wallpaper)
+        robot.pickInSheet(R.string.lock_screen)
+        assertFalse("already confirmed", "confirm" in robot.system.calls)
+        assertEquals(
+            listOf("Dunes", "Waves"),
+            Screen.entries.map { robot.state.wallpaperOn(it)?.mediaId }
+        )
+        robot.isShown(robot.string(R.string.lock_screen_updated))
+    }
+
+    @Test
+    fun playlist_goesOnAndStops() {
+        val robot = robot()
+        robot.isShown("Evening")
+        robot.isShown(robot.string(R.string.next_in_minutes, 30))
+        robot.scrollAndClick(robot.string(R.string.next_wallpaper))
+        assertEquals("Peaks", robot.state.wallpaperOn(Screen.Home)?.mediaId)
+        robot.click(R.string.stop_changing)
+        assertTrue(robot.state.wallpaperOn(Screen.Home)!!.isHeld)
+        robot.isShown(robot.string(R.string.on_hold))
+        robot.click(R.string.resume_changing)
+        assertFalse(robot.state.wallpaperOn(Screen.Home)!!.isHeld)
+    }
+
+    @Test
+    fun adjustments_areKeptWithTheWallpaper() {
+        val robot = robot()
+        robot.click(R.string.lock_screen)
+        robot.scrollAndClick(robot.string(R.string.adjust))
+        listOf(R.string.brightness to 60f, R.string.blur to 35f).forEach { (name, value) ->
+            rule.onNode(hasContentDescription(robot.string(name)) and hasProgressBarRangeInfoAction())
+                .performSemanticsAction(SemanticsActions.SetProgress) { setProgress ->
+                    assertTrue(setProgress(value))
+                }
+        }
+        rule.mainClock.advanceTimeBy(1_000)
+        robot.click(R.string.set_wallpaper)
+        robot.pickInSheet(R.string.lock_screen)
+        assertEquals(Adjustment(60, 35), robot.state.wallpaperOn(Screen.Lock)?.adjustment)
+        assertEquals(Adjustment(), robot.state.wallpaperOn(Screen.Home)?.adjustment)
+    }
+
+    @Test
+    fun sameWallpaper_isTheOneOfTheHomeScreen() {
+        val robot = robot()
+        robot.scrollAndClick(robot.string(R.string.same_wallpaper))
+        assertEquals("Dunes", robot.state.wallpaperOn(Screen.Lock)?.mediaId)
+        robot.click(R.string.same_wallpaper)
+        assertFalse(robot.state.isSame)
+    }
+
+    @Test
+    fun wallpaperOfAnotherApp_isNamed() {
+        val robot = robot(visible = setOf(Screen.Home))
+        robot.system.presence.value =
+            Presence(setOf(Screen.Home), mapOf(Screen.Lock to OtherWallpaper("Starry sky", null)))
+        rule.mainClock.advanceTimeBy(1_000)
+        robot.click(R.string.lock_screen)
+        robot.isShown("Starry sky")
+        robot.isShown(robot.string(R.string.set_elsewhere))
+        robot.node(hasText("Bokeh")).assertDoesNotExist()
+    }
+
+    @Test
+    fun usedFilesAndPlaylists_cannotBeDeleted() {
+        val robot = robot()
+        robot.click(R.string.tab_library)
+        robot.media("Bokeh").performTouchInput { longClick() }
+        rule.mainClock.advanceTimeBy(1_000)
+        robot.click(R.string.delete)
+        assertEquals(library, robot.state.library)
+        robot.isShown(robot.string(R.string.in_use))
+
+        robot.click(R.string.cancel)
+        robot.click(R.string.tab_playlists)
+        robot.click("Evening")
+        robot.click(R.string.delete_playlist)
+        assertEquals(listOf(evening), robot.state.playlists)
+    }
+}
+
+private fun hasProgressBarRangeInfoAction() = SemanticsMatcher.keyIsDefined(SemanticsActions.SetProgress)

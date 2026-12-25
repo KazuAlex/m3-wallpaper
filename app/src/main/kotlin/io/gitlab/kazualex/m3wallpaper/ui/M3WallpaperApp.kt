@@ -38,6 +38,8 @@ import io.gitlab.kazualex.m3wallpaper.R
 import io.gitlab.kazualex.m3wallpaper.data.StateChange
 import io.gitlab.kazualex.m3wallpaper.model.AppState
 import io.gitlab.kazualex.m3wallpaper.model.OptimizationJob
+import io.gitlab.kazualex.m3wallpaper.model.Screen
+import io.gitlab.kazualex.m3wallpaper.model.apply
 import io.gitlab.kazualex.m3wallpaper.model.closeFinishedJob
 import io.gitlab.kazualex.m3wallpaper.model.delete
 import io.gitlab.kazualex.m3wallpaper.model.undelete
@@ -64,6 +66,9 @@ import io.gitlab.kazualex.m3wallpaper.ui.settings.LicenseScreen
 import io.gitlab.kazualex.m3wallpaper.ui.settings.SettingsScreen
 import io.gitlab.kazualex.m3wallpaper.ui.splash.SplashScreen
 import io.gitlab.kazualex.m3wallpaper.ui.theme.M3WallpaperTheme
+import io.gitlab.kazualex.m3wallpaper.ui.wallpaper.PickScreen
+import io.gitlab.kazualex.m3wallpaper.ui.wallpaper.PreviewScreen
+import kotlinx.coroutines.flow.first
 
 @Composable
 fun M3WallpaperApp(
@@ -82,12 +87,19 @@ private fun AppPages(state: AppState, onChange: (StateChange) -> Unit, modifier:
     // Saved, so the splash screen does not come back on rotation.
     val navigator = rememberSaveable(saver = Navigator.Saver) { Navigator(listOf(Page.Splash)) }
     var currentTab by rememberSaveable { mutableStateOf(Tab.Current) }
+    var target by rememberSaveable { mutableStateOf(Screen.Home) }
     // Keeps where the pages under the open one are scrolled.
     val savedPages = rememberSaveableStateHolder()
 
     fun openPlaylist(id: String) {
         currentTab = Tab.Playlists
         navigator.replaceAll(Page.Home, Page.PlaylistContent(id))
+    }
+
+    fun showUpdated(screens: Set<Screen>) {
+        if (target !in screens) target = screens.first()
+        currentTab = Tab.Current
+        navigator.replaceAll(Page.Home)
     }
 
     M3WallpaperTheme(state.look, state.color) {
@@ -113,10 +125,16 @@ private fun AppPages(state: AppState, onChange: (StateChange) -> Unit, modifier:
                         onChange = onChange,
                         currentTab = currentTab,
                         onSelectTab = { currentTab = it },
+                        target = target,
+                        onTarget = { target = it },
                         onOpen = navigator::open
                     )
 
                     Page.Optimizing -> OptimizingScreen(state, onChange, ::openPlaylist, navigator::back)
+
+                    is Page.Pick -> PickScreen(page.screen, state, onChange, navigator::open, navigator::back)
+
+                    is Page.Preview -> PreviewScreen(page, state, onChange, ::showUpdated, navigator::back)
 
                     is Page.PlaylistContent -> state.playlist(page.id).orLast()?.let {
                         PlaylistScreen(it, state, onChange, navigator::open, navigator::back)

@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 package io.gitlab.kazualex.m3wallpaper.system
 
+import android.app.WallpaperManager
+import android.content.ComponentName
 import android.content.ContentResolver
 import android.content.Context
 import android.content.Intent
@@ -16,20 +18,26 @@ import io.gitlab.kazualex.m3wallpaper.media.PhoneMediaConverter
 import io.gitlab.kazualex.m3wallpaper.media.SourceReader
 import io.gitlab.kazualex.m3wallpaper.media.phoneCodecs
 import io.gitlab.kazualex.m3wallpaper.media.withoutExtension
+import io.gitlab.kazualex.m3wallpaper.model.Battery
 import io.gitlab.kazualex.m3wallpaper.model.JobItem
 import io.gitlab.kazualex.m3wallpaper.model.Media
 import io.gitlab.kazualex.m3wallpaper.model.OptimizationJob
+import io.gitlab.kazualex.m3wallpaper.model.Screen
 import io.gitlab.kazualex.m3wallpaper.model.Size
 import io.gitlab.kazualex.m3wallpaper.model.delete
 import io.gitlab.kazualex.m3wallpaper.model.outdated
 import io.gitlab.kazualex.m3wallpaper.model.redoJob
 import io.gitlab.kazualex.m3wallpaper.model.start
+import io.gitlab.kazualex.m3wallpaper.render.WallpaperPlayer
 import kotlin.math.max
 import kotlin.math.min
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
@@ -49,6 +57,31 @@ class AndroidWallpaperSystem(
     override val codecs by lazy { phoneCodecs() }
 
     val optimizer by lazy { Optimizer(repository, PhoneMediaConverter(context, files, screen, codecs)) }
+
+    override val presence = MutableStateFlow<Presence?>(null)
+
+    override val battery = context.batteryStates().stateIn(scope, SharingStarted.WhileSubscribed(), Battery())
+
+    /** The one to show in the page where Android asks to confirm. */
+    var previewedScreen = Screen.Home
+        private set
+
+    override fun refresh() {
+        scope.launch { readPresence() }
+    }
+
+    override suspend fun readPresence() =
+        withContext(Dispatchers.IO) { context.readPresence().also { presence.value = it } }
+
+    override fun confirmation(screen: Screen): Intent {
+        previewedScreen = screen
+        return Intent(WallpaperManager.ACTION_CHANGE_LIVE_WALLPAPER).putExtra(
+            WallpaperManager.EXTRA_LIVE_WALLPAPER_COMPONENT,
+            ComponentName(context, LiveWallpaper::class.java)
+        )
+    }
+
+    override fun createPlayer() = WallpaperPlayer(context)
 
     override fun fileOf(media: Media) = files.of(media.file)
 

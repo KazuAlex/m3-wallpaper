@@ -15,6 +15,10 @@ data class AppState(
     val playlists: List<Playlist> = emptyList(),
     /** Of the playlists without their own. */
     val rhythm: Rhythm = Rhythm(),
+    /** What each screen shows. Only the home screen has one when both show the same. */
+    val wallpapers: Map<Screen, Wallpaper> = emptyMap(),
+    val isSame: Boolean = false,
+    val battery: BatteryRules = BatteryRules(),
     val optimization: Optimization = Optimization(),
     val job: OptimizationJob? = null
 ) {

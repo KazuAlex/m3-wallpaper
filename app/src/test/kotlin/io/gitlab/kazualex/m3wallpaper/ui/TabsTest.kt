@@ -3,6 +3,7 @@ package io.gitlab.kazualex.m3wallpaper.ui
 
 import android.content.Context
 import androidx.activity.compose.setContent
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.SemanticsMatcher
@@ -30,7 +31,7 @@ class TabsTest {
     val rule = createComposeRule()
 
     private val context = ApplicationProvider.getApplicationContext<Context>()
-    private val isTab = SemanticsMatcher.keyIsDefined(SemanticsProperties.Selected)
+    private val isTab = SemanticsMatcher.expectValue(SemanticsProperties.Role, Role.Tab)
 
     @Before
     fun showTheAppPastItsLaunchScreen() {

@@ -170,4 +170,40 @@
     <string name="double_tap_text">Su uno spazio vuoto della schermata Home</string>
     <string name="default_timer">Timer predefinito</string>
     <string name="default_timer_text">Per le playlist senza un proprio timer</string>
+
+    <!-- Current wallpapers -->
+    <string name="home_screen">Schermata Home</string>
+    <string name="lock_screen">Schermata di blocco</string>
+    <string name="both_screens">Home e blocco</string>
+    <string name="change">Cambia</string>
+    <string name="adjust">Regola</string>
+    <string name="playlist">Playlist</string>
+    <string name="same_wallpaper">Stesso sfondo su entrambe le schermate</string>
+    <string name="stop_changing">Interrompi il cambio</string>
+    <string name="resume_changing">Riprendi il cambio</string>
+    <string name="on_hold">In pausa</string>
+    <string name="next_wallpaper">Sfondo successivo</string>
+    <string name="previous_wallpaper">Sfondo precedente</string>
+    <string name="next_in_minutes">Il prossimo tra %1$d min</string>
+    <string name="next_in_hours">Il prossimo tra %1$d h %2$02d</string>
+    <string name="set_elsewhere">Impostato con un\'altra app</string>
+    <string name="wallpaper_of_phone">Sfondo attuale</string>
+    <string name="only_colors">Android permette alle app di conoscerne solo i colori.</string>
+    <string name="show_picture">Mostralo</string>
+    <string name="in_use">In uso. Cambia prima lo sfondo.</string>
+
+    <!-- Preview -->
+    <string name="set_wallpaper">Imposta come sfondo</string>
+    <string name="confirm_note">La prima volta Android ti chiede di confermare.</string>
+    <string name="home_screen_updated">Schermata Home aggiornata</string>
+    <string name="lock_screen_updated">Schermata di blocco aggiornata</string>
+    <string name="both_screens_updated">Entrambe le schermate aggiornate</string>
+    <string name="live_wallpapers_unsupported">Questo telefono non può mostrare sfondi animati.</string>
+    <string name="toggle_tools">Mostra o nascondi i comandi</string>
+    <string name="reset_adjustments">Ripristina le regolazioni</string>
+    <string name="brightness">Luminosità</string>
+    <string name="blur">Sfocatura</string>
+    <string name="none">Nessuna</string>
+    <string name="percent">%1$d%%</string>
+    <string name="place_in_list">%1$d di %2$d</string>
 </resources>

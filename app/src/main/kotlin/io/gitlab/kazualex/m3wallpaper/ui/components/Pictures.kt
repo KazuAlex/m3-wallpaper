@@ -24,6 +24,7 @@ import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.semantics.contentDescription
+import androidx.core.graphics.get
 import androidx.core.net.toUri
 import io.gitlab.kazualex.m3wallpaper.model.Media
 import io.gitlab.kazualex.m3wallpaper.system.LocalWallpaperSystem

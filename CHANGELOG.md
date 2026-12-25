@@ -10,3 +10,7 @@
   kept in the lightest format that the phone supports. The original files stay untouched.
 - Playlists: wallpapers shown one after the other, in order or shuffled, with a timer, at every unlock or on double
   tap. The default timer is in the settings.
+- Wallpapers for the home screen, the lock screen or both: images, animated images, videos and playlists, with their
+  brightness and blur, after a preview.
+- A playlist on the screen can be put on hold, or moved to its next wallpaper.
+- The app also shows the wallpapers set with other apps, or only their colors when Android gives nothing more.

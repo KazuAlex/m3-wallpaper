@@ -5,6 +5,8 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.saveable.Saver
 import androidx.compose.runtime.toMutableStateList
 import androidx.compose.ui.semantics.getOrNull
+import androidx.core.graphics.get
+import io.gitlab.kazualex.m3wallpaper.model.Screen
 import io.gitlab.kazualex.m3wallpaper.ui.settings.License
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
@@ -22,6 +24,23 @@ sealed interface Page {
     /** The files being imported, or optimized again. */
     @Serializable
     data object Optimizing : Page
+
+    /** Picks what a screen shows. */
+    @Serializable
+    data class Pick(val screen: Screen) : Page
+
+    /** A file, or the playlist it belongs to, on the whole screen. */
+    @Serializable
+    data class Preview(
+        val mediaId: String,
+        val playlistId: String? = null,
+        /** Which screen to imitate first. */
+        val view: Screen = Screen.Home,
+        val brightness: Int = 100,
+        val blur: Int = 0,
+        /** Whether the user is changing the wallpaper of this screen, and not only looking at a file. */
+        val isForScreen: Boolean = false
+    ) : Page
 
     @Serializable
     data class PlaylistContent(val id: String) : Page

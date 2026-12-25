@@ -13,6 +13,7 @@ import io.gitlab.kazualex.m3wallpaper.model.FileInfo
 import io.gitlab.kazualex.m3wallpaper.model.JobItem
 import io.gitlab.kazualex.m3wallpaper.model.OptimizationJob
 import io.gitlab.kazualex.m3wallpaper.model.Step
+import io.gitlab.kazualex.m3wallpaper.model.apply
 import io.gitlab.kazualex.m3wallpaper.model.changeItem
 import io.gitlab.kazualex.m3wallpaper.model.finishItem
 import io.gitlab.kazualex.m3wallpaper.model.testMedia

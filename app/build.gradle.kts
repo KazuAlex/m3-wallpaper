@@ -88,6 +88,7 @@ dependencies {
     implementation(libs.androidx.heifwriter)
     implementation(libs.androidx.lifecycle.runtime.compose)
     implementation(libs.androidx.media3.effect)
+    implementation(libs.androidx.media3.exoplayer)
     implementation(libs.androidx.media3.transformer)
     implementation(libs.kotlinx.serialization.json)
     debugImplementation(libs.androidx.compose.ui.tooling)

@@ -76,17 +76,26 @@ fun <T> SegmentedChoice(segments: List<Segment<T>>, selected: T, onSelect: (T) -
                     horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    segment.icon?.let { Icon(painterResource(it), null, Modifier.size(20.dp)) }
-                    Text(
-                        text = segment.label,
-                        style = MaterialTheme.typography.labelLarge,
-                        maxLines = 1,
-                        modifier = if (segment.description == segment.label) {
-                            Modifier
-                        } else {
-                            Modifier.clearAndSetSemantics { contentDescription = segment.description }
-                        }
-                    )
+                    segment.icon?.let {
+                        Icon(
+                            painter = painterResource(it),
+                            // Said here when there is no text next to it.
+                            contentDescription = segment.description.takeIf { segment.label.isEmpty() },
+                            modifier = Modifier.size(if (segment.label.isEmpty()) 24.dp else 20.dp)
+                        )
+                    }
+                    if (segment.label.isNotEmpty()) {
+                        Text(
+                            text = segment.label,
+                            style = MaterialTheme.typography.labelLarge,
+                            maxLines = 1,
+                            modifier = if (segment.description == segment.label) {
+                                Modifier
+                            } else {
+                                Modifier.clearAndSetSemantics { contentDescription = segment.description }
+                            }
+                        )
+                    }
                 }
             }
         }

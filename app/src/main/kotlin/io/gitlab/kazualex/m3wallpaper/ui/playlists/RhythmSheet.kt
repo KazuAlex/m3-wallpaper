@@ -21,18 +21,29 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import io.gitlab.kazualex.m3wallpaper.R
+import io.gitlab.kazualex.m3wallpaper.data.StateChange
+import io.gitlab.kazualex.m3wallpaper.model.AppState
+import io.gitlab.kazualex.m3wallpaper.model.Playlist
 import io.gitlab.kazualex.m3wallpaper.model.Rhythm
 import io.gitlab.kazualex.m3wallpaper.model.TIMER_MINUTES
 import io.gitlab.kazualex.m3wallpaper.model.Trigger
+import io.gitlab.kazualex.m3wallpaper.model.rhythmOf
+import io.gitlab.kazualex.m3wallpaper.model.setRhythm
 import io.gitlab.kazualex.m3wallpaper.ui.components.MainButton
 import io.gitlab.kazualex.m3wallpaper.ui.components.Sheet
+import io.gitlab.kazualex.m3wallpaper.ui.components.TitleAndSubtitle
 import io.gitlab.kazualex.m3wallpaper.ui.components.Unfolding
 import io.gitlab.kazualex.m3wallpaper.ui.components.ValueSlider
 import io.gitlab.kazualex.m3wallpaper.ui.components.groupShape
@@ -146,5 +157,50 @@ private fun TimerSlider(minutes: Int, onChange: (Int) -> Unit) {
         text = Rhythm(Trigger.Timer, minutes).text,
         onChange = { onChange(TIMER_MINUTES[it]) },
         modifier = Modifier.padding(start = 20.dp, end = 20.dp, bottom = 8.dp)
+    )
+}
+
+/** Says how a playlist goes on, and opens the choices. */
+@Composable
+fun RhythmButton(
+    playlist: Playlist,
+    state: AppState,
+    onChange: (StateChange) -> Unit,
+    shape: Shape,
+    modifier: Modifier = Modifier,
+    color: Color = MaterialTheme.colorScheme.surfaceContainer
+) {
+    var isOpen by rememberSaveable { mutableStateOf(false) }
+    val rhythm = state.rhythmOf(playlist)
+    Surface(onClick = { isOpen = true }, modifier = modifier, shape = shape, color = color) {
+        Row(
+            modifier = Modifier.fillMaxWidth().heightIn(min = 72.dp).padding(horizontal = 16.dp, vertical = 8.dp),
+            horizontalArrangement = Arrangement.spacedBy(16.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Icon(painterResource(rhythm.trigger.icon), null)
+            TitleAndSubtitle(stringResource(R.string.change_wallpaper), rhythm.text, Modifier.weight(1f))
+            Icon(painterResource(R.drawable.ic_chevron_right), null)
+        }
+    }
+    if (isOpen) PlaylistRhythmSheet(playlist, state, onChange, onDismiss = { isOpen = false })
+}
+
+@Composable
+fun PlaylistRhythmSheet(
+    playlist: Playlist,
+    state: AppState,
+    onChange: (StateChange) -> Unit,
+    onDismiss: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    RhythmSheet(
+        title = stringResource(R.string.change_wallpaper),
+        subtitle = playlist.name,
+        rhythm = playlist.rhythm,
+        onChange = { onChange { setRhythm(playlist.id, it, System.currentTimeMillis()) } },
+        onDismiss = onDismiss,
+        modifier = modifier,
+        default = state.rhythm
     )
 }

@@ -53,19 +53,21 @@ import io.gitlab.kazualex.m3wallpaper.model.deletePlaylist
 import io.gitlab.kazualex.m3wallpaper.model.mediaOf
 import io.gitlab.kazualex.m3wallpaper.model.removeFromPlaylist
 import io.gitlab.kazualex.m3wallpaper.model.rhythmOf
+import io.gitlab.kazualex.m3wallpaper.model.screensOfPlaylist
 import io.gitlab.kazualex.m3wallpaper.model.undelete
+import io.gitlab.kazualex.m3wallpaper.system.visibleScreens
 import io.gitlab.kazualex.m3wallpaper.ui.Page
 import io.gitlab.kazualex.m3wallpaper.ui.components.GroupTitle
 import io.gitlab.kazualex.m3wallpaper.ui.components.LocalMessages
+import io.gitlab.kazualex.m3wallpaper.ui.components.MainButton
 import io.gitlab.kazualex.m3wallpaper.ui.components.MediaPicture
 import io.gitlab.kazualex.m3wallpaper.ui.components.OptionRow
 import io.gitlab.kazualex.m3wallpaper.ui.components.PageFrame
 import io.gitlab.kazualex.m3wallpaper.ui.components.SwitchRow
 import io.gitlab.kazualex.m3wallpaper.ui.components.groupShape
 import io.gitlab.kazualex.m3wallpaper.ui.durationText
-import io.gitlab.kazualex.m3wallpaper.ui.icon
 import io.gitlab.kazualex.m3wallpaper.ui.nameRes
-import io.gitlab.kazualex.m3wallpaper.ui.text
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 
 /** What a playlist contains, and how it goes from a wallpaper to the next. */
@@ -81,6 +83,8 @@ fun PlaylistScreen(
     val messages = LocalMessages.current
     val resources = LocalResources.current
     val list = rememberLazyListState()
+    val visible = visibleScreens()
+    val inUse = stringResource(R.string.in_use)
     val media = state.mediaOf(playlist)
     val drag = rememberMediaDrag(media.map { it.id }, list) { order ->
         // Without losing a file added or removed in the meantime.
@@ -95,9 +99,13 @@ fun PlaylistScreen(
             RenameButton(playlist, onChange)
             IconButton(
                 onClick = {
-                    onChange { deletePlaylist(playlist.id) }
-                    onBack()
-                    messages.show(resources.getString(R.string.playlist_deleted)) { onChange { undelete(state) } }
+                    if (state.screensOfPlaylist(playlist.id, visible).isNotEmpty()) {
+                        messages.show(inUse)
+                    } else {
+                        onChange { deletePlaylist(playlist.id) }
+                        onBack()
+                        messages.show(resources.getString(R.string.playlist_deleted)) { onChange { undelete(state) } }
+                    }
                 }
             ) {
                 Icon(painterResource(R.drawable.ic_delete), stringResource(R.string.delete_playlist))
@@ -116,7 +124,17 @@ fun PlaylistScreen(
                     PlaylistCover(media, Modifier.padding(bottom = 10.dp).height(168.dp).clip(shape).animateItem())
                 }
             }
-            item(key = "rhythm") { RhythmButton(playlist, state, onChange) }
+            if (media.isNotEmpty()) {
+                item(key = "set") {
+                    MainButton(
+                        text = stringResource(R.string.set_wallpaper),
+                        onClick = { onOpen(Page.Preview(media.first().id, playlist.id)) },
+                        modifier = Modifier.padding(bottom = 10.dp),
+                        icon = R.drawable.ic_wallpaper_filled
+                    )
+                }
+            }
+            item(key = "rhythm") { RhythmButton(playlist, state, onChange, groupShape(0, 2)) }
             item(key = "shuffle") {
                 SwitchRow(
                     icon = R.drawable.ic_shuffle,
@@ -146,9 +164,13 @@ fun PlaylistScreen(
                     shape = groupShape(index, media.size),
                     drag = drag,
                     onRemove = {
-                        onChange { removeFromPlaylist(playlist.id, listOf(item.id)) }
-                        messages.show(resources.getString(R.string.media_removed, item.name)) {
-                            onChange { undelete(state) }
+                        if (media.size == 1 && state.screensOfPlaylist(playlist.id, visible).isNotEmpty()) {
+                            messages.show(inUse)
+                        } else {
+                            onChange { removeFromPlaylist(playlist.id, listOf(item.id)) }
+                            messages.show(resources.getString(R.string.media_removed, item.name)) {
+                                onChange { undelete(state) }
+                            }
                         }
                     },
                     modifier = if (drag.dragged == item.id) Modifier else Modifier.animateItem()
@@ -170,31 +192,6 @@ private fun RenameButton(playlist: Playlist, onChange: (StateChange) -> Unit) {
             name = playlist.name,
             onSave = { onChange { changePlaylist(playlist.id) { copy(name = it) } } },
             onDismiss = { isOpen = false }
-        )
-    }
-}
-
-@Composable
-private fun RhythmButton(playlist: Playlist, state: AppState, onChange: (StateChange) -> Unit) {
-    var isOpen by rememberSaveable { mutableStateOf(false) }
-    val rhythm = state.rhythmOf(playlist)
-    val color = MaterialTheme.colorScheme.onSurfaceVariant
-    OptionRow(
-        title = stringResource(R.string.change_wallpaper),
-        subtitle = rhythm.text,
-        shape = groupShape(0, 2),
-        modifier = Modifier.clickable { isOpen = true },
-        start = { Icon(painterResource(rhythm.trigger.icon), null, tint = color) },
-        end = { Icon(painterResource(R.drawable.ic_chevron_right), null, tint = color) }
-    )
-    if (isOpen) {
-        RhythmSheet(
-            title = stringResource(R.string.change_wallpaper),
-            subtitle = playlist.name,
-            rhythm = playlist.rhythm,
-            onChange = { onChange { changePlaylist(playlist.id) { copy(rhythm = it) } } },
-            onDismiss = { isOpen = false },
-            default = state.rhythm
         )
     }
 }

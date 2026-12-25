@@ -34,15 +34,19 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.onClick
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import io.gitlab.kazualex.m3wallpaper.R
 import io.gitlab.kazualex.m3wallpaper.model.Media
 import io.gitlab.kazualex.m3wallpaper.model.MediaKind
+import io.gitlab.kazualex.m3wallpaper.model.Screen
 import io.gitlab.kazualex.m3wallpaper.ui.components.MediaPicture
 import io.gitlab.kazualex.m3wallpaper.ui.durationText
+import io.gitlab.kazualex.m3wallpaper.ui.filledIcon
 import io.gitlab.kazualex.m3wallpaper.ui.nameRes
+import kotlinx.coroutines.flow.first
 
 /** The files, three by three. With [selected], they show which ones are picked. */
 @Composable
@@ -51,7 +55,8 @@ fun MediaGrid(
     selected: Set<String>?,
     onClick: (Media) -> Unit,
     onLongClick: ((Media) -> Unit)?,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    usedOn: (Media) -> Set<Screen> = { emptySet() }
 ) {
     LazyVerticalGrid(
         columns = GridCells.Adaptive(112.dp),
@@ -64,6 +69,7 @@ fun MediaGrid(
             MediaTile(
                 media = media,
                 isSelected = selected?.contains(media.id),
+                usedOn = usedOn(media),
                 onClick = { onClick(media) },
                 onLongClick = onLongClick?.let { { it(media) } },
                 modifier = Modifier.animateItem()
@@ -76,6 +82,7 @@ fun MediaGrid(
 private fun MediaTile(
     media: Media,
     isSelected: Boolean?,
+    usedOn: Set<Screen>,
     onClick: () -> Unit,
     onLongClick: (() -> Unit)?,
     modifier: Modifier = Modifier
@@ -99,6 +106,9 @@ private fun MediaTile(
     ) {
         MediaPicture(media, Modifier.fillMaxSize().padding(inset).clip(RoundedCornerShape(radius)))
         if (media.kind != MediaKind.Image) KindTag(media, Modifier.align(Alignment.BottomStart).padding(8.dp))
+        if (isSelected == null && usedOn.isNotEmpty()) {
+            UsedBadge(usedOn, Modifier.align(Alignment.TopEnd).padding(8.dp).size(28.dp))
+        }
         if (isSelected != null) Tick(isSelected, Modifier.align(Alignment.TopStart).padding(8.dp))
     }
 }
@@ -131,5 +141,15 @@ private fun Tick(isSelected: Boolean, modifier: Modifier = Modifier) {
         contentAlignment = Alignment.Center
     ) {
         if (isSelected) Icon(painterResource(R.drawable.ic_check), null, Modifier.size(18.dp), colors.onPrimary)
+    }
+}
+
+/** Marks what is on the screens of the phone now. */
+@Composable
+fun UsedBadge(screens: Set<Screen>, modifier: Modifier = Modifier) {
+    val icon = if (screens.size > 1) R.drawable.ic_wallpaper_filled else screens.first().filledIcon
+    val description = stringResource(if (screens.size > 1) R.string.both_screens else screens.first().nameRes)
+    Surface(modifier, shape = CircleShape, color = MaterialTheme.colorScheme.primary) {
+        Icon(painterResource(icon), description, Modifier.padding(5.dp))
     }
 }

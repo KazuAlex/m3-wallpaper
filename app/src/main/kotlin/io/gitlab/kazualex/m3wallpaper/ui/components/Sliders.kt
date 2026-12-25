@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 package io.gitlab.kazualex.m3wallpaper.ui.components
 
+import androidx.compose.foundation.systemGestureExclusion
 import androidx.compose.material3.Slider
 import androidx.compose.material3.rememberSliderState
 import androidx.compose.runtime.Composable
@@ -36,7 +37,8 @@ fun ValueSlider(
             slider.value = picked.toFloat()
             if (picked != value) onChange(picked)
         },
-        modifier = modifier.semantics {
+        // From the edge of the screen, the finger moves the slider instead of going back.
+        modifier = modifier.systemGestureExclusion().semantics {
             contentDescription = label
             stateDescription = text
         }

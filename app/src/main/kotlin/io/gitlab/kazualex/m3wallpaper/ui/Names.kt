@@ -6,10 +6,12 @@ import androidx.annotation.StringRes
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
+import androidx.core.graphics.get
 import io.gitlab.kazualex.m3wallpaper.R
 import io.gitlab.kazualex.m3wallpaper.model.Look
 import io.gitlab.kazualex.m3wallpaper.model.MediaKind
 import io.gitlab.kazualex.m3wallpaper.model.Rhythm
+import io.gitlab.kazualex.m3wallpaper.model.Screen
 import io.gitlab.kazualex.m3wallpaper.model.ThemeColor
 import io.gitlab.kazualex.m3wallpaper.model.Trigger
 
@@ -85,3 +87,15 @@ val Trigger.nameRes
         Trigger.Unlock -> R.string.unlock
         Trigger.DoubleTap -> R.string.double_tap
     }
+
+@get:StringRes
+val Screen.nameRes
+    get() = if (this == Screen.Home) R.string.home_screen else R.string.lock_screen
+
+@get:DrawableRes
+val Screen.icon
+    get() = if (this == Screen.Home) R.drawable.ic_home else R.drawable.ic_lock
+
+@get:DrawableRes
+val Screen.filledIcon
+    get() = if (this == Screen.Home) R.drawable.ic_home_filled else R.drawable.ic_lock_filled

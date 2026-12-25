@@ -2,7 +2,10 @@
 package io.gitlab.kazualex.m3wallpaper.ui
 
 import android.content.Context
+import androidx.activity.compose.LocalActivityResultRegistryOwner
 import androidx.activity.compose.setContent
+import androidx.activity.result.ActivityResultRegistryOwner
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -24,9 +27,15 @@ class AppRobot(private val rule: ComposeContentTestRule, initial: AppState = App
     var state by mutableStateOf(initial)
         private set
 
+    private val registryOwner = object : ActivityResultRegistryOwner {
+        override val activityResultRegistry = system.confirmations
+    }
+
     init {
         rule.setContent {
-            M3WallpaperApp(state, onChange = { change -> state = state.change() }, system)
+            CompositionLocalProvider(LocalActivityResultRegistryOwner provides registryOwner) {
+                M3WallpaperApp(state, onChange = { change -> state = state.change() }, system)
+            }
         }
         // Past the launch screen.
         rule.mainClock.advanceTimeBy(2_000)
@@ -44,6 +53,14 @@ class AppRobot(private val rule: ComposeContentTestRule, initial: AppState = App
     fun scrollAndClick(text: String) {
         button(text).performScrollTo()
         click(text)
+    }
+
+    /** The description of a file also has its kind and its size. */
+    fun media(name: String) = rule.onNode(hasContentDescription(name, substring = true) and hasClickAction())
+
+    fun clickMedia(name: String) {
+        media(name).performClick()
+        rule.mainClock.advanceTimeBy(1_000)
     }
 
     fun click(id: Int) = click(string(id))
