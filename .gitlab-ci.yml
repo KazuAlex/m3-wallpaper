@@ -1,0 +1,101 @@
+# Tests run on every push and merge request. The release is started by hand: see "Release" in README.md.
+
+workflow:
+  rules:
+    # The release job creates a tag, on a commit that is already tested.
+    - if: $CI_COMMIT_TAG
+      when: never
+    # Avoids a second pipeline when the branch has a merge request.
+    - if: $CI_COMMIT_BRANCH && $CI_OPEN_MERGE_REQUESTS
+      when: never
+    - when: always
+
+stages: [test, release]
+
+.gradle:
+  image: eclipse-temurin:21-jdk
+  variables:
+    GRADLE_USER_HOME: $CI_PROJECT_DIR/.ci/gradle
+    ANDROID_HOME: $CI_PROJECT_DIR/.ci/android-sdk
+    GRADLE_OPTS: -Dorg.gradle.configuration-cache=false
+  before_script:
+    # Accepts the license of the Android SDK. Gradle then downloads the parts it needs.
+    - mkdir -p "$ANDROID_HOME/licenses" .ci/m2
+    - echo 24333f8a63b6825ea9c5514f83c2829b004d1fee > "$ANDROID_HOME/licenses/android-sdk-license"
+    # Robolectric keeps its Android images there.
+    - ln -sfn "$CI_PROJECT_DIR/.ci/m2" ~/.m2
+  cache:
+    key:
+      files: [gradle/libs.versions.toml, gradle/wrapper/gradle-wrapper.properties]
+    paths:
+      - .ci/gradle/caches/modules-2
+      - .ci/gradle/wrapper
+      - .ci/android-sdk
+      - .ci/m2
+
+test:
+  extends: .gradle
+  stage: test
+  interruptible: true
+  script:
+    - ./gradlew --continue spotlessCheck lintDebug testDebugUnitTest
+  artifacts:
+    when: always
+    expire_in: 1 week
+    paths:
+      - app/build/reports
+    reports:
+      junit: app/build/test-results/testDebugUnitTest/TEST-*.xml
+
+# Raises the version, commits it, then builds, signs and publishes the app with its tag.
+.release:
+  extends: .gradle
+  stage: release
+  # Never two at the same time.
+  resource_group: release
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+      when: manual
+      # So that the pipeline is green without a release.
+      allow_failure: true
+  variables: &release-variables
+    # GitHub refuses to receive a repository without its whole history.
+    GIT_DEPTH: 0
+    GITHUB_REPOSITORY: KazuAlex/m3-wallpaper
+  script:
+    - &install-tools apt-get update -qq && DEBIAN_FRONTEND=noninteractive apt-get install -qq -y git jq > /dev/null
+    - scripts/release.sh "$KIND"
+  cache:
+    policy: pull
+  artifacts:
+    expire_in: 3 months
+    paths: [release]
+
+release-patch:
+  extends: .release
+  variables:
+    KIND: patch
+
+release-minor:
+  extends: .release
+  variables:
+    KIND: minor
+
+release-major:
+  extends: .release
+  variables:
+    KIND: major
+
+# Only useful when a release could not copy itself to GitHub.
+github-release:
+  stage: release
+  image: eclipse-temurin:21-jdk
+  resource_group: release
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+      when: manual
+      allow_failure: true
+  variables: *release-variables
+  script:
+    - *install-tools
+    - scripts/github-release.sh
