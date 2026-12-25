@@ -48,6 +48,7 @@ import io.gitlab.kazualex.m3wallpaper.data.StateChange
 import io.gitlab.kazualex.m3wallpaper.model.AppState
 import io.gitlab.kazualex.m3wallpaper.model.LANGUAGES
 import io.gitlab.kazualex.m3wallpaper.model.Look
+import io.gitlab.kazualex.m3wallpaper.model.Rhythm
 import io.gitlab.kazualex.m3wallpaper.model.ThemeColor
 import io.gitlab.kazualex.m3wallpaper.model.appLanguage
 import io.gitlab.kazualex.m3wallpaper.ui.Page
@@ -60,6 +61,8 @@ import io.gitlab.kazualex.m3wallpaper.ui.components.SubPage
 import io.gitlab.kazualex.m3wallpaper.ui.components.groupShape
 import io.gitlab.kazualex.m3wallpaper.ui.icon
 import io.gitlab.kazualex.m3wallpaper.ui.nameRes
+import io.gitlab.kazualex.m3wallpaper.ui.playlists.RhythmSheet
+import io.gitlab.kazualex.m3wallpaper.ui.text
 import io.gitlab.kazualex.m3wallpaper.ui.theme.M3WallpaperTheme
 import io.gitlab.kazualex.m3wallpaper.ui.theme.seed
 import kotlinx.coroutines.cancel
@@ -92,6 +95,10 @@ fun SettingsScreen(
                 modifier = Modifier.padding(start = 8.dp, end = 8.dp, top = 4.dp, bottom = 12.dp)
             )
             ColorPicker(state.color, onSelect = { onChange { copy(color = it) } })
+        }
+        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            GroupTitle(stringResource(R.string.tab_playlists))
+            DefaultTimerRow(state.rhythm, onChange = { onChange { copy(rhythm = it) } })
         }
         LanguageRow()
         AboutRow(onOpen = { onOpen(Page.About) })
@@ -157,6 +164,27 @@ private fun Swatch(color: ThemeColor, isSelected: Boolean, onClick: () -> Unit, 
             style = MaterialTheme.typography.labelMedium,
             color = MaterialTheme.colorScheme.run { if (isSelected) onSurface else onSurfaceVariant },
             textAlign = TextAlign.Center
+        )
+    }
+}
+
+@Composable
+private fun DefaultTimerRow(rhythm: Rhythm, onChange: (Rhythm) -> Unit) {
+    var isOpen by rememberSaveable { mutableStateOf(false) }
+    OptionRow(
+        icon = rhythm.trigger.icon,
+        title = stringResource(R.string.default_timer),
+        subtitle = rhythm.text,
+        shape = groupShape(0, 1),
+        modifier = Modifier.clickable { isOpen = true }
+    )
+    if (isOpen) {
+        RhythmSheet(
+            title = stringResource(R.string.default_timer),
+            subtitle = stringResource(R.string.default_timer_text),
+            rhythm = rhythm,
+            onChange = { onChange(it ?: rhythm) },
+            onDismiss = { isOpen = false }
         )
     }
 }

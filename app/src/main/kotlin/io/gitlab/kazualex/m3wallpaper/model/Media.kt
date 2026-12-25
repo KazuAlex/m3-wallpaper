@@ -1,7 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 package io.gitlab.kazualex.m3wallpaper.model
 
-import androidx.compose.foundation.Image
 import kotlinx.coroutines.flow.map
 import kotlinx.serialization.Serializable
 
@@ -59,10 +58,20 @@ val List<Media>.totalBytes get() = sumOf { it.bytes }
 val List<Media>.originalBytes get() = sumOf { it.original.bytes }
 
 /** Takes these files out of the library, and out of the playlists. */
-fun AppState.delete(ids: Set<String>) = copy(library = library.filter { it.id !in ids })
+fun AppState.delete(ids: Set<String>) = copy(
+    library = library.filter { it.id !in ids },
+    playlists = playlists.map { it.copy(items = it.items - ids) }
+)
 
-/** Puts back what was deleted since [before], without losing what was added in the meantime. */
+/** Puts back the files and playlists deleted since [before], without losing what was added in the meantime. */
 fun AppState.undelete(before: AppState): AppState {
-    val known = before.library.map { it.id }.toSet()
-    return copy(library = before.library.map { media(it.id) ?: it } + library.filter { it.id !in known })
+    val files = before.library.map { media(it.id) ?: it }
+    val lists = before.playlists.map { old ->
+        val now = playlist(old.id) ?: old
+        now.copy(items = (old.items + now.items).distinct())
+    }
+    return copy(
+        library = files + library.filter { before.media(it.id) == null },
+        playlists = lists + playlists.filter { before.playlist(it.id) == null }
+    )
 }

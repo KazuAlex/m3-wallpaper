@@ -30,6 +30,9 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
@@ -60,6 +63,7 @@ import io.gitlab.kazualex.m3wallpaper.ui.components.PageFrame
 import io.gitlab.kazualex.m3wallpaper.ui.components.groupShape
 import io.gitlab.kazualex.m3wallpaper.ui.fileSize
 import io.gitlab.kazualex.m3wallpaper.ui.icon
+import io.gitlab.kazualex.m3wallpaper.ui.playlists.NewPlaylistDialog
 import kotlin.math.abs
 import kotlinx.coroutines.launch
 
@@ -68,6 +72,7 @@ import kotlinx.coroutines.launch
 fun OptimizingScreen(
     state: AppState,
     onChange: (StateChange) -> Unit,
+    onOpenPlaylist: (String) -> Unit,
     onBack: () -> Unit,
     modifier: Modifier = Modifier
 ) {
@@ -78,13 +83,32 @@ fun OptimizingScreen(
         onBack()
     }
 
+    var isNaming by rememberSaveable { mutableStateOf(false) }
+    if (isNaming) {
+        NewPlaylistDialog(
+            media = job?.done.orEmpty().mapNotNull { it.mediaId },
+            onChange = onChange,
+            onCreate = {
+                onChange { closeFinishedJob() }
+                onOpenPlaylist(it)
+            },
+            onDismiss = { isNaming = false }
+        )
+    }
+
     BackHandler(onBack = ::close)
     PageFrame(
         title = stringResource(if (job?.isRedo == true) R.string.optimization else R.string.import_media),
         onClose = ::close,
         modifier = modifier,
         isTask = true,
-        bottomBar = { ProgressButtons(isOver, onClose = ::close) }
+        bottomBar = {
+            ProgressButtons(
+                isOver = isOver,
+                onCreatePlaylist = { isNaming = true }.takeIf { job?.isRedo == false && job.done.isNotEmpty() },
+                onClose = ::close
+            )
+        }
     ) { innerPadding ->
         LazyColumn(
             modifier = Modifier.fillMaxSize(),
@@ -263,7 +287,7 @@ private val Step.icon
     }
 
 @Composable
-private fun ProgressButtons(isOver: Boolean, onClose: () -> Unit) {
+private fun ProgressButtons(isOver: Boolean, onCreatePlaylist: (() -> Unit)?, onClose: () -> Unit) {
     val context = LocalContext.current
     // Android asks before showing the notification of the files that go on without this page.
     val permission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { onClose() }
@@ -272,6 +296,14 @@ private fun ProgressButtons(isOver: Boolean, onClose: () -> Unit) {
         horizontalArrangement = Arrangement.spacedBy(8.dp)
     ) {
         if (isOver) {
+            if (onCreatePlaylist != null) {
+                MainButton(
+                    text = stringResource(R.string.create_playlist),
+                    onClick = onCreatePlaylist,
+                    modifier = Modifier.weight(1f),
+                    color = MaterialTheme.colorScheme.secondaryContainer
+                )
+            }
             MainButton(stringResource(R.string.done), onClose, Modifier.weight(1f))
         } else {
             MainButton(

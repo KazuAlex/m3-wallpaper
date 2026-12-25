@@ -49,6 +49,7 @@ fun Sheet(
     title: String,
     onDismiss: () -> Unit,
     modifier: Modifier = Modifier,
+    subtitle: String = "",
     content: @Composable ColumnScope.(close: () -> Unit) -> Unit
 ) {
     val scope = rememberCoroutineScope()
@@ -65,8 +66,18 @@ fun Sheet(
             Text(
                 text = title,
                 style = MaterialTheme.typography.headlineSmall,
-                modifier = Modifier.padding(horizontal = 24.dp).padding(bottom = 8.dp)
+                modifier = Modifier.padding(
+                    horizontal = 24.dp
+                ).padding(bottom = if (subtitle.isEmpty()) 16.dp else 4.dp)
             )
+            if (subtitle.isNotEmpty()) {
+                Text(
+                    text = subtitle,
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.padding(horizontal = 24.dp).padding(bottom = 16.dp)
+                )
+            }
             content { scope.launch { sheetState.hide() }.invokeOnCompletion { onDismiss() } }
         }
     }

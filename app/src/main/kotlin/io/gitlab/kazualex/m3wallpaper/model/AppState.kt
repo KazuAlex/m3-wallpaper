@@ -12,10 +12,15 @@ data class AppState(
     val look: Look = Look.System,
     val color: ThemeColor = DEFAULT_COLOR,
     val library: List<Media> = emptyList(),
+    val playlists: List<Playlist> = emptyList(),
+    /** Of the playlists without their own. */
+    val rhythm: Rhythm = Rhythm(),
     val optimization: Optimization = Optimization(),
     val job: OptimizationJob? = null
 ) {
     fun media(id: String) = library.find { it.id == id }
+
+    fun playlist(id: String) = playlists.find { it.id == id }
 }
 
 enum class Look { Light, Dark, System }

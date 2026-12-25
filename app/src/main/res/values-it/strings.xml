@@ -5,6 +5,7 @@
     <string name="back">Indietro</string>
     <string name="cancel">Annulla</string>
     <string name="done">Fine</string>
+    <string name="save">Salva</string>
     <string name="undo">Annulla</string>
     <string name="settings">Impostazioni</string>
 
@@ -113,4 +114,60 @@
     <string name="count_kept">invariati</string>
     <string name="original_lost">Originale non trovato, file invariato</string>
     <string name="redo_note">I nuovi file partono dai tuoi originali, che non vengono modificati.</string>
+
+    <!-- Playlists -->
+    <string name="playlists_empty">Ancora nessuna playlist</string>
+    <string name="playlists_empty_text">Riunisci degli sfondi per vederli uno dopo l\'altro.</string>
+    <string name="new_playlist">Nuova playlist</string>
+    <string name="create_playlist">Crea una playlist</string>
+    <string name="my_playlist">La mia playlist</string>
+    <string name="name">Nome</string>
+    <string name="rename">Rinomina</string>
+    <string name="delete_playlist">Elimina la playlist</string>
+    <string name="playlist_deleted">Playlist eliminata</string>
+    <plurals name="wallpaper_count">
+        <item quantity="one">%1$d sfondo</item>
+        <item quantity="other">%1$d sfondi</item>
+    </plurals>
+    <string name="playlist_empty">Questa playlist è vuota. Aggiungi sfondi dalla tua libreria.</string>
+    <string name="add">Aggiungi</string>
+    <string name="add_to_playlist">Aggiungi a una playlist</string>
+    <string name="add_to">Aggiungi a %1$s</string>
+    <plurals name="added_to">
+        <item quantity="one">%1$d aggiunto a %2$s</item>
+        <item quantity="other">%1$d aggiunti a %2$s</item>
+    </plurals>
+    <string name="already_in">Già in %1$s</string>
+    <string name="pick_wallpapers">Scegli gli sfondi</string>
+    <plurals name="add_count">
+        <item quantity="one">Aggiungi %1$d sfondo</item>
+        <item quantity="other">Aggiungi %1$d sfondi</item>
+    </plurals>
+    <string name="remove_media">Rimuovi %1$s</string>
+    <string name="media_removed">%1$s: rimosso</string>
+    <string name="move_media">Sposta %1$s</string>
+    <string name="move_up">Sposta su</string>
+    <string name="move_down">Sposta giù</string>
+    <string name="shuffle">Ordine casuale</string>
+
+    <!-- When the wallpaper changes -->
+    <string name="change_wallpaper">Cambia sfondo</string>
+    <string name="every_minute">Ogni minuto</string>
+    <string name="every_minutes">Ogni %1$d min</string>
+    <string name="every_hour">Ogni ora</string>
+    <plurals name="every_hours">
+        <item quantity="one">Ogni %1$d ora</item>
+        <item quantity="other">Ogni %1$d ore</item>
+    </plurals>
+    <string name="every_day">Ogni giorno</string>
+    <string name="on_unlock">A ogni sblocco</string>
+    <string name="on_double_tap">Con un doppio tocco</string>
+    <string name="default_rhythm">Predefinito</string>
+    <string name="timer">Timer</string>
+    <string name="unlock">Sblocco</string>
+    <string name="unlock_text">Uno nuovo a ogni sblocco</string>
+    <string name="double_tap">Doppio tocco</string>
+    <string name="double_tap_text">Su uno spazio vuoto della schermata Home</string>
+    <string name="default_timer">Timer predefinito</string>
+    <string name="default_timer_text">Per le playlist senza un proprio timer</string>
 </resources>

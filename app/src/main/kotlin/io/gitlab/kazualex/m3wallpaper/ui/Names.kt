@@ -3,10 +3,15 @@ package io.gitlab.kazualex.m3wallpaper.ui
 
 import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
 import io.gitlab.kazualex.m3wallpaper.R
 import io.gitlab.kazualex.m3wallpaper.model.Look
 import io.gitlab.kazualex.m3wallpaper.model.MediaKind
+import io.gitlab.kazualex.m3wallpaper.model.Rhythm
 import io.gitlab.kazualex.m3wallpaper.model.ThemeColor
+import io.gitlab.kazualex.m3wallpaper.model.Trigger
 
 @get:StringRes
 val Look.nameRes
@@ -47,4 +52,36 @@ val MediaKind.nameRes
         MediaKind.Image -> R.string.kind_image
         MediaKind.Animated -> R.string.kind_animated
         MediaKind.Video -> R.string.kind_video
+    }
+
+@get:DrawableRes
+val Trigger.icon
+    get() = when (this) {
+        Trigger.Timer -> R.drawable.ic_timer
+        Trigger.Unlock -> R.drawable.ic_unlock
+        Trigger.DoubleTap -> R.drawable.ic_tap
+    }
+
+/** Like "Every 30 min". */
+val Rhythm.text
+    @Composable get() = when (trigger) {
+        Trigger.Unlock -> stringResource(R.string.on_unlock)
+
+        Trigger.DoubleTap -> stringResource(R.string.on_double_tap)
+
+        Trigger.Timer -> when {
+            minutes == 1 -> stringResource(R.string.every_minute)
+            minutes < 60 -> stringResource(R.string.every_minutes, minutes)
+            minutes == 60 -> stringResource(R.string.every_hour)
+            minutes < 24 * 60 -> pluralStringResource(R.plurals.every_hours, minutes / 60, minutes / 60)
+            else -> stringResource(R.string.every_day)
+        }
+    }
+
+@get:StringRes
+val Trigger.nameRes
+    get() = when (this) {
+        Trigger.Timer -> R.string.timer
+        Trigger.Unlock -> R.string.unlock
+        Trigger.DoubleTap -> R.string.double_tap
     }

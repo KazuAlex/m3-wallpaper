@@ -7,6 +7,7 @@
     <string name="back">Back</string>
     <string name="cancel">Cancel</string>
     <string name="done">Done</string>
+    <string name="save">Save</string>
     <string name="undo">Undo</string>
     <string name="settings">Settings</string>
 
@@ -122,4 +123,62 @@
     <string name="count_kept">kept as is</string>
     <string name="original_lost">Original not found, kept as is</string>
     <string name="redo_note">New files are made from your originals, which stay untouched.</string>
+
+    <!-- Playlists -->
+    <string name="playlists_empty">No playlists yet</string>
+    <string name="playlists_empty_text">Put wallpapers together to see them one after the other.</string>
+    <string name="new_playlist">New playlist</string>
+    <string name="create_playlist">Create a playlist</string>
+    <string name="my_playlist">My playlist</string>
+    <string name="name">Name</string>
+    <string name="rename">Rename</string>
+    <string name="delete_playlist">Delete the playlist</string>
+    <string name="playlist_deleted">Playlist deleted</string>
+    <plurals name="wallpaper_count">
+        <item quantity="one">%1$d wallpaper</item>
+        <item quantity="other">%1$d wallpapers</item>
+    </plurals>
+    <string name="playlist_empty">This playlist is empty. Add wallpapers from your library.</string>
+    <string name="add">Add</string>
+    <string name="add_to_playlist">Add to a playlist</string>
+    <!-- With the name of a playlist, like the next three -->
+    <string name="add_to">Add to %1$s</string>
+    <plurals name="added_to">
+        <item quantity="one">%1$d added to %2$s</item>
+        <item quantity="other">%1$d added to %2$s</item>
+    </plurals>
+    <string name="already_in">Already in %1$s</string>
+    <string name="pick_wallpapers">Pick wallpapers</string>
+    <plurals name="add_count">
+        <item quantity="one">Add %1$d wallpaper</item>
+        <item quantity="other">Add %1$d wallpapers</item>
+    </plurals>
+    <!-- With the name of a file, like the next two -->
+    <string name="remove_media">Remove %1$s</string>
+    <string name="media_removed">%1$s removed</string>
+    <string name="move_media">Move %1$s</string>
+    <string name="move_up">Move up</string>
+    <string name="move_down">Move down</string>
+    <string name="shuffle">Shuffle</string>
+
+    <!-- When the wallpaper changes -->
+    <string name="change_wallpaper">Change wallpaper</string>
+    <string name="every_minute">Every minute</string>
+    <string name="every_minutes">Every %1$d min</string>
+    <string name="every_hour">Every hour</string>
+    <plurals name="every_hours">
+        <item quantity="one">Every %1$d hour</item>
+        <item quantity="other">Every %1$d hours</item>
+    </plurals>
+    <string name="every_day">Every day</string>
+    <string name="on_unlock">At every unlock</string>
+    <string name="on_double_tap">On double tap</string>
+    <string name="default_rhythm">Default</string>
+    <string name="timer">Timer</string>
+    <string name="unlock">Unlock</string>
+    <string name="unlock_text">A new one each time you unlock</string>
+    <string name="double_tap">Double tap</string>
+    <string name="double_tap_text">On an empty spot of the home screen</string>
+    <string name="default_timer">Default timer</string>
+    <string name="default_timer_text">For every playlist without its own timer</string>
 </resources>

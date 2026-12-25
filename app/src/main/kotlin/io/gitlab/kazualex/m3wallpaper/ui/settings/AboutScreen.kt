@@ -33,6 +33,7 @@ import io.gitlab.kazualex.m3wallpaper.ui.components.Logo
 import io.gitlab.kazualex.m3wallpaper.ui.components.OptionRow
 import io.gitlab.kazualex.m3wallpaper.ui.components.SubPage
 import io.gitlab.kazualex.m3wallpaper.ui.components.groupShape
+import io.gitlab.kazualex.m3wallpaper.ui.text
 import io.gitlab.kazualex.m3wallpaper.ui.theme.M3WallpaperTheme
 import kotlinx.coroutines.flow.map
 

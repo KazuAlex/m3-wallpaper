@@ -24,6 +24,13 @@ sealed interface Page {
     data object Optimizing : Page
 
     @Serializable
+    data class PlaylistContent(val id: String) : Page
+
+    /** Picks files of the library for a playlist. */
+    @Serializable
+    data class AddToPlaylist(val id: String) : Page
+
+    @Serializable
     data object Settings : Page
 
     @Serializable
@@ -50,9 +57,9 @@ class Navigator(pages: List<Page>) {
         if (pages.size > 1) pages.removeAt(pages.lastIndex)
     }
 
-    fun replaceAll(page: Page) {
+    fun replaceAll(vararg opened: Page) {
         pages.clear()
-        pages += page
+        pages += opened
     }
 
     companion object {

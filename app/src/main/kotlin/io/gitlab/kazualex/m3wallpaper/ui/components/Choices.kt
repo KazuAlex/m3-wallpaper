@@ -25,13 +25,11 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
-import androidx.compose.material3.contentColorFor
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.painterResource
@@ -42,6 +40,7 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import io.gitlab.kazualex.m3wallpaper.model.start
 import io.gitlab.kazualex.m3wallpaper.ui.icon
 
 /** One of the choices of a [SegmentedChoice]. */
@@ -148,17 +147,19 @@ fun OptionRow(
 @Composable
 fun SwitchRow(
     title: String,
-    subtitle: String,
     checked: Boolean,
     onChange: (Boolean) -> Unit,
     shape: Shape,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    subtitle: String = "",
+    @DrawableRes icon: Int? = null
 ) {
     OptionRow(
         title = title,
         subtitle = subtitle,
         shape = shape,
-        modifier = modifier.toggleable(checked, role = Role.Switch, onValueChange = onChange)
+        modifier = modifier.toggleable(checked, role = Role.Switch, onValueChange = onChange),
+        start = { icon?.let { Icon(painterResource(it), null, tint = MaterialTheme.colorScheme.onSurfaceVariant) } }
     ) {
         Switch(checked = checked, onCheckedChange = null)
     }
@@ -168,7 +169,13 @@ fun SwitchRow(
 fun TitleAndSubtitle(title: String, subtitle: String, modifier: Modifier = Modifier) {
     Column(modifier) {
         Text(title, style = MaterialTheme.typography.bodyLarge)
-        Text(subtitle, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        if (subtitle.isNotEmpty()) {
+            Text(
+                text = subtitle,
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+        }
     }
 }
 

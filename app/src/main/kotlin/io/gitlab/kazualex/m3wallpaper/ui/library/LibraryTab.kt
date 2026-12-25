@@ -42,7 +42,6 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import io.gitlab.kazualex.m3wallpaper.R
@@ -67,6 +66,8 @@ class LibraryState(filter: MutableState<MediaKind?>, selected: MutableState<Set<
     var selected by selected
 
     val isSelecting get() = selected != null
+
+    fun filtered(library: List<Media>) = library.filter { filter == null || it.kind == filter }
 
     fun toggle(id: String) {
         val current = selected.orEmpty()
@@ -96,7 +97,7 @@ fun LibraryTab(library: List<Media>, state: LibraryState, onOpen: (Media) -> Uni
         Filters(state.filter, onSelect = { state.filter = it })
         LibraryStats(library)
         MediaGrid(
-            library = library.filter { state.filter == null || it.kind == state.filter },
+            library = state.filtered(library),
             selected = state.selected,
             onClick = { if (state.isSelecting) state.toggle(it.id) else onOpen(it) },
             onLongClick = { state.toggle(it.id) }
@@ -145,7 +146,13 @@ fun Filters(selected: MediaKind?, onSelect: (MediaKind?) -> Unit, modifier: Modi
 /** The bar that takes the place of the title while files are picked. */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun SelectionBar(count: Int, onDelete: () -> Unit, onCancel: () -> Unit, modifier: Modifier = Modifier) {
+fun SelectionBar(
+    count: Int,
+    onAdd: () -> Unit,
+    onDelete: () -> Unit,
+    onCancel: () -> Unit,
+    modifier: Modifier = Modifier
+) {
     TopAppBar(
         modifier = modifier,
         title = { Text(pluralStringResource(R.plurals.selected, count, count)) },
@@ -155,6 +162,9 @@ fun SelectionBar(count: Int, onDelete: () -> Unit, onCancel: () -> Unit, modifie
             }
         },
         actions = {
+            IconButton(onAdd, enabled = count > 0) {
+                Icon(painterResource(R.drawable.ic_playlist_add), stringResource(R.string.add_to_playlist))
+            }
             IconButton(onDelete, enabled = count > 0) {
                 Icon(painterResource(R.drawable.ic_delete), stringResource(R.string.delete))
             }

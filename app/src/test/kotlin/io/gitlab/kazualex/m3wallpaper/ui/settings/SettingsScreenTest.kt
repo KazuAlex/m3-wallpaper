@@ -1,13 +1,17 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 package io.gitlab.kazualex.m3wallpaper.ui.settings
 
+import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsSelected
+import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import io.gitlab.kazualex.m3wallpaper.R
 import io.gitlab.kazualex.m3wallpaper.model.AppState
 import io.gitlab.kazualex.m3wallpaper.model.Look
+import io.gitlab.kazualex.m3wallpaper.model.Rhythm
 import io.gitlab.kazualex.m3wallpaper.model.ThemeColor
+import io.gitlab.kazualex.m3wallpaper.model.Trigger
 import io.gitlab.kazualex.m3wallpaper.ui.AppRobot
 import org.junit.Assert.assertEquals
 import org.junit.Rule
@@ -37,5 +41,16 @@ class SettingsScreenTest {
         app.click(R.string.back)
 
         app.button(app.string(R.string.tab_playlists)).assertIsSelected()
+    }
+
+    @Test
+    fun defaultTimer_isForThePlaylistsWithoutTheirOwn() {
+        val app = AppRobot(rule).apply { click(R.string.settings) }
+        app.scrollAndClick("Default timer")
+        app.node(hasText("Default")).assertDoesNotExist()
+        app.click("Unlock")
+        assertEquals(Rhythm(Trigger.Unlock), app.state.rhythm)
+        app.click(R.string.done)
+        app.node(hasText("At every unlock")).assertIsDisplayed()
     }
 }

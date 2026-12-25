@@ -5,6 +5,7 @@
     <string name="back">Zurück</string>
     <string name="cancel">Abbrechen</string>
     <string name="done">Fertig</string>
+    <string name="save">Speichern</string>
     <string name="undo">Rückgängig</string>
     <string name="settings">Einstellungen</string>
 
@@ -113,4 +114,60 @@
     <string name="count_kept">unverändert</string>
     <string name="original_lost">Original nicht gefunden, unverändert</string>
     <string name="redo_note">Neue Dateien entstehen aus deinen Originalen, die unverändert bleiben.</string>
+
+    <!-- Playlists -->
+    <string name="playlists_empty">Noch keine Playlists</string>
+    <string name="playlists_empty_text">Stelle Hintergrundbilder zusammen, um sie nacheinander zu sehen.</string>
+    <string name="new_playlist">Neue Playlist</string>
+    <string name="create_playlist">Playlist erstellen</string>
+    <string name="my_playlist">Meine Playlist</string>
+    <string name="name">Name</string>
+    <string name="rename">Umbenennen</string>
+    <string name="delete_playlist">Playlist löschen</string>
+    <string name="playlist_deleted">Playlist gelöscht</string>
+    <plurals name="wallpaper_count">
+        <item quantity="one">%1$d Hintergrundbild</item>
+        <item quantity="other">%1$d Hintergrundbilder</item>
+    </plurals>
+    <string name="playlist_empty">Diese Playlist ist leer. Füge Hintergrundbilder aus deiner Bibliothek hinzu.</string>
+    <string name="add">Hinzufügen</string>
+    <string name="add_to_playlist">Zu einer Playlist hinzufügen</string>
+    <string name="add_to">Zu %1$s hinzufügen</string>
+    <plurals name="added_to">
+        <item quantity="one">%1$d zu %2$s hinzugefügt</item>
+        <item quantity="other">%1$d zu %2$s hinzugefügt</item>
+    </plurals>
+    <string name="already_in">Schon in %1$s</string>
+    <string name="pick_wallpapers">Wähle Hintergrundbilder</string>
+    <plurals name="add_count">
+        <item quantity="one">%1$d Hintergrundbild hinzufügen</item>
+        <item quantity="other">%1$d Hintergrundbilder hinzufügen</item>
+    </plurals>
+    <string name="remove_media">%1$s entfernen</string>
+    <string name="media_removed">%1$s entfernt</string>
+    <string name="move_media">%1$s verschieben</string>
+    <string name="move_up">Nach oben</string>
+    <string name="move_down">Nach unten</string>
+    <string name="shuffle">Zufällige Reihenfolge</string>
+
+    <!-- When the wallpaper changes -->
+    <string name="change_wallpaper">Hintergrundbild wechseln</string>
+    <string name="every_minute">Jede Minute</string>
+    <string name="every_minutes">Alle %1$d Min.</string>
+    <string name="every_hour">Jede Stunde</string>
+    <plurals name="every_hours">
+        <item quantity="one">Alle %1$d Stunde</item>
+        <item quantity="other">Alle %1$d Stunden</item>
+    </plurals>
+    <string name="every_day">Jeden Tag</string>
+    <string name="on_unlock">Bei jedem Entsperren</string>
+    <string name="on_double_tap">Beim Doppeltippen</string>
+    <string name="default_rhythm">Standard</string>
+    <string name="timer">Timer</string>
+    <string name="unlock">Entsperren</string>
+    <string name="unlock_text">Ein neues bei jedem Entsperren</string>
+    <string name="double_tap">Doppeltippen</string>
+    <string name="double_tap_text">Auf eine freie Stelle des Startbildschirms</string>
+    <string name="default_timer">Standard-Timer</string>
+    <string name="default_timer_text">Für alle Playlists ohne eigenen Timer</string>
 </resources>

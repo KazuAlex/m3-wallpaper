@@ -5,7 +5,6 @@ import android.app.Application
 import android.content.Intent
 import android.content.pm.PackageManager.MATCH_DISABLED_COMPONENTS
 import android.graphics.drawable.AdaptiveIconDrawable
-import androidx.compose.foundation.background
 import androidx.compose.material3.ColorScheme
 import androidx.compose.ui.graphics.toArgb
 import androidx.core.graphics.drawable.toBitmap
